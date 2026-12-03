@@ -13,7 +13,12 @@
 "use client";
 
 import { useCallback, useContext, useEffect } from "react";
-import { isMemorizeMode, isNoHintMode, MemorizeContext } from "./memorize-context";
+import {
+    isMemorizeMode,
+    isNoHintMode,
+    MemorizeContext,
+    MemorizeStartContext,
+} from "./memorize-context";
 import { isLetterKey } from "@/lib/pinyin";
 import { useMemorizeReveal } from "./use-memorize-reveal";
 import { MemorizeKeyboardFab, MemorizeKeyboardPanel } from "./memorize-letter-keyboard";
@@ -45,6 +50,10 @@ export function MemorizeControls({
     onCloseKeyboard: () => void
 }) {
     const { memorize } = useContext(MemorizeContext);
+    // 选起始字时正文暂时全部显示，此时按键/点击都不应该揭开任何字
+    const { picking, startDialogOpen } = useContext(MemorizeStartContext);
+    // 对话框或点选条打开时，都不应该通过键盘/点击揭开任何字
+    const choosing = picking || startDialogOpen;
     const { pressLetter, revealNext } = useMemorizeReveal(rootRef);
 
     const memorizeMode = isMemorizeMode(memorize);
@@ -55,6 +64,9 @@ export function MemorizeControls({
         if (!memorizeMode) return;
 
         function handleKeyDown(event: KeyboardEvent) {
+            if (choosing) return;
+            // 「重新开始」确认框打开时，字母键不应该揭开背后的字
+            if (document.querySelector('[role="alertdialog"]')) return;
             if (event.isComposing || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
             if (!isLetterKey(event.key)) return;
             if (isEditableTarget(event.target)) return;
@@ -66,11 +78,11 @@ export function MemorizeControls({
 
         document.addEventListener("keydown", handleKeyDown);
         return () => document.removeEventListener("keydown", handleKeyDown);
-    }, [memorizeMode, pressLetter, keyboardOpen]);
+    }, [memorizeMode, pressLetter, keyboardOpen, choosing]);
 
     // ---- 点正文（空白模式 + 站内键盘收起时）----
     useEffect(() => {
-        if (!memorizeMode || !blankMode || keyboardOpen) return;
+        if (!memorizeMode || !blankMode || keyboardOpen || choosing) return;
 
         let start: { x: number; y: number; id: number } | null = null;
 
@@ -102,7 +114,7 @@ export function MemorizeControls({
             document.removeEventListener("pointerdown", handlePointerDown);
             document.removeEventListener("pointerup", handlePointerUp);
         };
-    }, [memorizeMode, blankMode, keyboardOpen, revealNext, rootRef]);
+    }, [memorizeMode, blankMode, keyboardOpen, revealNext, rootRef, choosing]);
 
     const handleLetterFromKeyboard = useCallback((letter: string) => {
         pressLetter(letter, true);   // 面板打开着：露字后把目标滚到可视区中间
@@ -114,10 +126,10 @@ export function MemorizeControls({
 
     return (
         <>
-            {memorizeMode && !keyboardOpen && (
+            {memorizeMode && !keyboardOpen && !choosing && (
                 <MemorizeKeyboardFab onOpen={onOpenKeyboard} />
             )}
-            {memorizeMode && keyboardOpen && (
+            {memorizeMode && keyboardOpen && !choosing && (
                 <MemorizeKeyboardPanel
                     onLetter={handleLetterFromKeyboard}
                     onHint={handleHint}

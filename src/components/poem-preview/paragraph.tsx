@@ -16,6 +16,7 @@ export function Paragraph({
     mode,
     showNotes,
     slotBase = "",
+    paraIndex = 0,
 }: {
     para: ParagraphData
     showPinyin: boolean
@@ -24,6 +25,8 @@ export function Paragraph({
     showNotes: boolean
     /** 本段字格编号前缀，供「输入首字母显示隐藏字」定位 */
     slotBase?: string
+    /** 本段在全文中的下标，供定位与调试 */
+    paraIndex?: number
 }) {
     const [highlightId, setHighlightId] = useState<number | null>(null);
 
@@ -36,7 +39,10 @@ export function Paragraph({
     };
 
     return (
-        <div className={`leading-13 poem-text${showPinyin ? " poem-text--pinyin" : ""}`}>
+        <div
+            className={`leading-13 poem-text${showPinyin ? " poem-text--pinyin" : ""}`}
+            data-para-index={paraIndex}
+        >
             <div className="sentences">
                 {mode === "paragraph" && <span className="poem-indent-2"></span>}
                 {para.paragraph.map((s, index) => (

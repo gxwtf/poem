@@ -16,7 +16,7 @@ Author: wchengk09
 
 "use client";
 
-import React, { createContext, useState } from "react";
+import React, { createContext, useCallback, useMemo, useState } from "react";
 
 export type MemorizeType = number;
 
@@ -83,12 +83,105 @@ export function sentenceHideDifficulty(memorize: MemorizeType): number {
  */
 export const MemorizePointerEnabledContext = createContext<boolean>(true);
 
+/** 段落区间（闭区间，下标从 0 开始） */
+export type MemorizeRange = { start: number; end: number };
+
 export const MemorizeContext = createContext<{
     memorize: MemorizeType;
     setMemorize: (memorize: MemorizeType) => void;
+    /** 区间选择状态（预留给朗读等区间功能，默认不启用） */
+    rangeMode: boolean;
+    setRangeMode: (enabled: boolean) => void;
+    range: MemorizeRange;
+    setRange: (start: number, end: number) => void;
+    charRange: MemorizeRange | null;
+    setCharRange: (start: number | null, end: number | null) => void;
 }>({
     memorize: NaN,
-    setMemorize: (memorize: MemorizeType) => { if(memorize){} }
+    setMemorize: (memorize: MemorizeType) => { if(memorize){} },
+    rangeMode: false,
+    setRangeMode: () => { },
+    range: { start: 0, end: 0 },
+    setRange: () => { },
+    charRange: null,
+    setCharRange: () => { },
+});
+
+/** 字格在全文中的位置：第几段、第几句、句内第几个字（均从 0 开始） */
+export type CharSlotPosition = {
+    para: number;
+    sentence: number;
+    char: number;
+};
+
+/** 解析字格编号 `p{段}-s{句}-{字}`；格式不符时返回 null */
+export function parseCharSlot(slot: string | null | undefined): CharSlotPosition | null {
+    if (!slot) return null;
+    const match = /^p(\d+)-s(\d+)-(\d+)$/.exec(slot);
+    if (!match) return null;
+    return {
+        para: Number(match[1]),
+        sentence: Number(match[2]),
+        char: Number(match[3]),
+    };
+}
+
+/** 按阅读顺序比较两个字格位置 */
+export function compareCharSlot(a: CharSlotPosition, b: CharSlotPosition): number {
+    return a.para - b.para || a.sentence - b.sentence || a.char - b.char;
+}
+
+/** slot 是否在起点之前；没有起点或编号无法解析时不跳过任何字 */
+export function isSlotBeforeStart(
+    slot: string | null | undefined,
+    startSlot: string | null,
+): boolean {
+    const current = parseCharSlot(slot);
+    const start = parseCharSlot(startSlot);
+    if (!current || !start) return false;
+    return compareCharSlot(current, start) < 0;
+}
+
+/**
+ * 空白模式的背诵起点（具体到字）。
+ * 起点之前的字直接显示原文、不参与逐个揭字；起点及之后的字照常隐藏。
+ * 进入空白模式时先弹「从哪儿开始」对话框；选「在正文里点一个字」后才进入点选模式。
+ */
+export const MemorizeStartContext = createContext<{
+    /** 第一个要背的字格编号；null 表示还没选 */
+    startSlot: string | null;
+    /** 起点字，用于界面展示 */
+    startChar: string;
+    /** 「从哪儿开始」对话框是否打开 */
+    startDialogOpen: boolean;
+    /** 是否正在让用户点选起始字 */
+    picking: boolean;
+    /** 打开「从哪儿开始」对话框 */
+    beginStartDialog: () => void;
+    /** 从对话框进入「在正文里点一个字」模式 */
+    beginPicking: () => void;
+    /** 关闭对话框：首次进入时退出空白模式；已有起点时回到当前起点继续 */
+    cancelStartDialog: () => void;
+    /** 关闭点选条：首次进入时退出空白模式；已有起点时回到当前起点继续 */
+    cancelPicking: () => void;
+    /** 选中某个字格作为起点 */
+    pickStart: (slot: string, char: string) => void;
+    /** 快捷从头开始（选全文第一个正文字） */
+    pickFirst: () => void;
+    /** 从指定段落的第一个正文字开始 */
+    pickParagraph: (paragraph: number) => void;
+}>({
+    startSlot: null,
+    startChar: "",
+    startDialogOpen: false,
+    picking: false,
+    beginStartDialog: () => { },
+    beginPicking: () => { },
+    cancelStartDialog: () => { },
+    cancelPicking: () => { },
+    pickStart: () => { },
+    pickFirst: () => { },
+    pickParagraph: () => { },
 });
 
 // 用法：const { memorize, setMemorize } = useContext(MemorizeContext);
@@ -96,8 +189,33 @@ export const MemorizeContext = createContext<{
 
 export function MemorizeContextProvider(props: { children: React.ReactNode }) {
     const [memorize, setMemorize] = useState<MemorizeType>(NaN);
+    const [rangeMode, setRangeMode] = useState(false);
+    const [range, setRangeState] = useState<MemorizeRange>({ start: 0, end: 0 });
+    const [charRange, setCharRangeState] = useState<MemorizeRange | null>(null);
+
+    const setRange = useCallback((start: number, end: number) => {
+        setRangeState({ start, end });
+    }, []);
+    const setCharRange = useCallback((start: number | null, end: number | null) => {
+        setCharRangeState(start === null || end === null ? null : { start, end });
+    }, []);
+
+    const value = useMemo(
+        () => ({
+            memorize,
+            setMemorize,
+            rangeMode,
+            setRangeMode,
+            range,
+            setRange,
+            charRange,
+            setCharRange,
+        }),
+        [memorize, rangeMode, range, charRange, setRange, setCharRange],
+    );
+
     return (
-        <MemorizeContext.Provider value={{ memorize, setMemorize }}>
+        <MemorizeContext.Provider value={value}>
             {props.children}
         </MemorizeContext.Provider>
     );

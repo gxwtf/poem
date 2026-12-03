@@ -11,7 +11,18 @@ import {
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { CircleQuestionMark, Brain, Lightbulb, EyeOff, Rows3, Square } from "lucide-react";
+import { CircleQuestionMark, Brain, Lightbulb, EyeOff, Rows3, RotateCcw, Square } from "lucide-react";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import {
     clamp01,
     isCharHideMode,
@@ -21,6 +32,7 @@ import {
     MEMORIZE_FIRST_CHAR,
     MEMORIZE_NO_HINT,
     MemorizeContext,
+    MemorizeStartContext,
     sentenceHideDifficulty,
     sentenceHideValue,
 } from "./memorize-context";
@@ -66,8 +78,40 @@ function ModeButton({
     );
 }
 
-export function Memorize() {
+/** 重新开始：确认后清空已揭开的字，回到本次背诵的起点 */
+function RestartButton({ onRestart }: { onRestart: () => void }) {
+    return (
+        <AlertDialog>
+            <AlertDialogTrigger asChild>
+                <Button variant="outline" className="text-primary flex items-center gap-2">
+                    <RotateCcw className="w-4 h-4" />
+                    <span>重新开始</span>
+                </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent className="sm:max-w-md">
+                <AlertDialogHeader>
+                    <AlertDialogTitle>重新开始背诵？</AlertDialogTitle>
+                    <AlertDialogDescription>
+                        已揭开的字会全部清空，并回到本次背诵的起点。
+                    </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                    <AlertDialogCancel>取消</AlertDialogCancel>
+                    <AlertDialogAction
+                        onClick={onRestart}
+                        className="bg-brand text-brand-foreground hover:bg-brand/90"
+                    >
+                        重新开始
+                    </AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
+    );
+}
+
+export function Memorize({ onRestart }: { onRestart: () => void }) {
     const { memorize, setMemorize } = useContext(MemorizeContext);
+    const { beginStartDialog } = useContext(MemorizeStartContext);
     // 隐藏难度（0~1）：两种随机隐藏模式共用，非法输入回退到 0.5
     const [difficultyText, setDifficultyText] = useState("0.5");
     const parsedDifficulty = parseFloat(difficultyText);
@@ -76,6 +120,8 @@ export function Memorize() {
     function enterMode(mode: number) {
         suspendHighlight();
         setMemorize(mode);
+        // 空白模式先让用户选「从头开始 / 指定段落 / 在正文里点一个字」
+        if (isNoHintMode(mode)) beginStartDialog();
     }
 
     function quitMemorizeMode() {
@@ -152,10 +198,13 @@ export function Memorize() {
                             <ModeButton
                                 icon={<Square className="w-4 h-4" />}
                                 title="空白模式"
-                                hint="背一个字看一个字，什么提示都木有"
+                                hint="背一个字看一个字，可从头或指定位置开始"
                                 onClick={() => enterMode(MEMORIZE_NO_HINT)}
                             />
                         </div>
+                        <p className="text-muted-foreground mt-2 text-xs">
+                            进入空白模式后，先选择从头开始或指定起始位置。
+                        </p>
                     </PopoverContent>
                 </Popover>
             </>
@@ -174,12 +223,13 @@ export function Memorize() {
                 : "";
 
     return (
-        <>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+            <RestartButton onRestart={onRestart} />
             <Button variant="destructive" onClick={quitMemorizeMode} className="flex items-center gap-2">
                 <Brain className="w-4 h-4" />
                 <span className="hidden sm:inline">结束背诵</span>
                 {modeName && <span className="text-xs opacity-80 hidden sm:inline">{modeName}</span>}
             </Button>
-        </>
+        </div>
     )
 }

@@ -11,6 +11,8 @@ import {
     isSentenceHideMode,
     MemorizeContext,
     MemorizePointerEnabledContext,
+    MemorizeStartContext,
+    isSlotBeforeStart,
 } from "./memorize-context";
 import { RevealContext } from "./reveal-context";
 import { isBlank, isPunctuation } from "@/lib/poem-text";
@@ -39,7 +41,7 @@ export function Char({
     isFirstChar,  // 是否是首字
     unitHidden = false,  // 是否处于「被隐藏的整句」中（仅随机隐藏整句模式使用）
     squeeze = false,  // 是否紧跟在另一个标点之后（标点挤压）
-    slot  // 该字在全文中的稳定编号，供「输入首字母显示隐藏字」定位
+    slot,  // 该字在全文中的稳定编号，供「输入首字母显示隐藏字」与背诵起点定位
 }: {
     data: CharData
     showPinyin: boolean
@@ -51,6 +53,7 @@ export function Char({
 }) {
     const { memorize } = useContext(MemorizeContext);
     const { revealed } = useContext(RevealContext);
+    const { startSlot, picking } = useContext(MemorizeStartContext);
     // 站内字母键盘打开时关掉「点/划字格看答案」，只认按键
     const pointerEnabled = useContext(MemorizePointerEnabledContext);
     const [ memorizeMode, setMemorizeMode ] = useState(CharMode.Read);
@@ -81,21 +84,38 @@ export function Char({
 
     // 键盘输入首字母命中的字：与鼠标划过一样按「已看过答案」呈现（见 memorize-input.tsx）
     const shownByKey = !!slot && revealed.has(slot);
-    const mode = shownByKey && memorizeMode === CharMode.Memorize ? CharMode.ShowAnswer : memorizeMode;
+    let mode = shownByKey && memorizeMode === CharMode.Memorize ? CharMode.ShowAnswer : memorizeMode;
 
-    // 空白背诵模式：字格只占位、不画下划线，也不显示拼音（拼音会把答案的声母直接送出去）
+    // 空白背诵模式：字格只占位、不画下划线，也不显示拼音（拼音会把答案的声母直接送出去）。
+    // 起点之前的字直接显示原文（弱化颜色），既方便看上下文，也不参与逐个揭字。
+    // 选起点（picking）时整篇暂时显示原文，方便用户点选。
     const blank = isNoHintMode(memorize);
+    const beforeStart = blank && !picking && isSlotBeforeStart(slot, startSlot);
+    const isStartChar = blank && !picking && !!slot && slot === startSlot;
+    if (blank) {
+        if (picking) mode = isBlank(data.char) ? CharMode.Read : CharMode.ShowAnswer;
+        else if (isBlank(data.char)) mode = CharMode.Read;
+        else if (beforeStart || shownByKey) mode = CharMode.ShowAnswer;
+        else mode = CharMode.Memorize;
+    }
 
     if (mode !== CharMode.Memorize){
         return (
             <div
                 data-char={data.char}
+                data-char-slot={slot}
                 data-punct={punctAttr}
                 data-squeeze={squeeze ? "1" : undefined}
+                data-skipped={beforeStart ? "1" : undefined}
+                data-picking={picking ? "1" : undefined}
+                data-start-char={isStartChar ? "1" : undefined}
+                title={isStartChar ? "背诵起点" : undefined}
                 className={`
                     inline-block justify-center
-                    ${mode === CharMode.Read || mode === CharMode.FirstChar ? "text-primary" : "text-[var(--theme-color)]"}
+                    ${mode === CharMode.Read || mode === CharMode.FirstChar ? "text-primary" : beforeStart ? "text-muted-foreground" : "text-[var(--theme-color)]"}
                     ${highlight ? "bg-yellow-100" : ""}
+                    ${picking ? "cursor-pointer rounded-sm transition-colors hover:bg-primary/15" : ""}
+                    ${isStartChar ? "ring-2 ring-primary/60 rounded-sm bg-primary/10" : ""}
                     relative
                     ${isMemorizeMode(memorize) ? "select-none" : ""}
                 `}
@@ -133,7 +153,9 @@ export function Char({
             data-char-slot={slot}
             data-initial={pinyinInitial(data.pinyin) || undefined}
             data-hidden="1"
-            className={`inline-block justify-center text-primary ${highlight ? "bg-yellow-100" : ""} relative select-none`}
+            data-start-char={isStartChar ? "1" : undefined}
+            title={isStartChar ? "背诵起点" : undefined}
+            className={`inline-block justify-center text-primary ${highlight ? "bg-yellow-100" : ""} ${isStartChar ? "ring-2 ring-primary/60 rounded-sm bg-primary/10" : ""} relative select-none`}
             onMouseOver={handleMouseOver}
             onMouseDown={handleMouseDown}
         >

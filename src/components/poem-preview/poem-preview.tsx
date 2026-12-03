@@ -2,11 +2,18 @@
 
 "use client"
 
-import { useState, useContext, useEffect, useRef } from "react"
+import { useState, useContext, useEffect, useMemo, useRef, useCallback } from "react"
 import { Button } from "@/components/ui/button"
 import { Paragraph, ParagraphData } from "./paragraph";
 import { Memorize } from "./memorize";
-import { isMemorizeMode, MemorizeContext, MemorizePointerEnabledContext } from "./memorize-context";
+import { StartChoiceDialog, StartPickBar } from "./memorize-start";
+import {
+    isMemorizeMode,
+    isNoHintMode,
+    MemorizeContext,
+    MemorizePointerEnabledContext,
+    MemorizeStartContext,
+} from "./memorize-context";
 import { RevealContextProvider } from "./reveal-context";
 import { MemorizeControls } from "./memorize-input";
 import { DictationHot } from "./dictation-hot";
@@ -23,7 +30,8 @@ function ControlButtons({
     showPinyin,
     setShowPinyin,
     showNotes,
-    setShowNotes
+    setShowNotes,
+    onRestart,
 }: {
     showTranslation: boolean
     setShowTranslation: React.Dispatch<React.SetStateAction<boolean>>
@@ -31,6 +39,7 @@ function ControlButtons({
     setShowPinyin: React.Dispatch<React.SetStateAction<boolean>>
     showNotes: boolean
     setShowNotes: React.Dispatch<React.SetStateAction<boolean>>
+    onRestart: () => void
 }) {
     const { memorize } = useContext(MemorizeContext);
     const url = decodeURI(usePathname());
@@ -73,7 +82,7 @@ function ControlButtons({
                     </Link>
                 </Button>
             ) : null}
-            <Memorize></Memorize>
+            <Memorize onRestart={onRestart}></Memorize>
             {!isMemorizeMode(memorize) ? (
                 <StarButton version={version} title={title}></StarButton>
             ) : null}
@@ -98,10 +107,142 @@ export function PoemPreview({ data }: PoemPreviewProps) {
     const [showPinyin, setShowPinyin] = useState(false)
     const [showTranslation, setShowTranslation] = useState(false)
     const [showNotes, setShowNotes] = useState(true)  // 默认显示注释
-    const { memorize } = useContext(MemorizeContext);
+    const { memorize, setMemorize } = useContext(MemorizeContext);
     const contentRef = useRef<HTMLDivElement>(null);
     // 站内字母键盘（手机用）：打开时正文停用「点/划字格看答案」，只认按键与「提示」
     const [keyboardOpen, setKeyboardOpen] = useState(false);
+    // 空白模式的起始字（字格编号，精确到字）。换一篇会重新挂载；
+    // 退出再进空白模式时保留上次起点，但会重新弹出选择遮罩让用户确认。
+    const [startSlot, setStartSlot] = useState<string | null>(null);
+    const [startChar, setStartChar] = useState("");
+    // 每次选起点都 +1：即使重复选同一个字，也能把已揭开的答案清空、重新开始
+    const [startEpoch, setStartEpoch] = useState(0);
+    // 「从哪儿开始」对话框是否打开
+    const [startDialogOpen, setStartDialogOpen] = useState(false);
+    // 是否正在让用户点选起始字
+    const [picking, setPicking] = useState(false);
+    // 每次「重新开始」+1：重挂载正文与揭字状态，随机模式会重新掷骰
+    const [restartEpoch, setRestartEpoch] = useState(0);
+
+    const pickStart = useCallback((slot: string, char: string) => {
+        setStartSlot(slot);
+        setStartChar(char);
+        setStartEpoch((epoch) => epoch + 1);
+        setStartDialogOpen(false);
+        setPicking(false);
+    }, []);
+
+    /** 快捷「从头开始」：找正文第一个非标点字格 */
+    const pickFirst = useCallback(() => {
+        const root = contentRef.current;
+        if (!root) return;
+        const cells = Array.from(root.querySelectorAll<HTMLElement>("[data-char-slot]"));
+        const first = cells.find(
+            (el) => !el.hasAttribute("data-punct") && (el.dataset.char ?? "").trim() !== "",
+        ) ?? cells[0];
+        const slot = first?.dataset.charSlot;
+        if (!slot) return;
+        pickStart(slot, first?.dataset.char ?? "");
+    }, [pickStart]);
+
+    /** 从指定段落的第一个正文字开始 */
+    const pickParagraph = useCallback((paragraph: number) => {
+        const root = contentRef.current;
+        if (!root) return;
+        const section = root.querySelector<HTMLElement>(`[data-para-index="${paragraph}"]`);
+        if (!section) return;
+        const cells = Array.from(section.querySelectorAll<HTMLElement>("[data-char-slot]"));
+        const first = cells.find(
+            (el) => !el.hasAttribute("data-punct") && (el.dataset.char ?? "").trim() !== "",
+        ) ?? cells[0];
+        const slot = first?.dataset.charSlot;
+        if (!slot) return;
+        pickStart(slot, first?.dataset.char ?? "");
+    }, [pickStart]);
+
+    const beginStartDialog = useCallback(() => {
+        setKeyboardOpen(false);
+        setPicking(false);
+        setStartDialogOpen(true);
+    }, []);
+
+    const beginPicking = useCallback(() => {
+        setKeyboardOpen(false);
+        setStartDialogOpen(false);
+        setPicking(true);
+    }, []);
+
+    const cancelStartDialog = useCallback(() => {
+        setStartDialogOpen(false);
+        // 首次进入还没选起点：取消就回到阅读模式；已有起点则保留当前背诵进度
+        if (!startSlot) {
+            delete (window as unknown as Record<string, unknown>).__poemMemorizeMode;
+            setMemorize(NaN);
+        }
+    }, [startSlot, setMemorize]);
+
+    const cancelPicking = useCallback(() => {
+        setPicking(false);
+        if (!startSlot) {
+            delete (window as unknown as Record<string, unknown>).__poemMemorizeMode;
+            setMemorize(NaN);
+        }
+    }, [startSlot, setMemorize]);
+
+    /**
+     * 重新开始：清空已揭开的字，回到本次背诵的起点。
+     * 通过重挂载正文让随机模式重新掷骰，也重置 Char/Sentence 的局部状态。
+     */
+    const restart = useCallback(() => {
+        setPicking(false);
+        setStartDialogOpen(false);
+        setRestartEpoch((epoch) => epoch + 1);
+
+        // 等重挂载后的 DOM 出来，再把起点滚回视野
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                const root = contentRef.current;
+                if (!root) return;
+                const target =
+                    (isNoHintMode(memorize)
+                        ? root.querySelector<HTMLElement>('[data-start-char="1"]')
+                        : null) ??
+                    root.querySelector<HTMLElement>("[data-char-slot]");
+                if (!target) return;
+                const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                target.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+            });
+        });
+    }, [memorize]);
+
+    const startValue = useMemo(
+        () => ({
+            startSlot,
+            startChar,
+            startDialogOpen,
+            picking,
+            beginStartDialog,
+            beginPicking,
+            cancelStartDialog,
+            cancelPicking,
+            pickStart,
+            pickFirst,
+            pickParagraph,
+        }),
+        [
+            startSlot,
+            startChar,
+            startDialogOpen,
+            picking,
+            beginStartDialog,
+            beginPicking,
+            cancelStartDialog,
+            cancelPicking,
+            pickStart,
+            pickFirst,
+            pickParagraph,
+        ],
+    );
 
     // 复制正文时按字格重建纯文本：避免浏览器在字与字之间插换行、把拼音抄进剪贴板。
     // 用原生 copy 事件（而不是 React 的 onCopy）：浏览器触发复制时事件目标可能不在
@@ -126,6 +267,10 @@ export function PoemPreview({ data }: PoemPreviewProps) {
     // 退出背诵时收起站内键盘，避免面板悬在阅读模式上
     useEffect(() => {
         if (!isMemorizeMode(memorize)) setKeyboardOpen(false);
+        if (!isNoHintMode(memorize)) {
+            setPicking(false);
+            setStartDialogOpen(false);
+        }
     }, [memorize]);
 
     useEffect(() => {
@@ -144,7 +289,7 @@ export function PoemPreview({ data }: PoemPreviewProps) {
     }, [memorize]);
 
     return (
-        <>
+        <MemorizeStartContext.Provider value={startValue}>
             <div className="max-w-full mx-auto poem-container" ref={contentRef}>
                 <ControlButtons
                     showTranslation={showTranslation}
@@ -153,10 +298,16 @@ export function PoemPreview({ data }: PoemPreviewProps) {
                     setShowPinyin={setShowPinyin}
                     showNotes={showNotes}
                     setShowNotes={setShowNotes}
+                    onRestart={restart}
                 />
                 <MouseDownStatContextProvider>
                     {/* 背诵模式下在电脑上敲隐藏字的拼音首字母即可显示该字 */}
-                    <RevealContextProvider memorize={memorize}>
+                    <RevealContextProvider
+                        key={`${memorize}-${startSlot ?? "none"}-${startEpoch}-${restartEpoch}`}
+                        memorize={memorize}
+                        startSlot={startSlot}
+                        startEpoch={startEpoch}
+                    >
                         <MemorizePointerEnabledContext.Provider value={!keyboardOpen}>
                         <MemorizeControls
                             rootRef={contentRef}
@@ -164,7 +315,7 @@ export function PoemPreview({ data }: PoemPreviewProps) {
                             onOpenKeyboard={() => setKeyboardOpen(true)}
                             onCloseKeyboard={() => setKeyboardOpen(false)}
                         />
-                        <div className={mode === "poem" ? "text-center" : "text-left"}>
+                        <div key={restartEpoch} className={mode === "poem" ? "text-center" : "text-left"}>
                             {preview.map((paragraph, pIdx) => (
                                 <div key={pIdx} className={mode === "paragraph" ? "my-4" : ""}>
                                     <Paragraph
@@ -174,6 +325,7 @@ export function PoemPreview({ data }: PoemPreviewProps) {
                                         mode={mode}
                                         showNotes={showNotes}
                                         slotBase={`p${pIdx}-`}
+                                        paraIndex={pIdx}
                                     />
                                 </div>
                             ))}
@@ -183,6 +335,11 @@ export function PoemPreview({ data }: PoemPreviewProps) {
                 </MouseDownStatContextProvider>
                 <DictationHot />
             </div>
-        </>
+            <StartChoiceDialog
+                paragraphs={preview}
+                unit={mode === "poem" ? "行" : "段"}
+            />
+            <StartPickBar />
+        </MemorizeStartContext.Provider>
     )
 }

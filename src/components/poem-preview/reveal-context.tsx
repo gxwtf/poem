@@ -28,17 +28,23 @@ export const RevealContext = createContext<RevealContextValue>({
 
 export function RevealContextProvider({
     memorize,
+    startSlot = null,
+    startEpoch = 0,
     children,
 }: {
     /** 当前背诵方式取值；变化即视为重新开始一轮，清空已揭开的字 */
     memorize: number
+    /** 空白模式的起始字格；换起点同样重新开始，避免上一轮的答案漏到新起点之后 */
+    startSlot?: string | null
+    /** 起点轮次；重复选同一个字时也能触发清空 */
+    startEpoch?: number
     children: React.ReactNode
 }) {
     const [revealed, setRevealed] = useState<ReadonlySet<string>>(() => new Set<string>());
 
     useEffect(() => {
         setRevealed(new Set<string>());
-    }, [memorize]);
+    }, [memorize, startSlot, startEpoch]);
 
     const reveal = useCallback((slot: string) => {
         setRevealed((prev) => {
