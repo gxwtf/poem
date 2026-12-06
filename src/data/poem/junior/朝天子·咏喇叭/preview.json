@@ -60,7 +60,13 @@
           "translation": {
             "translation": "喇叭和唢呐，吹的曲调短小，声音却很响亮。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 11,
+              "note": "曲子短小，声音响亮。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -128,7 +134,18 @@
           "translation": {
             "translation": "官船来往频繁乱如麻，全凭你抬高声势。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "官府的船。这里指扰民的宦官船只。"
+            },
+            {
+              "start": 12,
+              "end": 13,
+              "note": "声望和社会地位。"
+            }
+          ]
         }
       ]
     },
@@ -193,8 +210,8 @@
         {
           "sentence": [
             {
-              "char": "哪",
-              "pinyin": "nǎ"
+              "char": "那",
+              "pinyin": "nà"
             },
             {
               "char": "里",
@@ -236,13 +253,7 @@
           "translation": {
             "translation": "哪里会去辨别什么真和假？"
           },
-          "notes": [
-            {
-              "start": 4,
-              "end": 5,
-              "note": "甚么，同“什么”。"
-            }
-          ]
+          "notes": []
         }
       ]
     },
@@ -350,10 +361,16 @@
           "translation": {
             "translation": "眼看着它吹翻了这家，吹伤了那家，直吹得水干鹅飞，百姓倾家荡产！"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 18,
+              "end": 22,
+              "note": "水干了，鹅也飞光了。比喻民穷财尽。"
+            }
+          ]
         }
       ]
     }
   ],
-  "mode": "poem"
+  "mode": "paragraph"
 }

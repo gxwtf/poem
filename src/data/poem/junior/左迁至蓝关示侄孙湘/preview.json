@@ -10,7 +10,13 @@
             },
             {
               "char": "封",
-              "pinyin": "fēng"
+              "pinyin": "fēng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "这里指韩愈的谏书《论佛骨表》。"
+                }
+              ]
             },
             {
               "char": "朝",
@@ -72,8 +78,23 @@
           "translation": {
             "translation": "早晨我把一封谏书上奏给皇帝，晚上就被贬官到路途遥远的潮州。"
           },
-          "notes": []
-        },
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "早晨上奏。"
+            },
+            {
+              "start": 4,
+              "end": 6,
+              "note": "这里代指皇帝或朝廷。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": [
         {
           "sentence": [
             {
@@ -110,7 +131,13 @@
             },
             {
               "char": "肯",
-              "pinyin": "kěn"
+              "pinyin": "kěn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "岂肯，哪能。"
+                }
+              ]
             },
             {
               "char": "将",
@@ -144,8 +171,23 @@
           "translation": {
             "translation": "想替皇上除去有害的事，哪能因衰老就吝惜残余的生命。"
           },
-          "notes": []
-        },
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "这里指皇帝。"
+            },
+            {
+              "start": 5,
+              "end": 6,
+              "note": "有害的事，指迎奉佛骨的事。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": [
         {
           "sentence": [
             {
@@ -225,7 +267,11 @@
             "translation": "立马蓝关，积雪拥塞，连马也踟蹰不前。"
           },
           "notes": []
-        },
+        }
+      ]
+    },
+    {
+      "paragraph": [
         {
           "sentence": [
             {
@@ -296,10 +342,21 @@
           "translation": {
             "translation": "我知你远道而来应知道我此去凶多吉少，正好在潮州瘴气弥漫的江流边把我的尸骨收清。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 6,
+              "note": "应该有所打算。"
+            },
+            {
+              "start": 12,
+              "end": 14,
+              "note": "指岭南。潮州在岭南，古时说岭南多瘴气。"
+            }
+          ]
         }
       ]
     }
   ],
-  "mode": "paragraph"
+  "mode": "poem"
 }

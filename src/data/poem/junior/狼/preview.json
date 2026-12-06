@@ -10,7 +10,13 @@
             },
             {
               "char": "屠",
-              "pinyin": "tú"
+              "pinyin": "tú",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "屠户。"
+                }
+              ]
             },
             {
               "char": "晚",
@@ -46,7 +52,13 @@
             },
             {
               "char": "止",
-              "pinyin": "zhǐ"
+              "pinyin": "zhǐ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "仅，只。"
+                }
+              ]
             },
             {
               "char": "有",
@@ -116,7 +128,13 @@
           "translation": {
             "translation": "屠户在半路上遇到两只狼，（两只狼）紧跟着(他)走了很远。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 8,
+              "note": "跟随着走了很远。缀，跟随。"
+            }
+          ]
         }
       ]
     },
@@ -156,7 +174,13 @@
           "translation": {
             "translation": "屠户感到害怕，把骨头扔给狼。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 3,
+              "end": 5,
+              "note": "把骨头扔给狼。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -198,7 +222,13 @@
             },
             {
               "char": "从",
-              "pinyin": "cóng"
+              "pinyin": "cóng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "跟从。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -332,7 +362,13 @@
           "translation": {
             "translation": "骨头已经没有了，但两只狼像原来一样一起追赶屠户。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 12,
+              "note": "两只狼像原来一样一起追赶。并，一起。驱，追随、追赶。如故，跟原来一样。"
+            }
+          ]
         }
       ]
     },
@@ -350,7 +386,13 @@
             },
             {
               "char": "窘",
-              "pinyin": "jiǒng"
+              "pinyin": "jiǒng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "处境困迫，为难。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -388,13 +430,25 @@
           "translation": {
             "translation": "屠户感到处境危急，担心前后都受到狼的攻击。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 7,
+              "end": 9,
+              "note": "遭受它们的攻击。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "顾",
-              "pinyin": "gù"
+              "pinyin": "gù",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "看，视。"
+                }
+              ]
             },
             {
               "char": "野",
@@ -468,7 +522,18 @@
           "translation": {
             "translation": "他往旁边看了看发现田野中有个麦场，麦场的主人把柴草堆积在里面，覆盖成小山一样。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 8,
+              "end": 9,
+              "note": "堆积柴草。"
+            },
+            {
+              "start": 13,
+              "end": 16,
+              "note": "覆盖成小山一样。苫蔽，覆盖、遮盖。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -502,7 +567,13 @@
             },
             {
               "char": "弛",
-              "pinyin": "chí"
+              "pinyin": "chí",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "解除，卸下。"
+                }
+              ]
             },
             {
               "char": "担",
@@ -572,7 +643,13 @@
           "translation": {
             "translation": "两只狼不敢上前，瞪着眼睛看着屠户。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 8,
+              "note": "瞪眼朝着屠户。眈眈，凶狠注视的样子。"
+            }
+          ]
         }
       ]
     },
@@ -644,7 +721,23 @@
           "translation": {
             "translation": "一会儿，一只狼径直走开了，另一只狼像狗一样蹲坐在前面。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "一会儿。"
+            },
+            {
+              "start": 5,
+              "end": 6,
+              "note": "径直离开。径，径直。"
+            },
+            {
+              "start": 10,
+              "end": 13,
+              "note": "像狗似的蹲坐在前面。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -670,7 +763,13 @@
             },
             {
               "char": "瞑",
-              "pinyin": "míng"
+              "pinyin": "míng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "闭上眼睛。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -696,7 +795,18 @@
           "translation": {
             "translation": "时间长了，蹲坐在那里的那只狼的眼睛好像闭上了，神情很悠闲。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "时间长了。"
+            },
+            {
+              "start": 7,
+              "end": 9,
+              "note": "神情很悠闲。意，这里指神情、态度。暇，从容、悠闲。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -706,7 +816,13 @@
             },
             {
               "char": "暴",
-              "pinyin": "bào"
+              "pinyin": "bào",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "突然。"
+                }
+              ]
             },
             {
               "char": "起",
@@ -880,7 +996,18 @@
           "translation": {
             "translation": "他刚刚想离开上路，转身看柴草堆后面，另一只狼正在挖洞，想要从柴草堆中打洞来从后面攻击屠户。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 12,
+              "end": 14,
+              "note": "在柴草堆中打洞。洞，洞穴，这里指挖洞。"
+            },
+            {
+              "start": 18,
+              "end": 19,
+              "note": "从通道进入。隧，通道，这里是“从通道”的意思。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -914,7 +1041,13 @@
             },
             {
               "char": "尻",
-              "pinyin": "kāo"
+              "pinyin": "kāo",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "屁股。"
+                }
+              ]
             },
             {
               "char": "尾",
@@ -1014,7 +1147,13 @@
             },
             {
               "char": "盖",
-              "pinyin": "gài"
+              "pinyin": "gài",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "表示推测，相当于“大概”。一说承接上文，表示原因、理由。"
+                }
+              ]
             },
             {
               "char": "以",
@@ -1036,7 +1175,13 @@
           "translation": {
             "translation": "他才领悟到前面的狼假装睡觉，原来是用来诱引敌人的。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 5,
+              "note": "假装睡觉。寐，睡觉。"
+            }
+          ]
         }
       ]
     },
@@ -1054,7 +1199,13 @@
             },
             {
               "char": "黠",
-              "pinyin": "xiá"
+              "pinyin": "xiá",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "狡猾。"
+                }
+              ]
             },
             {
               "char": "矣",
@@ -1128,7 +1279,18 @@
           "translation": {
             "translation": "狼也是狡猾的，而眨眼间两只狼都被杀死了，禽兽的欺骗手段能有多少啊！"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 7,
+              "note": "一会儿。"
+            },
+            {
+              "start": 11,
+              "end": 18,
+              "note": "禽兽的诡诈手段能有多少呢？变诈，巧变诡诈。几何，多少，意思是能有多少。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1156,7 +1318,13 @@
           "translation": {
             "translation": "只是增加笑料罢了。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "只是增加笑料罢了。"
+            }
+          ]
         }
       ]
     }

@@ -10,7 +10,7 @@
           "content": [
             {
               "char": "子",
-              "pinyin": "zi",
+              "pinyin": "zǐ",
               "index": 0
             },
             {
@@ -84,7 +84,24 @@
               "index": 14
             }
           ],
-          "translation": "孔子说：“学了（知识）然后按一定的时间复习它（一说学习的道理在合适的时机去实践），不也是很愉快吗？"
+          "translation": "孔子说：“学了（知识）然后按一定的时间复习它（一说学习的道理在合适的时机去实践），不也是很愉快吗？",
+          "notes": [
+            {
+              "start": 0,
+              "end": 0,
+              "content": "古代对男子的尊称，这里指孔子。"
+            },
+            {
+              "start": 6,
+              "end": 7,
+              "content": "按时温习。时，按时。"
+            },
+            {
+              "start": 10,
+              "end": 13,
+              "content": "不是很愉快吗？不亦……乎，常用于表示委婉的反问。说，同“悦”，愉快。"
+            }
+          ]
         },
         {
           "content": [
@@ -100,7 +117,7 @@
             },
             {
               "char": "自",
-              "pinyin": "zi",
+              "pinyin": "zǐ",
               "index": 17
             },
             {
@@ -149,7 +166,8 @@
               "index": 26
             }
           ],
-          "translation": "有志同道合的人从远方来，不也是很快乐吗？"
+          "translation": "有志同道合的人从远方来，不也是很快乐吗？",
+          "notes": []
         },
         {
           "content": [
@@ -205,7 +223,7 @@
             },
             {
               "char": "子",
-              "pinyin": "zi",
+              "pinyin": "zǐ",
               "index": 37
             },
             {
@@ -224,32 +242,61 @@
               "index": 40
             }
           ],
-          "translation": "人家不了解我，我却不恼怒，不也是一个有德的君子吗？”"
+          "translation": "人家不了解我，我却不恼怒，不也是一个有德的君子吗？”",
+          "notes": [
+            {
+              "start": 5,
+              "end": 5,
+              "content": "生气，恼怒。"
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "content": "指有才德的人。"
+            }
+          ]
         },
         {
           "content": [
             {
-              "char": "《",
+              "char": "（",
               "pinyin": "",
               "index": 41
             },
             {
-              "char": "学",
-              "pinyin": "zeng",
+              "char": "《",
+              "pinyin": "",
               "index": 42
             },
             {
-              "char": "而",
-              "pinyin": "zi",
+              "char": "学",
+              "pinyin": "zeng",
               "index": 43
+            },
+            {
+              "char": "而",
+              "pinyin": "zǐ",
+              "index": 44
             },
             {
               "char": "》",
               "pinyin": "",
-              "index": 44
+              "index": 45
+            },
+            {
+              "char": "）",
+              "pinyin": "",
+              "index": 46
             }
           ],
-          "translation": "曾子说：“我每天多次反省自己：替别人办事是不是尽心竭力了？"
+          "translation": "曾子说：“我每天多次反省自己：替别人办事是不是尽心竭力了？",
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "content": "和下文的“为政”“雍也”“述而”等一样，都是《论语》的篇名，是从各篇第一章第一句中摘取出来的，并没有特别的意义。"
+            }
+          ]
         }
       ]
     },
@@ -260,215 +307,272 @@
             {
               "char": "曾",
               "pinyin": "yue",
-              "index": 45
+              "index": 47
             },
             {
               "char": "子",
               "pinyin": "wu",
-              "index": 46
+              "index": 48
             },
             {
               "char": "曰",
               "pinyin": "ri",
-              "index": 47
+              "index": 49
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 48
+              "index": 50
             },
             {
               "char": "“",
               "pinyin": "",
-              "index": 49
+              "index": 51
             },
             {
               "char": "吾",
               "pinyin": "san",
-              "index": 50
+              "index": 52
             },
             {
               "char": "日",
               "pinyin": "xing",
-              "index": 51
+              "index": 53
             },
             {
               "char": "三",
               "pinyin": "wu",
-              "index": 52
+              "index": 54
             },
             {
               "char": "省",
               "pinyin": "shen",
-              "index": 53
+              "index": 55
             },
             {
               "char": "吾",
               "pinyin": "wei",
-              "index": 54
+              "index": 56
             },
             {
               "char": "身",
               "pinyin": "ren",
-              "index": 55
+              "index": 57
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 56
+              "index": 58
             },
             {
               "char": "为",
               "pinyin": "mou",
-              "index": 57
+              "index": 59
             },
             {
               "char": "人",
               "pinyin": "er",
-              "index": 58
+              "index": 60
             },
             {
               "char": "谋",
               "pinyin": "bu",
-              "index": 59
+              "index": 61
             },
             {
               "char": "而",
               "pinyin": "zhong",
-              "index": 60
+              "index": 62
             },
             {
               "char": "不",
               "pinyin": "hu",
-              "index": 61
+              "index": 63
             },
             {
               "char": "忠",
               "pinyin": "yu",
-              "index": 62
+              "index": 64
             },
             {
               "char": "乎",
               "pinyin": "peng",
-              "index": 63
+              "index": 65
             },
             {
               "char": "？",
               "pinyin": "",
-              "index": 64
+              "index": 66
             }
           ],
-          "translation": "同朋友交往是不是诚实可信了？"
+          "translation": "同朋友交往是不是诚实可信了？",
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "content": "（前505—前436）姓曾，名参（shēn），字子舆，春秋末期鲁国人，孔子的弟子。"
+            },
+            {
+              "start": 5,
+              "end": 5,
+              "content": "人称代词，我。"
+            },
+            {
+              "start": 6,
+              "end": 6,
+              "content": "每天。"
+            },
+            {
+              "start": 7,
+              "end": 8,
+              "content": "多次进行自我检查。三，泛指多次。一说，实指，即下文所说的三个方面。省，自我检查、反省。"
+            },
+            {
+              "start": 12,
+              "end": 14,
+              "content": "替人谋划事情。"
+            },
+            {
+              "start": 17,
+              "end": 17,
+              "content": "竭尽自己的心力。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "与",
               "pinyin": "you",
-              "index": 65
+              "index": 67
             },
             {
               "char": "朋",
               "pinyin": "jiao",
-              "index": 66
+              "index": 68
             },
             {
               "char": "友",
               "pinyin": "er",
-              "index": 67
+              "index": 69
             },
             {
               "char": "交",
               "pinyin": "bu",
-              "index": 68
+              "index": 70
             },
             {
               "char": "而",
               "pinyin": "xin",
-              "index": 69
+              "index": 71
             },
             {
               "char": "不",
               "pinyin": "hu",
-              "index": 70
+              "index": 72
             },
             {
               "char": "信",
               "pinyin": "chuan",
-              "index": 71
+              "index": 73
             },
             {
               "char": "乎",
               "pinyin": "bu",
-              "index": 72
+              "index": 74
             },
             {
               "char": "？",
               "pinyin": "",
-              "index": 73
+              "index": 75
             }
           ],
-          "translation": "老师传授的知识是不是复习了？”"
+          "translation": "老师传授的知识是不是复习了？”",
+          "notes": [
+            {
+              "start": 6,
+              "end": 6,
+              "content": "诚信。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "传",
               "pinyin": "xi",
-              "index": 74
+              "index": 76
             },
             {
               "char": "不",
               "pinyin": "hu",
-              "index": 75
+              "index": 77
             },
             {
               "char": "习",
-              "pinyin": "zi",
-              "index": 76
+              "pinyin": "zǐ",
+              "index": 78
             },
             {
               "char": "乎",
               "pinyin": "yue",
-              "index": 77
+              "index": 79
             },
             {
               "char": "？",
               "pinyin": "",
-              "index": 78
+              "index": 80
             },
             {
               "char": "”",
               "pinyin": "",
-              "index": 79
+              "index": 81
             }
           ],
-          "translation": "孔子说：“我十五岁就立志学习，三十岁就能立足于世，四十岁（遇事）不再感到迷惑，五十岁知道哪些是不能为人力所支配的事情，六十岁能听得进不同的意见，七十岁可以随心所欲、收放自如，却又不超出规矩。”"
+          "translation": "孔子说：“我十五岁就立志学习，三十岁就能立足于世，四十岁（遇事）不再感到迷惑，五十岁知道哪些是不能为人力所支配的事情，六十岁能听得进不同的意见，七十岁可以随心所欲、收放自如，却又不超出规矩。”",
+          "notes": [
+            {
+              "start": 0,
+              "end": 0,
+              "content": "传授，这里指老师传授的知识。"
+            }
+          ]
         },
         {
           "content": [
             {
+              "char": "（",
+              "pinyin": "",
+              "index": 82
+            },
+            {
               "char": "《",
               "pinyin": "",
-              "index": 80
+              "index": 83
             },
             {
               "char": "学",
               "pinyin": "wu",
-              "index": 81
+              "index": 84
             },
             {
               "char": "而",
               "pinyin": "shi",
-              "index": 82
+              "index": 85
             },
             {
               "char": "》",
               "pinyin": "",
-              "index": 83
+              "index": 86
+            },
+            {
+              "char": "）",
+              "pinyin": "",
+              "index": 87
             }
           ],
-          "translation": "孔子说：“温习学过的知识，可以从中获得新的理解与体会，那么就可以凭借这一点去做老师了。”"
+          "translation": "孔子说：“温习学过的知识，可以从中获得新的理解与体会，那么就可以凭借这一点去做老师了。”",
+          "notes": []
         }
       ]
     },
@@ -479,280 +583,328 @@
             {
               "char": "子",
               "pinyin": "you",
-              "index": 84
+              "index": 88
             },
             {
               "char": "曰",
               "pinyin": "wu",
-              "index": 85
+              "index": 89
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 86
+              "index": 90
             },
             {
               "char": "“",
               "pinyin": "",
-              "index": 87
+              "index": 91
             },
             {
               "char": "吾",
               "pinyin": "er",
-              "index": 88
+              "index": 92
             },
             {
               "char": "十",
               "pinyin": "zhi",
-              "index": 89
+              "index": 93
             },
             {
               "char": "有",
               "pinyin": "yu",
-              "index": 90
+              "index": 94
             },
             {
               "char": "五",
               "pinyin": "xue",
-              "index": 91
+              "index": 95
             },
             {
               "char": "而",
               "pinyin": "san",
-              "index": 92
+              "index": 96
             },
             {
               "char": "志",
               "pinyin": "shi",
-              "index": 93
+              "index": 97
             },
             {
               "char": "于",
               "pinyin": "er",
-              "index": 94
+              "index": 98
             },
             {
               "char": "学",
               "pinyin": "li",
-              "index": 95
+              "index": 99
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 96
+              "index": 100
             },
             {
               "char": "三",
               "pinyin": "si",
-              "index": 97
+              "index": 101
             },
             {
               "char": "十",
               "pinyin": "shi",
-              "index": 98
+              "index": 102
             },
             {
               "char": "而",
               "pinyin": "er",
-              "index": 99
+              "index": 103
             },
             {
               "char": "立",
               "pinyin": "bu",
-              "index": 100
+              "index": 104
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 101
+              "index": 105
             },
             {
               "char": "四",
               "pinyin": "huo",
-              "index": 102
+              "index": 106
             },
             {
               "char": "十",
               "pinyin": "wu",
-              "index": 103
+              "index": 107
             },
             {
               "char": "而",
               "pinyin": "shi",
-              "index": 104
+              "index": 108
             },
             {
               "char": "不",
               "pinyin": "er",
-              "index": 105
+              "index": 109
             },
             {
               "char": "惑",
               "pinyin": "zhi",
-              "index": 106
+              "index": 110
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 107
+              "index": 111
             },
             {
               "char": "五",
               "pinyin": "tian",
-              "index": 108
+              "index": 112
             },
             {
               "char": "十",
               "pinyin": "ming",
-              "index": 109
+              "index": 113
             },
             {
               "char": "而",
               "pinyin": "liu",
-              "index": 110
+              "index": 114
             },
             {
               "char": "知",
               "pinyin": "shi",
-              "index": 111
+              "index": 115
             },
             {
               "char": "天",
               "pinyin": "er",
-              "index": 112
+              "index": 116
             },
             {
               "char": "命",
               "pinyin": "er",
-              "index": 113
+              "index": 117
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 114
+              "index": 118
             },
             {
               "char": "六",
               "pinyin": "shun",
-              "index": 115
+              "index": 119
             },
             {
               "char": "十",
               "pinyin": "qi",
-              "index": 116
+              "index": 120
             },
             {
               "char": "而",
               "pinyin": "shi",
-              "index": 117
+              "index": 121
             },
             {
               "char": "耳",
               "pinyin": "er",
-              "index": 118
+              "index": 122
             },
             {
               "char": "顺",
               "pinyin": "cong",
-              "index": 119
+              "index": 123
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 120
+              "index": 124
             },
             {
               "char": "七",
               "pinyin": "xin",
-              "index": 121
+              "index": 125
             },
             {
               "char": "十",
               "pinyin": "suo",
-              "index": 122
+              "index": 126
             },
             {
               "char": "而",
               "pinyin": "yu",
-              "index": 123
+              "index": 127
             },
             {
               "char": "从",
               "pinyin": "bu",
-              "index": 124
+              "index": 128
             },
             {
               "char": "心",
               "pinyin": "yu",
-              "index": 125
+              "index": 129
             },
             {
               "char": "所",
               "pinyin": "ju",
-              "index": 126
+              "index": 130
             },
             {
               "char": "欲",
-              "pinyin": "zi",
-              "index": 127
+              "pinyin": "zǐ",
+              "index": 131
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 128
+              "index": 132
             },
             {
               "char": "不",
               "pinyin": "yue",
-              "index": 129
+              "index": 133
             },
             {
               "char": "逾",
               "pinyin": "wen",
-              "index": 130
+              "index": 134
             },
             {
               "char": "矩",
               "pinyin": "gu",
-              "index": 131
+              "index": 135
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 132
+              "index": 136
             },
             {
               "char": "”",
               "pinyin": "",
-              "index": 133
+              "index": 137
             }
           ],
-          "translation": "孔子说：“只是学习却不思考就会感到迷茫而无所适从，只是思考却不学习就会心中充满疑惑而无定见。”"
+          "translation": "孔子说：“只是学习却不思考就会感到迷茫而无所适从，只是思考却不学习就会心中充满疑惑而无定见。”",
+          "notes": [
+            {
+              "start": 5,
+              "end": 7,
+              "content": "十五岁。有，同“又”，用于整数和零数之间。"
+            },
+            {
+              "start": 16,
+              "end": 16,
+              "content": "立身，指能有所成就。"
+            },
+            {
+              "start": 22,
+              "end": 22,
+              "content": "疑惑。"
+            },
+            {
+              "start": 28,
+              "end": 29,
+              "content": "上天的意旨。古人认为天是世间万物的主宰。命，命令。"
+            },
+            {
+              "start": 34,
+              "end": 35,
+              "content": "对此有多种解释，通常认为是指能听得进不同的意见。"
+            },
+            {
+              "start": 40,
+              "end": 43,
+              "content": "顺从意愿。"
+            },
+            {
+              "start": 46,
+              "end": 47,
+              "content": "越过法度。逾，越过。矩，法度。"
+            }
+          ]
         },
         {
           "content": [
             {
+              "char": "（",
+              "pinyin": "",
+              "index": 138
+            },
+            {
               "char": "《",
               "pinyin": "",
-              "index": 134
+              "index": 139
             },
             {
               "char": "为",
               "pinyin": "er",
-              "index": 135
+              "index": 140
             },
             {
               "char": "政",
               "pinyin": "zhi",
-              "index": 136
+              "index": 141
             },
             {
               "char": "》",
               "pinyin": "",
-              "index": 137
+              "index": 142
+            },
+            {
+              "char": "）",
+              "pinyin": "",
+              "index": 143
             }
           ],
-          "translation": "孔子说：“颜回的品质是多么高尚啊！"
+          "translation": "孔子说：“颜回的品质是多么高尚啊！",
+          "notes": []
         }
       ]
     },
@@ -763,115 +915,133 @@
             {
               "char": "子",
               "pinyin": "xin",
-              "index": 138
+              "index": 144
             },
             {
               "char": "曰",
               "pinyin": "ke",
-              "index": 139
+              "index": 145
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 140
+              "index": 146
             },
             {
               "char": "“",
               "pinyin": "",
-              "index": 141
+              "index": 147
             },
             {
               "char": "温",
               "pinyin": "yi",
-              "index": 142
+              "index": 148
             },
             {
               "char": "故",
               "pinyin": "wei",
-              "index": 143
+              "index": 149
             },
             {
               "char": "而",
               "pinyin": "shi",
-              "index": 144
+              "index": 150
             },
             {
               "char": "知",
               "pinyin": "yi",
-              "index": 145
+              "index": 151
             },
             {
               "char": "新",
-              "pinyin": "zi",
-              "index": 146
+              "pinyin": "zǐ",
+              "index": 152
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 147
+              "index": 153
             },
             {
               "char": "可",
               "pinyin": "yue",
-              "index": 148
+              "index": 154
             },
             {
               "char": "以",
               "pinyin": "xue",
-              "index": 149
-            },
-            {
-              "char": "为",
-              "pinyin": "er",
-              "index": 150
-            },
-            {
-              "char": "师",
-              "pinyin": "bu",
-              "index": 151
-            },
-            {
-              "char": "矣",
-              "pinyin": "si",
-              "index": 152
-            },
-            {
-              "char": "。",
-              "pinyin": "",
-              "index": 153
-            },
-            {
-              "char": "”",
-              "pinyin": "",
-              "index": 154
-            }
-          ],
-          "translation": "一碗饭，一瓢水，住在简陋的小巷中，别人都忍受不了这种穷困清苦，颜回却没有改变他的乐趣。"
-        },
-        {
-          "content": [
-            {
-              "char": "《",
-              "pinyin": "",
               "index": 155
             },
             {
               "char": "为",
-              "pinyin": "ze",
+              "pinyin": "er",
               "index": 156
+            },
+            {
+              "char": "师",
+              "pinyin": "bu",
+              "index": 157
+            },
+            {
+              "char": "矣",
+              "pinyin": "si",
+              "index": 158
+            },
+            {
+              "char": "。",
+              "pinyin": "",
+              "index": 159
+            },
+            {
+              "char": "”",
+              "pinyin": "",
+              "index": 160
+            }
+          ],
+          "translation": "一碗饭，一瓢水，住在简陋的小巷中，别人都忍受不了这种穷困清苦，颜回却没有改变他的乐趣。",
+          "notes": [
+            {
+              "start": 4,
+              "end": 8,
+              "content": "温习学过的知识，可以得到新的理解和体会。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "char": "（",
+              "pinyin": "",
+              "index": 161
+            },
+            {
+              "char": "《",
+              "pinyin": "",
+              "index": 162
+            },
+            {
+              "char": "为",
+              "pinyin": "ze",
+              "index": 163
             },
             {
               "char": "政",
               "pinyin": "wang",
-              "index": 157
+              "index": 164
             },
             {
               "char": "》",
               "pinyin": "",
-              "index": 158
+              "index": 165
+            },
+            {
+              "char": "）",
+              "pinyin": "",
+              "index": 166
             }
           ],
-          "translation": "颜回的品质是多么高尚啊！”"
+          "translation": "颜回的品质是多么高尚啊！”",
+          "notes": []
         }
       ]
     },
@@ -882,125 +1052,148 @@
             {
               "char": "子",
               "pinyin": "si",
-              "index": 159
+              "index": 167
             },
             {
               "char": "曰",
               "pinyin": "er",
-              "index": 160
+              "index": 168
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 161
+              "index": 169
             },
             {
               "char": "“",
               "pinyin": "",
-              "index": 162
+              "index": 170
             },
             {
               "char": "学",
               "pinyin": "bu",
-              "index": 163
+              "index": 171
             },
             {
               "char": "而",
               "pinyin": "xue",
-              "index": 164
+              "index": 172
             },
             {
               "char": "不",
               "pinyin": "ze",
-              "index": 165
+              "index": 173
             },
             {
               "char": "思",
               "pinyin": "dai",
-              "index": 166
+              "index": 174
             },
             {
               "char": "则",
-              "pinyin": "zi",
-              "index": 167
+              "pinyin": "zǐ",
+              "index": 175
             },
             {
               "char": "罔",
               "pinyin": "yue",
-              "index": 168
+              "index": 176
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 169
+              "index": 177
             },
             {
               "char": "思",
               "pinyin": "xian",
-              "index": 170
+              "index": 178
             },
             {
               "char": "而",
               "pinyin": "zai",
-              "index": 171
+              "index": 179
             },
             {
               "char": "不",
               "pinyin": "hui",
-              "index": 172
+              "index": 180
             },
             {
               "char": "学",
               "pinyin": "ye",
-              "index": 173
+              "index": 181
             },
             {
               "char": "则",
               "pinyin": "yi",
-              "index": 174
+              "index": 182
             },
             {
               "char": "殆",
               "pinyin": "dan",
-              "index": 175
+              "index": 183
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 176
+              "index": 184
             },
             {
               "char": "”",
               "pinyin": "",
-              "index": 177
+              "index": 185
             }
           ],
-          "translation": "孔子说：“知道学习的人比不上爱好学习的人；"
+          "translation": "孔子说：“知道学习的人比不上爱好学习的人；",
+          "notes": [
+            {
+              "start": 9,
+              "end": 9,
+              "content": "迷惑，意思是感到迷茫而无所适从。"
+            },
+            {
+              "start": 16,
+              "end": 16,
+              "content": "疑惑。"
+            }
+          ]
         },
         {
           "content": [
             {
+              "char": "（",
+              "pinyin": "",
+              "index": 186
+            },
+            {
               "char": "《",
               "pinyin": "",
-              "index": 178
+              "index": 187
             },
             {
               "char": "为",
               "pinyin": "shi",
-              "index": 179
+              "index": 188
             },
             {
               "char": "政",
               "pinyin": "yi",
-              "index": 180
+              "index": 189
             },
             {
               "char": "》",
               "pinyin": "",
-              "index": 181
+              "index": 190
+            },
+            {
+              "char": "）",
+              "pinyin": "",
+              "index": 191
             }
           ],
-          "translation": "爱好学习的人比不上以学习为乐的人。”"
+          "translation": "爱好学习的人比不上以学习为乐的人。”",
+          "notes": []
         }
       ]
     },
@@ -1011,140 +1204,97 @@
             {
               "char": "子",
               "pinyin": "piao",
-              "index": 182
+              "index": 192
             },
             {
               "char": "曰",
               "pinyin": "yin",
-              "index": 183
+              "index": 193
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 184
+              "index": 194
             },
             {
               "char": "“",
               "pinyin": "",
-              "index": 185
+              "index": 195
             },
             {
               "char": "贤",
               "pinyin": "zai",
-              "index": 186
+              "index": 196
             },
             {
               "char": "哉",
               "pinyin": "lou",
-              "index": 187
+              "index": 197
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 188
+              "index": 198
             },
             {
               "char": "回",
               "pinyin": "xiang",
-              "index": 189
+              "index": 199
             },
             {
               "char": "也",
               "pinyin": "ren",
-              "index": 190
+              "index": 200
             },
             {
               "char": "！",
               "pinyin": "",
-              "index": 191
+              "index": 201
             }
           ],
-          "translation": "孔子说：“我整天吃粗陋的饭食，喝冷水，弯着胳膊做枕头，也自得其乐。"
+          "translation": "孔子说：“我整天吃粗陋的饭食，喝冷水，弯着胳膊做枕头，也自得其乐。",
+          "notes": [
+            {
+              "start": 7,
+              "end": 7,
+              "content": "即颜回（前521—前490），字子渊，春秋末期鲁国人，孔子的弟子。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "一",
               "pinyin": "bu",
-              "index": 192
+              "index": 202
             },
             {
               "char": "箪",
               "pinyin": "kan",
-              "index": 193
+              "index": 203
             },
             {
               "char": "食",
               "pinyin": "qi",
-              "index": 194
+              "index": 204
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 195
+              "index": 205
             },
             {
               "char": "一",
               "pinyin": "you",
-              "index": 196
+              "index": 206
             },
             {
               "char": "瓢",
               "pinyin": "hui",
-              "index": 197
-            },
-            {
-              "char": "饮",
-              "pinyin": "ye",
-              "index": 198
-            },
-            {
-              "char": "，",
-              "pinyin": "",
-              "index": 199
-            },
-            {
-              "char": "在",
-              "pinyin": "bu",
-              "index": 200
-            },
-            {
-              "char": "陋",
-              "pinyin": "gai",
-              "index": 201
-            },
-            {
-              "char": "巷",
-              "pinyin": "qi",
-              "index": 202
-            },
-            {
-              "char": "，",
-              "pinyin": "",
-              "index": 203
-            },
-            {
-              "char": "人",
-              "pinyin": "le",
-              "index": 204
-            },
-            {
-              "char": "不",
-              "pinyin": "xian",
-              "index": 205
-            },
-            {
-              "char": "堪",
-              "pinyin": "zai",
-              "index": 206
-            },
-            {
-              "char": "其",
-              "pinyin": "hui",
               "index": 207
             },
             {
-              "char": "忧",
+              "char": "饮",
               "pinyin": "ye",
               "index": 208
             },
@@ -1154,53 +1304,48 @@
               "index": 209
             },
             {
-              "char": "回",
-              "pinyin": "zi",
+              "char": "在",
+              "pinyin": "bu",
               "index": 210
             },
             {
-              "char": "也",
-              "pinyin": "yue",
+              "char": "陋",
+              "pinyin": "gai",
               "index": 211
             },
             {
-              "char": "不",
-              "pinyin": "zhi",
+              "char": "巷",
+              "pinyin": "qi",
               "index": 212
             },
             {
-              "char": "改",
-              "pinyin": "zhi",
+              "char": "，",
+              "pinyin": "",
               "index": 213
             },
             {
-              "char": "其",
-              "pinyin": "zhe",
+              "char": "人",
+              "pinyin": "le",
               "index": 214
             },
             {
-              "char": "乐",
-              "pinyin": "bu",
+              "char": "不",
+              "pinyin": "xian",
               "index": 215
             },
             {
-              "char": "。",
-              "pinyin": "",
+              "char": "堪",
+              "pinyin": "zai",
               "index": 216
-            }
-          ],
-          "translation": "用不正当的手段得来的富贵，我把它看作天上的浮云。”"
-        },
-        {
-          "content": [
+            },
             {
-              "char": "贤",
-              "pinyin": "ru",
+              "char": "其",
+              "pinyin": "hui",
               "index": 217
             },
             {
-              "char": "哉",
-              "pinyin": "hao",
+              "char": "忧",
+              "pinyin": "ye",
               "index": 218
             },
             {
@@ -1210,51 +1355,130 @@
             },
             {
               "char": "回",
-              "pinyin": "zhi",
+              "pinyin": "zǐ",
               "index": 220
             },
             {
               "char": "也",
-              "pinyin": "zhe",
+              "pinyin": "yue",
               "index": 221
             },
             {
-              "char": "！",
-              "pinyin": "",
+              "char": "不",
+              "pinyin": "zhi",
               "index": 222
             },
             {
-              "char": "”",
-              "pinyin": "",
+              "char": "改",
+              "pinyin": "zhi",
               "index": 223
+            },
+            {
+              "char": "其",
+              "pinyin": "zhe",
+              "index": 224
+            },
+            {
+              "char": "乐",
+              "pinyin": "bu",
+              "index": 225
+            },
+            {
+              "char": "。",
+              "pinyin": "",
+              "index": 226
             }
           ],
-          "translation": "孔子说：“多人同行，其中必定有人可以做我老师的人。"
+          "translation": "用不正当的手段得来的富贵，我把它看作天上的浮云。”",
+          "notes": [
+            {
+              "start": 1,
+              "end": 1,
+              "content": "古代盛饭用的圆形竹器，也有用芦苇等制成的。"
+            },
+            {
+              "start": 14,
+              "end": 14,
+              "content": "能忍受。"
+            }
+          ]
         },
         {
           "content": [
             {
+              "char": "贤",
+              "pinyin": "ru",
+              "index": 227
+            },
+            {
+              "char": "哉",
+              "pinyin": "hao",
+              "index": 228
+            },
+            {
+              "char": "，",
+              "pinyin": "",
+              "index": 229
+            },
+            {
+              "char": "回",
+              "pinyin": "zhi",
+              "index": 230
+            },
+            {
+              "char": "也",
+              "pinyin": "zhe",
+              "index": 231
+            },
+            {
+              "char": "！",
+              "pinyin": "",
+              "index": 232
+            },
+            {
+              "char": "”",
+              "pinyin": "",
+              "index": 233
+            }
+          ],
+          "translation": "孔子说：“多人同行，其中必定有人可以做我老师的人。",
+          "notes": []
+        },
+        {
+          "content": [
+            {
+              "char": "（",
+              "pinyin": "",
+              "index": 234
+            },
+            {
               "char": "《",
               "pinyin": "",
-              "index": 224
+              "index": 235
             },
             {
               "char": "雍",
               "pinyin": "hao",
-              "index": 225
+              "index": 236
             },
             {
               "char": "也",
               "pinyin": "zhi",
-              "index": 226
+              "index": 237
             },
             {
               "char": "》",
               "pinyin": "",
-              "index": 227
+              "index": 238
+            },
+            {
+              "char": "）",
+              "pinyin": "",
+              "index": 239
             }
           ],
-          "translation": "我选择他好的方面向他学习，看到他不好的方面就对照自己，改正自己的缺点。”"
+          "translation": "我选择他好的方面向他学习，看到他不好的方面就对照自己，改正自己的缺点。”",
+          "notes": []
         }
       ]
     },
@@ -1265,145 +1489,178 @@
             {
               "char": "子",
               "pinyin": "zhe",
-              "index": 228
+              "index": 240
             },
             {
               "char": "曰",
               "pinyin": "bu",
-              "index": 229
+              "index": 241
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 230
+              "index": 242
             },
             {
               "char": "“",
               "pinyin": "",
-              "index": 231
+              "index": 243
             },
             {
               "char": "知",
               "pinyin": "ru",
-              "index": 232
+              "index": 244
             },
             {
               "char": "之",
               "pinyin": "le",
-              "index": 233
+              "index": 245
             },
             {
               "char": "者",
               "pinyin": "zhi",
-              "index": 234
+              "index": 246
             },
             {
               "char": "不",
               "pinyin": "zhe",
-              "index": 235
+              "index": 247
             },
             {
               "char": "如",
-              "pinyin": "zi",
-              "index": 236
+              "pinyin": "zǐ",
+              "index": 248
             },
             {
               "char": "好",
               "pinyin": "yue",
-              "index": 237
+              "index": 249
             },
             {
               "char": "之",
               "pinyin": "fan",
-              "index": 238
+              "index": 250
             },
             {
               "char": "者",
               "pinyin": "shu",
-              "index": 239
+              "index": 251
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 240
+              "index": 252
             },
             {
               "char": "好",
               "pinyin": "shi",
-              "index": 241
+              "index": 253
             },
             {
               "char": "之",
               "pinyin": "yin",
-              "index": 242
+              "index": 254
             },
             {
               "char": "者",
               "pinyin": "shui",
-              "index": 243
+              "index": 255
             },
             {
               "char": "不",
               "pinyin": "qu",
-              "index": 244
+              "index": 256
             },
             {
               "char": "如",
               "pinyin": "gong",
-              "index": 245
+              "index": 257
             },
             {
               "char": "乐",
               "pinyin": "er",
-              "index": 246
+              "index": 258
             },
             {
               "char": "之",
               "pinyin": "zhen",
-              "index": 247
+              "index": 259
             },
             {
               "char": "者",
               "pinyin": "zhi",
-              "index": 248
+              "index": 260
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 249
+              "index": 261
             },
             {
               "char": "”",
               "pinyin": "",
-              "index": 250
+              "index": 262
             }
           ],
-          "translation": "孔子在河边感叹道：“时光的流逝就像这河水一样啊！"
+          "translation": "孔子在河边感叹道：“时光的流逝就像这河水一样啊！",
+          "notes": [
+            {
+              "start": 5,
+              "end": 5,
+              "content": "代词，它，指学问和事业。一说，指仁德。"
+            },
+            {
+              "start": 6,
+              "end": 6,
+              "content": "代词，……的人。"
+            },
+            {
+              "start": 9,
+              "end": 9,
+              "content": "喜爱，爱好。"
+            },
+            {
+              "start": 18,
+              "end": 18,
+              "content": "以……为快乐。"
+            }
+          ]
         },
         {
           "content": [
             {
+              "char": "（",
+              "pinyin": "",
+              "index": 263
+            },
+            {
               "char": "《",
               "pinyin": "",
-              "index": 251
+              "index": 264
             },
             {
               "char": "雍",
               "pinyin": "le",
-              "index": 252
+              "index": 265
             },
             {
               "char": "也",
               "pinyin": "yi",
-              "index": 253
+              "index": 266
             },
             {
               "char": "》",
               "pinyin": "",
-              "index": 254
+              "index": 267
+            },
+            {
+              "char": "）",
+              "pinyin": "",
+              "index": 268
             }
           ],
-          "translation": "日夜不停地流淌。”"
+          "translation": "日夜不停地流淌。”",
+          "notes": []
         }
       ]
     },
@@ -1414,156 +1671,81 @@
             {
               "char": "子",
               "pinyin": "zai",
-              "index": 255
+              "index": 269
             },
             {
               "char": "曰",
               "pinyin": "qi",
-              "index": 256
+              "index": 270
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 257
+              "index": 271
             },
             {
               "char": "“",
               "pinyin": "",
-              "index": 258
+              "index": 272
             },
             {
               "char": "饭",
               "pinyin": "zhong",
-              "index": 259
+              "index": 273
             },
             {
               "char": "疏",
               "pinyin": "yi",
-              "index": 260
+              "index": 274
             },
             {
               "char": "食",
               "pinyin": "bu",
-              "index": 261
+              "index": 275
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 262
+              "index": 276
             },
             {
               "char": "饮",
               "pinyin": "yi",
-              "index": 263
+              "index": 277
             },
             {
               "char": "水",
               "pinyin": "er",
-              "index": 264
+              "index": 278
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 265
+              "index": 279
             },
             {
               "char": "曲",
               "pinyin": "fu",
-              "index": 266
+              "index": 280
             },
             {
               "char": "肱",
               "pinyin": "qie",
-              "index": 267
+              "index": 281
             },
             {
               "char": "而",
               "pinyin": "gui",
-              "index": 268
+              "index": 282
             },
             {
               "char": "枕",
               "pinyin": "yu",
-              "index": 269
+              "index": 283
             },
             {
               "char": "之",
               "pinyin": "wo",
-              "index": 270
-            },
-            {
-              "char": "，",
-              "pinyin": "",
-              "index": 271
-            },
-            {
-              "char": "乐",
-              "pinyin": "ru",
-              "index": 272
-            },
-            {
-              "char": "亦",
-              "pinyin": "fu",
-              "index": 273
-            },
-            {
-              "char": "在",
-              "pinyin": "yun",
-              "index": 274
-            },
-            {
-              "char": "其",
-              "pinyin": "zi",
-              "index": 275
-            },
-            {
-              "char": "中",
-              "pinyin": "yue",
-              "index": 276
-            },
-            {
-              "char": "矣",
-              "pinyin": "san",
-              "index": 277
-            },
-            {
-              "char": "。",
-              "pinyin": "",
-              "index": 278
-            }
-          ],
-          "translation": "孔子说：“军队的主帅可以改变，普通人的志向却不可改变。”"
-        },
-        {
-          "content": [
-            {
-              "char": "不",
-              "pinyin": "ren",
-              "index": 279
-            },
-            {
-              "char": "义",
-              "pinyin": "xing",
-              "index": 280
-            },
-            {
-              "char": "而",
-              "pinyin": "bi",
-              "index": 281
-            },
-            {
-              "char": "富",
-              "pinyin": "you",
-              "index": 282
-            },
-            {
-              "char": "且",
-              "pinyin": "wo",
-              "index": 283
-            },
-            {
-              "char": "贵",
-              "pinyin": "shi",
               "index": 284
             },
             {
@@ -1572,67 +1754,177 @@
               "index": 285
             },
             {
-              "char": "于",
-              "pinyin": "yan",
+              "char": "乐",
+              "pinyin": "ru",
               "index": 286
             },
             {
-              "char": "我",
-              "pinyin": "ze",
+              "char": "亦",
+              "pinyin": "fu",
               "index": 287
             },
             {
-              "char": "如",
-              "pinyin": "qi",
+              "char": "在",
+              "pinyin": "yun",
               "index": 288
             },
             {
-              "char": "浮",
-              "pinyin": "shan",
+              "char": "其",
+              "pinyin": "zǐ",
               "index": 289
             },
             {
-              "char": "云",
-              "pinyin": "zhe",
+              "char": "中",
+              "pinyin": "yue",
               "index": 290
+            },
+            {
+              "char": "矣",
+              "pinyin": "san",
+              "index": 291
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 291
-            },
-            {
-              "char": "”",
-              "pinyin": "",
               "index": 292
             }
           ],
-          "translation": "子夏说：“博闻广学又坚持自己的志向，仔细地求问，多考虑当前的事，仁德就在其中了。”"
+          "translation": "孔子说：“军队的主帅可以改变，普通人的志向却不可改变。”",
+          "notes": [
+            {
+              "start": 4,
+              "end": 9,
+              "content": "吃粗粮，喝冷水。饭，吃。疏食，粗粮。水，文言文中称冷水为“水”，热水为“汤”。"
+            },
+            {
+              "start": 12,
+              "end": 12,
+              "content": "胳膊上从肩到肘的部分，这里指胳膊。"
+            }
+          ]
         },
         {
           "content": [
             {
-              "char": "《",
-              "pinyin": "",
+              "char": "不",
+              "pinyin": "ren",
               "index": 293
             },
             {
-              "char": "述",
-              "pinyin": "er",
+              "char": "义",
+              "pinyin": "xing",
               "index": 294
             },
             {
               "char": "而",
-              "pinyin": "cong",
+              "pinyin": "bi",
               "index": 295
+            },
+            {
+              "char": "富",
+              "pinyin": "you",
+              "index": 296
+            },
+            {
+              "char": "且",
+              "pinyin": "wo",
+              "index": 297
+            },
+            {
+              "char": "贵",
+              "pinyin": "shi",
+              "index": 298
+            },
+            {
+              "char": "，",
+              "pinyin": "",
+              "index": 299
+            },
+            {
+              "char": "于",
+              "pinyin": "yan",
+              "index": 300
+            },
+            {
+              "char": "我",
+              "pinyin": "ze",
+              "index": 301
+            },
+            {
+              "char": "如",
+              "pinyin": "qi",
+              "index": 302
+            },
+            {
+              "char": "浮",
+              "pinyin": "shan",
+              "index": 303
+            },
+            {
+              "char": "云",
+              "pinyin": "zhe",
+              "index": 304
+            },
+            {
+              "char": "。",
+              "pinyin": "",
+              "index": 305
+            },
+            {
+              "char": "”",
+              "pinyin": "",
+              "index": 306
+            }
+          ],
+          "translation": "子夏说：“博闻广学又坚持自己的志向，仔细地求问，多考虑当前的事，仁德就在其中了。”",
+          "notes": [
+            {
+              "start": 7,
+              "end": 7,
+              "content": "介词，对，对于。"
+            },
+            {
+              "start": 9,
+              "end": 11,
+              "content": "像浮云一样。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "char": "（",
+              "pinyin": "",
+              "index": 307
+            },
+            {
+              "char": "《",
+              "pinyin": "",
+              "index": 308
+            },
+            {
+              "char": "述",
+              "pinyin": "er",
+              "index": 309
+            },
+            {
+              "char": "而",
+              "pinyin": "cong",
+              "index": 310
             },
             {
               "char": "》",
               "pinyin": "",
-              "index": 296
+              "index": 311
+            },
+            {
+              "char": "）",
+              "pinyin": "",
+              "index": 312
             }
           ],
-          "translation": ""
+          "translation": "",
+          "notes": []
         }
       ]
     },
@@ -1643,453 +1935,367 @@
             {
               "char": "子",
               "pinyin": "zhi",
-              "index": 297
+              "index": 313
             },
             {
               "char": "曰",
               "pinyin": "qi",
-              "index": 298
+              "index": 314
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 299
+              "index": 315
             },
             {
               "char": "“",
               "pinyin": "",
-              "index": 300
+              "index": 316
             },
             {
               "char": "三",
               "pinyin": "bu",
-              "index": 301
+              "index": 317
             },
             {
               "char": "人",
               "pinyin": "shan",
-              "index": 302
+              "index": 318
             },
             {
               "char": "行",
               "pinyin": "zhe",
-              "index": 303
+              "index": 319
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 304
+              "index": 320
             },
             {
               "char": "必",
               "pinyin": "er",
-              "index": 305
+              "index": 321
             },
             {
               "char": "有",
               "pinyin": "gai",
-              "index": 306
+              "index": 322
             },
             {
               "char": "我",
               "pinyin": "zhi",
-              "index": 307
+              "index": 323
             },
             {
               "char": "师",
-              "pinyin": "zi",
-              "index": 308
+              "pinyin": "zǐ",
+              "index": 324
             },
             {
               "char": "焉",
               "pinyin": "zai",
-              "index": 309
-            },
-            {
-              "char": "。",
-              "pinyin": "",
-              "index": 310
-            }
-          ],
-          "translation": ""
-        },
-        {
-          "content": [
-            {
-              "char": "择",
-              "pinyin": "chuan",
-              "index": 311
-            },
-            {
-              "char": "其",
-              "pinyin": "shang",
-              "index": 312
-            },
-            {
-              "char": "善",
-              "pinyin": "yue",
-              "index": 313
-            },
-            {
-              "char": "者",
-              "pinyin": "shi",
-              "index": 314
-            },
-            {
-              "char": "而",
-              "pinyin": "zhe",
-              "index": 315
-            },
-            {
-              "char": "从",
-              "pinyin": "ru",
-              "index": 316
-            },
-            {
-              "char": "之",
-              "pinyin": "si",
-              "index": 317
-            },
-            {
-              "char": "，",
-              "pinyin": "",
-              "index": 318
-            },
-            {
-              "char": "其",
-              "pinyin": "fu",
-              "index": 319
-            },
-            {
-              "char": "不",
-              "pinyin": "bu",
-              "index": 320
-            },
-            {
-              "char": "善",
-              "pinyin": "she",
-              "index": 321
-            },
-            {
-              "char": "者",
-              "pinyin": "zhou",
-              "index": 322
-            },
-            {
-              "char": "而",
-              "pinyin": "ye",
-              "index": 323
-            },
-            {
-              "char": "改",
-              "pinyin": "zi",
-              "index": 324
-            },
-            {
-              "char": "之",
-              "pinyin": "yue",
               "index": 325
             },
             {
               "char": "。",
               "pinyin": "",
               "index": 326
-            },
-            {
-              "char": "”",
-              "pinyin": "",
-              "index": 327
             }
           ],
-          "translation": ""
+          "translation": "",
+          "notes": [
+            {
+              "start": 12,
+              "end": 12,
+              "content": "于此，意思是在其中。"
+            }
+          ]
         },
         {
           "content": [
             {
-              "char": "《",
-              "pinyin": "",
+              "char": "择",
+              "pinyin": "chuan",
+              "index": 327
+            },
+            {
+              "char": "其",
+              "pinyin": "shang",
               "index": 328
             },
             {
-              "char": "述",
-              "pinyin": "san",
+              "char": "善",
+              "pinyin": "yue",
               "index": 329
             },
             {
-              "char": "而",
-              "pinyin": "jun",
+              "char": "者",
+              "pinyin": "shi",
               "index": 330
             },
             {
-              "char": "》",
-              "pinyin": "",
+              "char": "而",
+              "pinyin": "zhe",
               "index": 331
-            }
-          ],
-          "translation": ""
-        }
-      ]
-    },
-    {
-      "sentences": [
-        {
-          "content": [
+            },
             {
-              "char": "子",
-              "pinyin": "ke",
+              "char": "从",
+              "pinyin": "ru",
               "index": 332
             },
             {
-              "char": "在",
-              "pinyin": "duo",
+              "char": "之",
+              "pinyin": "si",
               "index": 333
             },
             {
-              "char": "川",
-              "pinyin": "shuai",
+              "char": "，",
+              "pinyin": "",
               "index": 334
             },
             {
-              "char": "上",
-              "pinyin": "ye",
+              "char": "其",
+              "pinyin": "fu",
               "index": 335
             },
             {
-              "char": "曰",
-              "pinyin": "pi",
+              "char": "不",
+              "pinyin": "bu",
               "index": 336
             },
             {
-              "char": "：",
-              "pinyin": "",
+              "char": "善",
+              "pinyin": "she",
               "index": 337
             },
             {
-              "char": "“",
-              "pinyin": "",
+              "char": "者",
+              "pinyin": "zhou",
               "index": 338
             },
             {
-              "char": "逝",
-              "pinyin": "fu",
+              "char": "而",
+              "pinyin": "ye",
               "index": 339
             },
             {
-              "char": "者",
-              "pinyin": "bu",
+              "char": "改",
+              "pinyin": "zǐ",
               "index": 340
             },
             {
-              "char": "如",
-              "pinyin": "ke",
+              "char": "之",
+              "pinyin": "yue",
               "index": 341
             },
             {
-              "char": "斯",
-              "pinyin": "duo",
+              "char": "。",
+              "pinyin": "",
               "index": 342
             },
             {
-              "char": "夫",
-              "pinyin": "zhi",
+              "char": "”",
+              "pinyin": "",
               "index": 343
-            },
+            }
+          ],
+          "translation": "",
+          "notes": [
             {
-              "char": "，",
+              "start": 2,
+              "end": 3,
+              "content": "好的方面，优点。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "char": "（",
               "pinyin": "",
               "index": 344
             },
             {
-              "char": "不",
-              "pinyin": "ye",
+              "char": "《",
+              "pinyin": "",
               "index": 345
             },
             {
-              "char": "舍",
-              "pinyin": "zi",
+              "char": "述",
+              "pinyin": "san",
               "index": 346
+            },
+            {
+              "char": "而",
+              "pinyin": "jun",
+              "index": 347
+            },
+            {
+              "char": "》",
+              "pinyin": "",
+              "index": 348
+            },
+            {
+              "char": "）",
+              "pinyin": "",
+              "index": 349
+            }
+          ],
+          "translation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "sentences": [
+        {
+          "content": [
+            {
+              "char": "子",
+              "pinyin": "ke",
+              "index": 350
+            },
+            {
+              "char": "在",
+              "pinyin": "duo",
+              "index": 351
+            },
+            {
+              "char": "川",
+              "pinyin": "shuai",
+              "index": 352
+            },
+            {
+              "char": "上",
+              "pinyin": "ye",
+              "index": 353
+            },
+            {
+              "char": "曰",
+              "pinyin": "pi",
+              "index": 354
+            },
+            {
+              "char": "：",
+              "pinyin": "",
+              "index": 355
+            },
+            {
+              "char": "“",
+              "pinyin": "",
+              "index": 356
+            },
+            {
+              "char": "逝",
+              "pinyin": "fu",
+              "index": 357
+            },
+            {
+              "char": "者",
+              "pinyin": "bu",
+              "index": 358
+            },
+            {
+              "char": "如",
+              "pinyin": "ke",
+              "index": 359
+            },
+            {
+              "char": "斯",
+              "pinyin": "duo",
+              "index": 360
+            },
+            {
+              "char": "夫",
+              "pinyin": "zhi",
+              "index": 361
+            },
+            {
+              "char": "，",
+              "pinyin": "",
+              "index": 362
+            },
+            {
+              "char": "不",
+              "pinyin": "ye",
+              "index": 363
+            },
+            {
+              "char": "舍",
+              "pinyin": "zǐ",
+              "index": 364
             },
             {
               "char": "昼",
               "pinyin": "xia",
-              "index": 347
+              "index": 365
             },
             {
               "char": "夜",
               "pinyin": "yue",
-              "index": 348
+              "index": 366
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 349
+              "index": 367
             },
             {
               "char": "”",
               "pinyin": "",
-              "index": 350
+              "index": 368
             }
           ],
-          "translation": ""
+          "translation": "",
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "content": "河边。川，河流。"
+            },
+            {
+              "start": 7,
+              "end": 16,
+              "content": "逝去的一切像河水一样流去，日夜不停。逝，往、离去。斯，代词，这，指河水。夫，语气词，用于句末表示感叹。"
+            }
+          ]
         },
         {
           "content": [
             {
+              "char": "（",
+              "pinyin": "",
+              "index": 369
+            },
+            {
               "char": "《",
               "pinyin": "",
-              "index": 351
+              "index": 370
             },
             {
               "char": "子",
               "pinyin": "bo",
-              "index": 352
+              "index": 371
             },
             {
               "char": "罕",
               "pinyin": "xue",
-              "index": 353
-            },
-            {
-              "char": "》",
-              "pinyin": "",
-              "index": 354
-            }
-          ],
-          "translation": ""
-        }
-      ]
-    },
-    {
-      "sentences": [
-        {
-          "content": [
-            {
-              "char": "子",
-              "pinyin": "er",
-              "index": 355
-            },
-            {
-              "char": "曰",
-              "pinyin": "du",
-              "index": 356
-            },
-            {
-              "char": "：",
-              "pinyin": "",
-              "index": 357
-            },
-            {
-              "char": "“",
-              "pinyin": "",
-              "index": 358
-            },
-            {
-              "char": "三",
-              "pinyin": "zhi",
-              "index": 359
-            },
-            {
-              "char": "军",
-              "pinyin": "qie",
-              "index": 360
-            },
-            {
-              "char": "可",
-              "pinyin": "wen",
-              "index": 361
-            },
-            {
-              "char": "夺",
-              "pinyin": "er",
-              "index": 362
-            },
-            {
-              "char": "帅",
-              "pinyin": "jin",
-              "index": 363
-            },
-            {
-              "char": "也",
-              "pinyin": "si",
-              "index": 364
-            },
-            {
-              "char": "，",
-              "pinyin": "",
-              "index": 365
-            },
-            {
-              "char": "匹",
-              "pinyin": "ren",
-              "index": 366
-            },
-            {
-              "char": "夫",
-              "pinyin": "zai",
-              "index": 367
-            },
-            {
-              "char": "不",
-              "pinyin": "qi",
-              "index": 368
-            },
-            {
-              "char": "可",
-              "pinyin": "zhong",
-              "index": 369
-            },
-            {
-              "char": "夺",
-              "pinyin": "yi",
-              "index": 370
-            },
-            {
-              "char": "志",
-              "pinyin": "",
-              "index": 371
-            },
-            {
-              "char": "也",
-              "pinyin": "",
               "index": 372
             },
             {
-              "char": "。",
+              "char": "》",
               "pinyin": "",
               "index": 373
             },
             {
-              "char": "”",
+              "char": "）",
               "pinyin": "",
               "index": 374
             }
           ],
-          "translation": ""
-        },
-        {
-          "content": [
-            {
-              "char": "《",
-              "pinyin": "",
-              "index": 375
-            },
-            {
-              "char": "子",
-              "pinyin": "",
-              "index": 376
-            },
-            {
-              "char": "罕",
-              "pinyin": "",
-              "index": 377
-            },
-            {
-              "char": "》",
-              "pinyin": "",
-              "index": 378
-            }
-          ],
-          "translation": ""
+          "translation": "",
+          "notes": []
         }
       ]
     },
@@ -2099,163 +2305,357 @@
           "content": [
             {
               "char": "子",
-              "pinyin": "",
-              "index": 379
-            },
-            {
-              "char": "夏",
-              "pinyin": "",
-              "index": 380
+              "pinyin": "er",
+              "index": 375
             },
             {
               "char": "曰",
-              "pinyin": "",
-              "index": 381
+              "pinyin": "du",
+              "index": 376
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 382
+              "index": 377
             },
             {
               "char": "“",
               "pinyin": "",
+              "index": 378
+            },
+            {
+              "char": "三",
+              "pinyin": "zhi",
+              "index": 379
+            },
+            {
+              "char": "军",
+              "pinyin": "qie",
+              "index": 380
+            },
+            {
+              "char": "可",
+              "pinyin": "wen",
+              "index": 381
+            },
+            {
+              "char": "夺",
+              "pinyin": "er",
+              "index": 382
+            },
+            {
+              "char": "帅",
+              "pinyin": "jin",
               "index": 383
             },
             {
-              "char": "博",
-              "pinyin": "",
+              "char": "也",
+              "pinyin": "si",
               "index": 384
             },
             {
-              "char": "学",
+              "char": "，",
               "pinyin": "",
               "index": 385
             },
             {
-              "char": "而",
-              "pinyin": "",
+              "char": "匹",
+              "pinyin": "ren",
               "index": 386
             },
             {
-              "char": "笃",
-              "pinyin": "",
+              "char": "夫",
+              "pinyin": "zai",
               "index": 387
             },
             {
-              "char": "志",
-              "pinyin": "",
+              "char": "不",
+              "pinyin": "qi",
               "index": 388
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "可",
+              "pinyin": "zhong",
               "index": 389
             },
             {
-              "char": "切",
-              "pinyin": "",
+              "char": "夺",
+              "pinyin": "yi",
               "index": 390
             },
             {
-              "char": "问",
-              "pinyin": "",
+              "char": "志",
+              "pinyin": "zhì",
               "index": 391
             },
             {
-              "char": "而",
-              "pinyin": "",
+              "char": "也",
+              "pinyin": "yě",
               "index": 392
-            },
-            {
-              "char": "近",
-              "pinyin": "",
-              "index": 393
-            },
-            {
-              "char": "思",
-              "pinyin": "",
-              "index": 394
-            },
-            {
-              "char": "，",
-              "pinyin": "",
-              "index": 395
-            },
-            {
-              "char": "仁",
-              "pinyin": "",
-              "index": 396
-            },
-            {
-              "char": "在",
-              "pinyin": "",
-              "index": 397
-            },
-            {
-              "char": "其",
-              "pinyin": "",
-              "index": 398
-            },
-            {
-              "char": "中",
-              "pinyin": "",
-              "index": 399
-            },
-            {
-              "char": "矣",
-              "pinyin": "",
-              "index": 400
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 401
+              "index": 393
             },
             {
               "char": "”",
               "pinyin": "",
-              "index": 402
+              "index": 394
             }
           ],
-          "translation": ""
+          "translation": "",
+          "notes": [
+            {
+              "start": 4,
+              "end": 5,
+              "content": "指军队。"
+            },
+            {
+              "start": 7,
+              "end": 7,
+              "content": "改变。"
+            },
+            {
+              "start": 11,
+              "end": 12,
+              "content": "指平民中的男子，这里泛指平民百姓。"
+            }
+          ]
         },
         {
           "content": [
             {
+              "char": "（",
+              "pinyin": "",
+              "index": 395
+            },
+            {
               "char": "《",
               "pinyin": "",
-              "index": 403
+              "index": 396
             },
             {
               "char": "子",
-              "pinyin": "",
-              "index": 404
+              "pinyin": "zǐ",
+              "index": 397
             },
             {
-              "char": "张",
-              "pinyin": "",
-              "index": 405
+              "char": "罕",
+              "pinyin": "hǎn",
+              "index": 398
             },
             {
               "char": "》",
               "pinyin": "",
-              "index": 406
+              "index": 399
+            },
+            {
+              "char": "）",
+              "pinyin": "",
+              "index": 400
             }
           ],
-          "translation": ""
+          "translation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "sentences": [
+        {
+          "content": [
+            {
+              "char": "子",
+              "pinyin": "zǐ",
+              "index": 401
+            },
+            {
+              "char": "夏",
+              "pinyin": "xià",
+              "index": 402
+            },
+            {
+              "char": "曰",
+              "pinyin": "yuē",
+              "index": 403
+            },
+            {
+              "char": "：",
+              "pinyin": "",
+              "index": 404
+            },
+            {
+              "char": "“",
+              "pinyin": "",
+              "index": 405
+            },
+            {
+              "char": "博",
+              "pinyin": "bó",
+              "index": 406
+            },
+            {
+              "char": "学",
+              "pinyin": "xué",
+              "index": 407
+            },
+            {
+              "char": "而",
+              "pinyin": "ér",
+              "index": 408
+            },
+            {
+              "char": "笃",
+              "pinyin": "dǔ",
+              "index": 409
+            },
+            {
+              "char": "志",
+              "pinyin": "zhì",
+              "index": 410
+            },
+            {
+              "char": "，",
+              "pinyin": "",
+              "index": 411
+            },
+            {
+              "char": "切",
+              "pinyin": "qiè",
+              "index": 412
+            },
+            {
+              "char": "问",
+              "pinyin": "wèn",
+              "index": 413
+            },
+            {
+              "char": "而",
+              "pinyin": "ér",
+              "index": 414
+            },
+            {
+              "char": "近",
+              "pinyin": "jìn",
+              "index": 415
+            },
+            {
+              "char": "思",
+              "pinyin": "sī",
+              "index": 416
+            },
+            {
+              "char": "，",
+              "pinyin": "",
+              "index": 417
+            },
+            {
+              "char": "仁",
+              "pinyin": "rén",
+              "index": 418
+            },
+            {
+              "char": "在",
+              "pinyin": "zài",
+              "index": 419
+            },
+            {
+              "char": "其",
+              "pinyin": "qí",
+              "index": 420
+            },
+            {
+              "char": "中",
+              "pinyin": "zhōng",
+              "index": 421
+            },
+            {
+              "char": "矣",
+              "pinyin": "yǐ",
+              "index": 422
+            },
+            {
+              "char": "。",
+              "pinyin": "",
+              "index": 423
+            },
+            {
+              "char": "”",
+              "pinyin": "",
+              "index": 424
+            }
+          ],
+          "translation": "",
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "content": "（前507—？）即卜商，字子夏，春秋末期晋国人，孔子的弟子。"
+            },
+            {
+              "start": 8,
+              "end": 9,
+              "content": "坚定志向。笃，坚定。"
+            },
+            {
+              "start": 11,
+              "end": 15,
+              "content": "恳切地发问求教，多思考当前的事情。切，恳切。"
+            },
+            {
+              "start": 17,
+              "end": 17,
+              "content": "仁德。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "char": "（",
+              "pinyin": "",
+              "index": 425
+            },
+            {
+              "char": "《",
+              "pinyin": "",
+              "index": 426
+            },
+            {
+              "char": "子",
+              "pinyin": "zǐ",
+              "index": 427
+            },
+            {
+              "char": "张",
+              "pinyin": "zhāng",
+              "index": 428
+            },
+            {
+              "char": "》",
+              "pinyin": "",
+              "index": 429
+            },
+            {
+              "char": "）",
+              "pinyin": "",
+              "index": 430
+            }
+          ],
+          "translation": "",
+          "notes": []
         }
       ]
     }
   ],
   "tags": [
     "七上",
-    "文言",
-    "语录体"
+    "文言文"
   ],
   "background": "",
   "appreciation": "《论语十二章》节选自《论语》，其中多为孔子言行的记叙，是孔子弟子及再传弟子编写的语录体文集。文中一方面阐述了学习应该有谦虚好学的态度和勤学好问、实事求是的精神；另一方面阐述了温故知新、学思结合、学以致用的学习方法，对后世的教育理论影响极大。另外，此文还有关于思想道德修养的问题、为人处世的原则等论述。其蕴意深远，哲理精深，具有广泛的社会意义。",
-  "annotation": "子：古代对男子的尊称，这里指孔子。时习：按时温习（一说练习，实践）。时，按时。不亦说乎：不是很愉快吗？不亦……乎，常用于表示委婉的反问。说，通假字，同“悦”，愉快。愠：生气，发怒。君子：这里指道德上有修养，有才德的人。吾：人称代词，我。日：每天。三省：多次进行自我检查。三，泛指多次。一说，实指三个方面。省，自我检查、反省。为人谋：替人谋划事情。忠：竭尽自己的心力。信：诚信。传：传授，这里指老师传授的知识。十有五：十五岁。有，同“又”，用于整数和零数之间。立：立身，指能有所成就。站立，站得住。惑：迷惑，疑惑。天命：上天的意旨。古人认为天是世间万物的主宰。命，命令。耳顺：对此有多种解释，通常认为是能听得进不同的意见。从心所欲：顺从意愿。逾矩：越过法度。逾，越过。矩，法度。温故而知新：温习学过的知识，可以得到新的理解和体会。罔（wǎng）：迷惑，意思是感到迷茫而无所适从。殆（dài）：疑惑。回：即颜回（前521—前490），字子渊，春秋末期鲁国人，孔子的弟子。箪：古代盛饭用的圆形竹器。堪：能忍受。之：代词，它，这里指学问和事业。一说，指仁德。者：代词，“……的人”。好：喜爱，爱好。乐：以……为快乐。饭疏食，饮水：吃粗粮，喝冷水。饭，吃。疏食，粗粮。水，文言文中称冷水为“水”，热水为“汤”。肱（gōng）：胳膊上从肩到肘的部分，这里指胳膊。而：表示承接递进关系，强调通过不义手段达成双重结果。于：介词，对，对于。如浮云：像浮云一样。焉：于此，意思是在其中。善者：好的方面，优点。善，好。者，……的人川上：河边。川，河流。逝者如斯夫，不舍昼夜：时光像河水一样流去，日夜不停。逝，往；离去。斯，代词，这，指河水。夫，语气词，用于句末，表示感叹。三军：指军队。夺：改变。匹夫：指平民中的男子，这里泛指平民百姓。子夏（前507—？）：即卜商，字子夏，春秋末期晋国人，孔子的弟子。笃志：志向坚定。笃，坚守。切问而近思：恳切地发问求教，多思考当前的事情。切，恳切。仁：仁德。",
+  "annotation": "",
   "comprehensive_appreciation": "赏析：《论语》是一部记录孔子和他弟子的言行的书，由若干篇章组成，内容大多是关于学习、道德修养、为人处世的一般原则。所选十二则，一方面阐述了学习应该有谦虚好学的态度和勤学好问、实事求是的精神；另一方面阐述了温故知新、学思结合、学以致用的学习方法，对后世的教育理论影响极大。另外，还有关于思想道德修养的问题，教育人为人处世的原则等论述。第一章从学习方法讲到个人修养，学以致用，体现学习的价值。学而时习之强调知识的学习需要自觉，不断实践。有朋自远方来体现学习又是相互切磋，相互交流的事情。人不知而不愠体现个人修养与别人知不知道没有关系，而是不求名利，自我进步。",
   "knowledge": "### 通假字\n\n1\\.说：同“悦”，愉快。\n\n2\\.有：同“又”，用于整数和零数之间。\n\n\n\n### 古今异义\n\n1\\.学而时习之\n\n时，古义：按一定时间；今义：时间。\n\n习，古义：复习；今义：学。\n\n\n\n2\\.吾日三省吾身\n\n日，古义：每天；今义：一日。\n\n三，古义：泛指多数，今义：数词，三。\n\n\n\n3\\.温故而知新\n\n故，古义：旧的知识；今义：过去的，老的。\n\n\n\n4\\.择其善者而从之\n\n善者，古义：优点；今义：善良的人。\n\n从，古义：跟从（学习）；今义：跟从。\n\n\n\n5\\.可以为师矣\n\n古义：可以凭借；今义：可能，许可\n\n\n\n### 一词多义\n\n为：\n\n1\\.为人谋而不忠乎（替）\n\n2\\.可以为师矣（成为，做）\n\n\n\n而：\n\n1\\.学而时习之（表顺承，然后，就）\n\n2\\.人不知而不愠（转折连词，却）\n\n3\\.吾十有五而志于学，三十而立（表修饰）\n\n4\\.温故而知新（顺承连词，不译）\n\n5\\.学而不思则罔（表转折，但是、却）\n\n6\\.择其善者而从之（表顺承，然后、就）\n\n7\\.博学而笃志（表并列，并且、和）\n\n\n\n知：\n\n1\\.人不知而不愠（了解）\n\n2\\.知之者不如好之者（懂得）\n\n3\\.温故而知新（得到）\n\n\n\n乐：\n\n1\\.不亦乐乎（愉快，快乐）\n\n2\\.好之者不如乐之者（以……为乐）\n\n\n\n其：\n\n1\\.择其善者而从之，其不善者而改之。（人称代词，他的）\n\n2\\.人不堪其忧（指示代词，这、那）\n\n3\\.回也不改其乐（人称代词，他的）\n\n4\\.乐亦在其中矣（指示代词，这）\n\n5\\.仁在其中矣（指示代词，这）\n\n\n\n### 特殊句式\n\n1\\.人不知而不愠（省略句，人不知吾而吾不愠）\n\n2\\.可以为师矣。（省略句，可以之为师矣）\n\n3\\.贤哉，回也！（省略句，主谓倒装）\n\n4\\.择其善者而从之，其不善者而改之。（省略句）\n\n5\\.三军可夺帅也，匹夫不可夺志也。（判断句）"
 }

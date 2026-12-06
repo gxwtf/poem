@@ -10,7 +10,13 @@
             },
             {
               "char": "投",
-              "pinyin": "tóu"
+              "pinyin": "tóu",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "投宿。"
+                }
+              ]
             },
             {
               "char": "石",
@@ -152,7 +158,13 @@
           "translation": {
             "translation": "官吏大声呼喝得多么凶恶，妇人大声啼哭得多么悲苦。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "多么。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -234,7 +246,13 @@
             },
             {
               "char": "戍",
-              "pinyin": "shù"
+              "pinyin": "shù",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "驻守。这里指参加围攻邺城叛军的战斗。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -244,7 +262,13 @@
           "translation": {
             "translation": "其中一个儿子捎信回来，说另外两个儿子刚刚战死。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 4,
+              "note": "走上前去（对差役）说话。"
+            }
+          ]
         }
       ]
     },
@@ -286,7 +310,13 @@
             },
             {
               "char": "新",
-              "pinyin": "xīn"
+              "pinyin": "xīn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "最近。"
+                }
+              ]
             },
             {
               "char": "战",
@@ -304,7 +334,13 @@
           "translation": {
             "translation": "活着的人苟且偷生，死去的人就永远不会回来了！"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 4,
+              "note": "捎信回来。"
+            }
+          ]
         }
       ]
     },
@@ -350,7 +386,13 @@
             },
             {
               "char": "已",
-              "pinyin": "yǐ"
+              "pinyin": "yǐ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "停止，这里指生命结束。"
+                }
+              ]
             },
             {
               "char": "矣",
@@ -424,7 +466,13 @@
           "translation": {
             "translation": "因为有孙子在，他母亲还没有离去，但进进出出都没有一件完整的衣服。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 8,
+              "end": 10,
+              "note": "还在吃奶的孙子。"
+            }
+          ]
         }
       ]
     },
@@ -484,7 +532,18 @@
           "translation": {
             "translation": "虽然老妇我年老力衰，但请允许我跟从你连夜赶回营去。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 4,
+              "note": "（因为）有孙子在，（所以）他的母亲还没有离去。"
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "note": "完整的衣服。裙，这里指衣服。"
+            }
+          ]
         }
       ]
     },
@@ -544,7 +603,13 @@
           "translation": {
             "translation": "立刻就去投向河阳的战役，还来得及为部队准备早餐。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "老妇。"
+            }
+          ]
         }
       ]
     },
@@ -664,7 +729,13 @@
           "translation": {
             "translation": "天亮后我继续赶路，只能与老翁一个人告别。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 9,
+              "end": 10,
+              "note": "形容低沉、轻微的哭声。"
+            }
+          ]
         }
       ]
     },

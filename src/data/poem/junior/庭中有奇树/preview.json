@@ -42,11 +42,23 @@
             },
             {
               "char": "华",
-              "pinyin": "huā"
+              "pinyin": "huā",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "花。下文的“荣”也是“花”的意思。"
+                }
+              ]
             },
             {
               "char": "滋",
-              "pinyin": "zī"
+              "pinyin": "zī",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "繁盛。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -98,7 +110,13 @@
             },
             {
               "char": "遗",
-              "pinyin": "wèi"
+              "pinyin": "wèi",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "给予，馈赠。"
+                }
+              ]
             },
             {
               "char": "所",
@@ -116,7 +134,13 @@
           "translation": {
             "translation": "我攀着树枝，摘下了其中一朵，想把它赠送给心中日夜思念的人。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "攀引枝条。"
+            }
+          ]
         }
       ]
     },
@@ -134,7 +158,13 @@
             },
             {
               "char": "盈",
-              "pinyin": "yíng"
+              "pinyin": "yíng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "充满。"
+                }
+              ]
             },
             {
               "char": "怀",
@@ -162,7 +192,13 @@
             },
             {
               "char": "致",
-              "pinyin": "zhì"
+              "pinyin": "zhì",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "送达。"
+                }
+              ]
             },
             {
               "char": "之",
@@ -244,7 +280,13 @@
           "translation": {
             "translation": ""
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 3,
+              "end": 4,
+              "note": "历时很久。"
+            }
+          ]
         }
       ]
     }

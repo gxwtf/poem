@@ -85,11 +85,7 @@
               "pinyin": "rén"
             },
             {
-              "char": "：",
-              "pinyin": "　"
-            },
-            {
-              "char": "“",
+              "char": "，",
               "pinyin": "　"
             },
             {
@@ -106,7 +102,13 @@
             },
             {
               "char": "阿",
-              "pinyin": "ā"
+              "pinyin": "ā",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "前缀，用在某些称谓或疑问代词等前面。"
+                }
+              ]
             },
             {
               "char": "谁",
@@ -114,10 +116,6 @@
             },
             {
               "char": "？",
-              "pinyin": "　"
-            },
-            {
-              "char": "”",
               "pinyin": "　"
             }
           ],
@@ -132,10 +130,6 @@
       "paragraph": [
         {
           "sentence": [
-            {
-              "char": "“",
-              "pinyin": "　"
-            },
             {
               "char": "遥",
               "pinyin": "yáo"
@@ -170,7 +164,13 @@
             },
             {
               "char": "冢",
-              "pinyin": "zhǒng"
+              "pinyin": "zhǒng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "坟墓。"
+                }
+              ]
             },
             {
               "char": "累",
@@ -183,16 +183,18 @@
             {
               "char": "。",
               "pinyin": "　"
-            },
-            {
-              "char": "”",
-              "pinyin": "　"
             }
           ],
           "translation": {
             "translation": "“远远看去那就是你家，但现在已经是松柏青翠，坟冢相连了。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 9,
+              "end": 10,
+              "note": "众多的样子。"
+            }
+          ]
         }
       ]
     },
@@ -226,7 +228,13 @@
             },
             {
               "char": "雉",
-              "pinyin": "zhì"
+              "pinyin": "zhì",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "野鸡。"
+                }
+              ]
             },
             {
               "char": "从",
@@ -252,7 +260,13 @@
           "translation": {
             "translation": "走到家门前看见野兔的狗洞里出进，野鸡在屋脊上飞来飞去。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "给狗出入的墙洞。"
+            }
+          ]
         }
       ]
     },
@@ -312,7 +326,18 @@
           "translation": {
             "translation": "院子里长着野生的谷子，野生的葵菜环绕着井台。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 3,
+              "end": 4,
+              "note": "野生的谷子。旅，植物未经播种而生。"
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "note": "野生的葵菜。"
+            }
+          ]
         }
       ]
     },
@@ -330,7 +355,13 @@
             },
             {
               "char": "持",
-              "pinyin": "chí"
+              "pinyin": "chí",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "拿着。"
+                }
+              ]
             },
             {
               "char": "作",
@@ -362,7 +393,13 @@
             },
             {
               "char": "羹",
-              "pinyin": "gēng"
+              "pinyin": "gēng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "这里指用蔬菜煮的羹。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -372,7 +409,13 @@
           "translation": {
             "translation": "拿着捣掉壳的野谷做饭，摘下葵叶来煮汤。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "用杵臼捣去谷物的皮壳。"
+            }
+          ]
         }
       ]
     },
@@ -414,7 +457,13 @@
             },
             {
               "char": "饴",
-              "pinyin": "yí"
+              "pinyin": "yí",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "同“贻”，送给。"
+                }
+              ]
             },
             {
               "char": "阿",
@@ -432,7 +481,13 @@
           "translation": {
             "translation": "汤和饭一会儿都做好了，却不知赠送给谁吃。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "一会儿。"
+            }
+          ]
         }
       ]
     },

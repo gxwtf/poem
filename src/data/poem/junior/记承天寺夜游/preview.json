@@ -112,13 +112,25 @@
           "translation": {
             "translation": "元丰六年十月十二日夜晚，我正准备解衣入睡，恰好看到月光从门户照进来，于是高兴地起身出门。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "公元1083年。元丰，宋神宗赵顼（xū）年号（1078—1085）。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "念",
-              "pinyin": "niàn"
+              "pinyin": "niàn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "考虑，想到。"
+                }
+              ]
             },
             {
               "char": "无",
@@ -188,7 +200,13 @@
           "translation": {
             "translation": "想到没有和我一起游乐的人，就到承天寺寻找张怀民。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 13,
+              "end": 15,
+              "note": "作者的朋友，当时也贬官在黄州。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -248,7 +266,18 @@
           "translation": {
             "translation": "张怀民也还没有入睡，（我们）就一同在庭院里散步。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 7,
+              "note": "共同，一起。"
+            },
+            {
+              "start": 10,
+              "end": 11,
+              "note": "院子里。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -318,7 +347,13 @@
             },
             {
               "char": "盖",
-              "pinyin": "gài"
+              "pinyin": "gài",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "大概是。"
+                }
+              ]
             },
             {
               "char": "竹",
@@ -344,7 +379,18 @@
           "translation": {
             "translation": "月光照在庭院中，像积水一样澄澈透明。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 6,
+              "note": "形容水的澄澈。"
+            },
+            {
+              "start": 10,
+              "end": 12,
+              "note": "均为水生植物。"
+            }
+          ]
         },
         {
           "sentence": [

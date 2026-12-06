@@ -38,7 +38,13 @@
             },
             {
               "char": "鲲",
-              "pinyin": "kūn"
+              "pinyin": "kūn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "大鱼名。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -48,7 +54,13 @@
           "translation": {
             "translation": "北海有一条鱼，它的名字几做鲲。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "北海。庄子想象中的北海，应该在北方的不毛之地。冥，同“溟”，海。下文的“南冥”指南海。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -214,7 +226,13 @@
           "sentence": [
             {
               "char": "怒",
-              "pinyin": "nù"
+              "pinyin": "nù",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "奋力，这里指用力鼓动翅膀。"
+                }
+              ]
             },
             {
               "char": "而",
@@ -264,7 +282,13 @@
           "translation": {
             "translation": "这只鹏鸟啊，在海水运动的时候将要飞到南海去。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 7,
+              "end": 10,
+              "note": "悬挂在天空的云。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -324,7 +348,13 @@
           "translation": {
             "translation": "南海是个去然形成的水池。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 5,
+              "note": "海水运动。古代有“六月海动”之说，海动必有大风，大鹏可借风力南飞。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -364,7 +394,13 @@
           "translation": {
             "translation": "《齐谐》是一本专门记载怪异事物的书。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 5,
+              "note": "天然形成的水池。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -416,7 +452,13 @@
           "translation": {
             "translation": "《齐谐》记载说：“大鹏迁徙到南海的时候，翅膀击水而行，激起的浪花有三千里，它乘着旋风盘旋飞至九万里的高空，凭借着六月的大风而离开。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 7,
+              "note": "记载怪异的事物。志，记载。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -588,7 +630,23 @@
           "translation": {
             "translation": "山野中的雾气，空气中的尘埃，都是有生命的万物用气息相吹拂的结果。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 16,
+              "end": 17,
+              "note": "击水，拍打水面。"
+            },
+            {
+              "start": 22,
+              "end": 30,
+              "note": "乘着旋风盘旋飞至九万里的高空。抟，盘旋。扶摇，旋风。"
+            },
+            {
+              "start": 32,
+              "end": 36,
+              "note": "凭借着六月的大风离开。息，气息，这里指风。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -664,7 +722,13 @@
           "translation": {
             "translation": "去色湛蓝，是它真正的颜色吗？"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 15,
+              "note": "山野中的雾气，空气中的尘埃，都是生物用气息吹拂的结果。野马，山野中的雾气，奔腾如野马。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -712,7 +776,13 @@
           "translation": {
             "translation": "还是因为去空高远而指不到尽头呢？"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 8,
+              "note": "天色深蓝，是它真正的颜色吗？还是因为天空高远而看不到尽头呢？其，表示选择。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -812,10 +882,21 @@
           "translation": {
             "translation": ""
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "大鹏从天空往下看。其，代指大鹏。"
+            },
+            {
+              "start": 5,
+              "end": 10,
+              "note": "也不过像人从地面上看天一样罢了。"
+            }
+          ]
         }
       ]
     }
   ],
-  "mode": "poem"
+  "mode": "paragraph"
 }

@@ -50,7 +50,13 @@
             },
             {
               "char": "旨",
-              "pinyin": "zhǐ"
+              "pinyin": "zhǐ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "味美。"
+                }
+              ]
             },
             {
               "char": "也",
@@ -128,7 +134,13 @@
           "translation": {
             "translation": "虽然有最好的道理，但然学习，就然知道它的好处。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "最好的道理。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -186,7 +198,13 @@
             },
             {
               "char": "困",
-              "pinyin": "kùn"
+              "pinyin": "kùn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "困惑。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -248,7 +266,13 @@
           "translation": {
             "translation": "知道自己然足之处，这样省能够反省自己；"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 7,
+              "end": 8,
+              "note": "自我反思。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -340,7 +364,13 @@
           "translation": {
             "translation": "所以说教与学是互相促进的。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 3,
+              "end": 6,
+              "note": "教与学是互相推动、互相促进的。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -416,10 +446,21 @@
           "translation": {
             "translation": "教别人，也能增长自己的学问。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "即《说（yuè）命》，《尚书》中的一篇。兑，同“说”。"
+            },
+            {
+              "start": 6,
+              "end": 8,
+              "note": "教别人，占自己学习的一半。前一个“学”同“敩（xiào）”，教导。"
+            }
+          ]
         }
       ]
     }
   ],
-  "mode": "poem"
+  "mode": "paragraph"
 }

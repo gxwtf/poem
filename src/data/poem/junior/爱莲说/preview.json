@@ -50,7 +50,13 @@
             },
             {
               "char": "蕃",
-              "pinyin": "fán"
+              "pinyin": "fán",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "多。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -82,7 +88,13 @@
             },
             {
               "char": "独",
-              "pinyin": "dú"
+              "pinyin": "dú",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "只。"
+                }
+              ]
             },
             {
               "char": "爱",
@@ -100,7 +112,13 @@
           "translation": {
             "translation": "晋代的陶渊明只喜爱菊花。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 1,
+              "end": 3,
+              "note": "（约365—427）一名潜，字元亮，寻阳柴桑（今江西九江西南）人，东晋诗人。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -156,13 +174,25 @@
           "translation": {
             "translation": "从李氏唐朝以来，世人十分喜爱牡丹。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 1,
+              "end": 2,
+              "note": "指唐朝。唐朝的皇帝姓李，所以称为“李唐”。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "予",
-              "pinyin": "yú"
+              "pinyin": "yú",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "人称代词，我。"
+                }
+              ]
             },
             {
               "char": "独",
@@ -202,7 +232,13 @@
             },
             {
               "char": "染",
-              "pinyin": "rǎn"
+              "pinyin": "rǎn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "沾染（污秽）。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -350,7 +386,13 @@
             },
             {
               "char": "焉",
-              "pinyin": "yān"
+              "pinyin": "yān",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "语气词。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -360,7 +402,43 @@
           "translation": {
             "translation": "而我只喜爱莲花从淤泥中长出却不被沾染污秽，经过清水的洗涤却不显得妖艳。它的茎内空外直，不生蔓，不长枝，香气远播，更加使人感到清雅，笔直洁净地立在水中。人们只能远远地观赏而不能靠近赏玩它啊。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 7,
+              "note": "河沟、池塘里积存的污泥。"
+            },
+            {
+              "start": 12,
+              "end": 17,
+              "note": "经过清水洗涤但不显得艳丽。濯，洗。涟（lián），水波。妖，艳丽。"
+            },
+            {
+              "start": 19,
+              "end": 22,
+              "note": "（莲的柄）内部贯通，外部挺直。"
+            },
+            {
+              "start": 24,
+              "end": 27,
+              "note": "不横生藤蔓，不旁生枝茎。蔓、枝，都是名词用作动词。"
+            },
+            {
+              "start": 29,
+              "end": 32,
+              "note": "香气远闻更加清芬。"
+            },
+            {
+              "start": 34,
+              "end": 37,
+              "note": "洁净地挺立。亭亭，耸立的样子。植，竖立。"
+            },
+            {
+              "start": 45,
+              "end": 46,
+              "note": "靠近赏玩。亵，亲近而不庄重。"
+            }
+          ]
         }
       ]
     },
@@ -416,7 +494,13 @@
           "translation": {
             "translation": "我认为菊花，是花中的隐士；"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 7,
+              "note": "隐居避世。这里是说菊花不与别的花争奇斗艳。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -514,7 +598,13 @@
           "sentence": [
             {
               "char": "噫",
-              "pinyin": "yī"
+              "pinyin": "yī",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "叹词，表示感慨。"
+                }
+              ]
             },
             {
               "char": "！",
@@ -554,7 +644,13 @@
             },
             {
               "char": "鲜",
-              "pinyin": "xiǎn"
+              "pinyin": "xiǎn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "少。"
+                }
+              ]
             },
             {
               "char": "有",
@@ -620,7 +716,13 @@
           "translation": {
             "translation": "对于莲花的喜爱，像我一样的还有什么人呢？"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 8,
+              "note": "像我一样的还有什么人呢？"
+            }
+          ]
         },
         {
           "sentence": [
@@ -668,7 +770,13 @@
           "translation": {
             "translation": "对于牡丹的喜爱，应该就很多人了！"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 8,
+              "note": "应当人很多了。宜，应当。"
+            }
+          ]
         }
       ]
     }

@@ -38,7 +38,13 @@
             },
             {
               "char": "洲",
-              "pinyin": "zhōu"
+              "pinyin": "zhōu",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "水中的陆地。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -48,7 +54,13 @@
           "translation": {
             "translation": "关关和鸣的雎鸠，栖息在河中的小洲。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "雎鸠鸟不停地鸣叫。关关，拟声词。雎鸠，一种水鸟，旧说它们雌雄形影不离。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -96,7 +108,23 @@
           "translation": {
             "translation": "贤良美好的女子，是君子好的配偶。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "文静美好的样子。"
+            },
+            {
+              "start": 2,
+              "end": 3,
+              "note": "善良美好的女子。"
+            },
+            {
+              "start": 7,
+              "end": 8,
+              "note": "好的配偶。逑，配偶。"
+            }
+          ]
         }
       ]
     },
@@ -134,7 +162,13 @@
             },
             {
               "char": "流",
-              "pinyin": "liú"
+              "pinyin": "liú",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "摘取。"
+                }
+              ]
             },
             {
               "char": "之",
@@ -148,7 +182,18 @@
           "translation": {
             "translation": "参差不齐的荇菜，时而向左、时而向右去摘取。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "一种可食的水草。"
+            },
+            {
+              "start": 5,
+              "end": 6,
+              "note": "或左或右，没有方向限制。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -196,7 +241,13 @@
           "translation": {
             "translation": "贤良美好的女子，日日夜夜都想追求她。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 6,
+              "note": "这里指日日夜夜。寤，醒时。寐，睡时。"
+            }
+          ]
         }
       ]
     },
@@ -248,7 +299,13 @@
           "translation": {
             "translation": "追求却没法得到，日日夜夜总思念她。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 7,
+              "end": 8,
+              "note": "思念。服，思念。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -296,7 +353,13 @@
           "translation": {
             "translation": "绵绵不断的思念，叫人翻来覆去难入睡。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "形容思念之情绵绵不尽。悠，思念的样子。"
+            }
+          ]
         }
       ]
     },
@@ -396,7 +459,13 @@
           "translation": {
             "translation": "贤良美好的女子，弹琴鼓瑟来亲近她。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 8,
+              "note": "弹琴鼓瑟对她表示亲近。"
+            }
+          ]
         }
       ]
     },
@@ -434,7 +503,13 @@
             },
             {
               "char": "芼",
-              "pinyin": "mào"
+              "pinyin": "mào",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "挑选。"
+                }
+              ]
             },
             {
               "char": "之",
@@ -496,7 +571,13 @@
           "translation": {
             "translation": "贤良美好的女子，用钟鼓奏乐来使她快乐。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 8,
+              "note": "敲钟击鼓使她快乐。"
+            }
+          ]
         }
       ]
     }

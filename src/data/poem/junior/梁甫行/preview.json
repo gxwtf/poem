@@ -38,7 +38,13 @@
             },
             {
               "char": "殊",
-              "pinyin": "shū"
+              "pinyin": "shū",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "不同。"
+                }
+              ]
             },
             {
               "char": "风",
@@ -56,7 +62,13 @@
           "translation": {
             "translation": "八方的气候各不相同，千的之内的风雨形态不一。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 3,
+              "end": 4,
+              "note": "气候不同。"
+            }
+          ]
         }
       ]
     },
@@ -66,7 +78,13 @@
           "sentence": [
             {
               "char": "剧",
-              "pinyin": "jù"
+              "pinyin": "jù",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "艰难。"
+                }
+              ]
             },
             {
               "char": "哉",
@@ -176,7 +194,18 @@
           "translation": {
             "translation": "妻子和儿女像禽兽一样生活，盘桓像险阻的山林的。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "妻子儿女。"
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "note": "山林险阻之地。"
+            }
+          ]
         }
       ]
     },
@@ -218,7 +247,13 @@
             },
             {
               "char": "翔",
-              "pinyin": "xiáng"
+              "pinyin": "xiáng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "自在地行走。"
+                }
+              ]
             },
             {
               "char": "我",
@@ -226,7 +261,13 @@
             },
             {
               "char": "宇",
-              "pinyin": "yǔ"
+              "pinyin": "yǔ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "房屋。"
+                }
+              ]
             },
             {
               "char": "。",

@@ -80,7 +80,13 @@
           "translation": {
             "translation": "华山的山峰从四面八方会聚，黄河的波涛像发怒似的汹涌。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 10,
+              "end": 13,
+              "note": "外有黄河，内有华山。形容潼关一带地势险要。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -120,7 +126,18 @@
           "translation": {
             "translation": "潼关古道内接华山，外连黄河。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 1,
+              "end": 2,
+              "note": "指长安。"
+            },
+            {
+              "start": 5,
+              "end": 6,
+              "note": "迟疑不决。这里形容心潮起伏。"
+            }
+          ]
         }
       ]
     },
@@ -200,7 +217,13 @@
           "translation": {
             "translation": "遥望古都长安，我徘徊不定，思潮起伏。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 6,
+              "note": "指途中所见的秦汉宫殿遗址。秦朝都城咸阳和西汉都城长安都在潼关西面。经行处，行程中经过的地方。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -269,5 +292,5 @@
       ]
     }
   ],
-  "mode": "poem"
+  "mode": "paragraph"
 }

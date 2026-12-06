@@ -56,7 +56,18 @@
           "translation": {
             "translation": "戍楼上的更鼓声断绝了人行，秋夜的边塞传来了孤雁哀鸣。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "边防驻军的鼓声。"
+            },
+            {
+              "start": 2,
+              "end": 4,
+              "note": "指实行宵禁，禁止人行走。"
+            }
+          ]
         }
       ]
     },
@@ -116,7 +127,13 @@
           "translation": {
             "translation": "从今夜就进入了白露节气，月亮还是故乡的最明亮。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 4,
+              "note": "意思是恰逢白露时节。"
+            }
+          ]
         }
       ]
     },
@@ -236,7 +253,13 @@
           "translation": {
             "translation": "寄往洛阳城的家书老是不能送到，何况战乱频繁还没有停止。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 7,
+              "note": "何况，况且。"
+            }
+          ]
         }
       ]
     }
