@@ -250,7 +250,14 @@ function createFullJson(version, poemName, force = false) {
             }
         }
 
-        if (Array.isArray(GLOBAL_TAG_LIST) && GLOBAL_TAG_LIST.length > 0) {
+        // 标签：源数据（junior.json / senior.json）里若写了 tags，以此为准；
+        // 否则沿用 full.json 原有标签，再并上 --tags 传入的临时标签。
+        if (Array.isArray(meta.tags) && meta.tags.length > 0) {
+            full.tags = Array.from(new Set([
+                ...meta.tags,
+                ...(GLOBAL_TAG_LIST || [])
+            ]));
+        } else if (Array.isArray(GLOBAL_TAG_LIST) && GLOBAL_TAG_LIST.length > 0) {
             full.tags = Array.from(new Set([
                 ...(full.tags || []),
                 ...GLOBAL_TAG_LIST
@@ -288,6 +295,9 @@ let ENABLE_LOG = false;
 function main() {
     const args = process.argv.slice(2);
     ENABLE_LOG = args.includes("--log");
+    // --version=junior / --version=senior：只处理指定版本（避免 --force 误伤另一个版本）
+    const versionArg = args.find(a => a.startsWith("--version="));
+    const onlyVersions = versionArg ? [versionArg.slice("--version=".length)].filter(v => ["junior", "senior"].includes(v)) : null;
 
     const forceNames = parseArgList(args, "force");
     GLOBAL_TAG_LIST = parseArgList(args, "tags");
@@ -304,7 +314,7 @@ function main() {
     // --add 模式
     if (isAddMode) {
         console.log("🔍 开始添加模式...");
-        const versions = ["junior", "senior"];
+        const versions = onlyVersions || ["junior", "senior"];
         const successList = [];
         const failList = [];
 
@@ -342,7 +352,7 @@ function main() {
     // --force 模式
     if (isForceMode) {
         console.log("🔄 开始强制更新模式...");
-        const versions = ["junior", "senior"];
+        const versions = onlyVersions || ["junior", "senior"];
 
         // 额外的跨版本强制列表（--force=A,B,C）
         const extraForceSet = new Set(forceNames);
@@ -385,7 +395,7 @@ function main() {
     // --all 模式：强制更新所有文件
     if (isAllMode) {
         console.log("🔄 开始强制更新所有文件模式...");
-        const versions = ["junior", "senior"];
+        const versions = onlyVersions || ["junior", "senior"];
 
         const successList = [];
         const failList = [];

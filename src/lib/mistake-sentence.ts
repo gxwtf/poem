@@ -37,8 +37,12 @@ export const MAX_SENTENCE_CHARS = 200
 export const MAX_IMPORT_LINES = 2000
 
 const CONTENT_CHAR = /[\p{L}\p{N}]/u
-// 同一个字的两种 Unicode 写法（「巘」的扩展区字形），只做字形归一，不做错字容错
-const CHAR_VARIANTS = new Map([["𪩘", "巘"]])
+// 同一个字的两种 Unicode 写法（扩展区字形 → 常用写法），只做字形归一，不做错字容错
+// 𪩘（山+南+犬）/ 巘、𫐓（车+柔）/ 輮 都是课本里的同一字
+const CHAR_VARIANTS = new Map([
+    ["𪩘", "巘"],
+    ["𫐓", "輮"],
+])
 
 /** 单个字的字形归一（扩展区生僻字 → 常用写法）；按码点处理，勿按 UTF-16 码元拆分 */
 export function normalizeChar(ch: string): string {

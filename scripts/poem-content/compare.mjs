@@ -38,8 +38,15 @@ const metaMap = {
 export function findMeta(version, nameNormalized, fullData) {
     const list = metaMap[version] || [];
 
-    // ① 先精确名称匹配
-    let item = list.find(item => normalizeName(item.name) === nameNormalized);
+    // ⓪ 先按原始篇名精确匹配（避免「浣溪沙（一曲新词酒一杯）」与
+    // 「浣溪沙（身向云山那畔行）」规范化后同名而互相串数据）
+    let item = (fullData && fullData.name)
+        ? list.find(entry => entry.name === fullData.name)
+        : undefined;
+    if (item) return item;
+
+    // ① 再按规范化名称匹配
+    item = list.find(item => normalizeName(item.name) === nameNormalized);
     if (item) return item;
 
     // ② 如果 fullData.author 存在，则进行作者辅助匹配

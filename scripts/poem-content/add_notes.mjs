@@ -139,14 +139,23 @@ function extractChinese(str) {
 }
 
 // 匹配关键词位置
-function findKeywordInSentence(sentenceContent, keyword) {
+// minGlobalIndex：只要该处出现的位置必须大于上一个注释的结束位置。
+// 同一句里关键词可能出现多次（如「军帖」之后又单独注「帖」），
+// 因此这里按出现顺序逐个尝试，而不是只看第一处。
+function findKeywordInSentence(sentenceContent, keyword, minGlobalIndex = -1) {
     const chars = sentenceContent.map(c => c.char).join('');
-    const idx = chars.indexOf(keyword);
-    if (idx === -1) return null;
-    return {
-        start: idx,
-        end: idx + keyword.length - 1
-    };
+    let from = 0;
+    while (true) {
+        const idx = chars.indexOf(keyword, from);
+        if (idx === -1) return null;
+        const startChar = sentenceContent[idx];
+        const endChar = sentenceContent[idx + keyword.length - 1];
+        if (!startChar || !endChar) return null;
+        if (startChar.index > minGlobalIndex) {
+            return { start: idx, end: idx + keyword.length - 1 };
+        }
+        from = idx + 1;
+    }
 }
 
 for (const version of versions) {
@@ -212,7 +221,7 @@ for (const version of versions) {
                         if (annotationFound) break;
 
                         for (const sentence of para.sentences) {
-                            const pos = findKeywordInSentence(sentence.content, kw);
+                            const pos = findKeywordInSentence(sentence.content, kw, lastGlobalIndex);
                             if (!pos) continue;
 
                             // 将句内局部 index 映射到全文 global index
