@@ -6,7 +6,10 @@
  * 单字注释（CharData.note，形如 [{title:"通假字", content:"…"}]）与
  * 多字词语注释（NoteBlock.note，一段文本）共用这一套渲染逻辑：
  * Sentence 把它们统一成 NoteBlock，再交给本组件弹出同一种面板。
- * 区别只在内容：分条注释按「小标题 + 正文」逐条渲染，整段注释直接渲染正文。
+ *
+ * 渲染规则（两者尽量一致）：
+ * - 有真实分类标题（通假字 / 古今异义 / 词类活用……）时，按「小标题 + 正文」分条渲染；
+ * - 标题为空或只是通用的「注释」时，不显示小标题，正文按多字注释的样式直接渲染。
  *
  * 使用方式：
  * ```tsx
@@ -24,6 +27,19 @@ import { Section, SectionContent, SectionHeading } from "../section"
 
 /** 单字注释的一条内容 */
 export type NoteEntry = { title: string; content: string }
+
+/**
+ * 单字注释历史数据里的小标题常被写成通用的「注释」（早期把单字注释和多字注释
+ * 分成两套时留下的），这种通用标题没有信息量，渲染时按「无标题」处理，
+ * 让单字注释与多字注释看起来完全一致；只有「通假字」「古今异义」这类真实
+ * 分类标题才单独成行。
+ */
+const GENERIC_TITLES = new Set(["注释", "注", "注解", "释义"])
+
+const headingOf = (entry: NoteEntry) => {
+    const title = (entry.title ?? "").trim()
+    return GENERIC_TITLES.has(title) ? "" : title
+}
 
 export function WordNotePopover({
     note,
@@ -66,12 +82,23 @@ export function WordNotePopover({
                     </div>
                 )}
                 {hasEntries ? (
-                    entries.map((entry, idx) => (
-                        <Section key={idx} padding="px-4 py-2">
-                            <SectionHeading val={entry.title} level={1} />
-                            <SectionContent val={entry.content} />
-                        </Section>
-                    ))
+                    entries.map((entry, idx) => {
+                        const heading = headingOf(entry)
+                        // 无标题（含通用的「注释」）时，与多字注释走完全相同的渲染
+                        if (!heading) {
+                            return (
+                                <Section key={idx} padding="p-2">
+                                    <SectionContent val={entry.content} />
+                                </Section>
+                            )
+                        }
+                        return (
+                            <Section key={idx} padding="px-4 py-2">
+                                <SectionHeading val={heading} level={1} />
+                                <SectionContent val={entry.content} />
+                            </Section>
+                        )
+                    })
                 ) : (
                     <Section padding="p-2">
                         <SectionContent val={note ?? ""} />
