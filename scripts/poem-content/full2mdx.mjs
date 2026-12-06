@@ -32,6 +32,15 @@ import { PoemQuoteCard, PoemQuoteCards } from "@/components/poem-quote-card"
 <Tags tags={indexData.tags} type="poem" />
 `;
 
+  // 学习提示：来自教材的官方讲解（单元导语 / 课后学习提示 / 古诗词诵读赏析）
+  if (data.study_tip && data.study_tip.length > 0) {
+    mdxContent += `
+## 学习提示
+
+　　${data.study_tip}
+`
+  }
+
   // 检查是否有推荐数据
   if (data.background && data.background.length > 0) {
     mdxContent += `

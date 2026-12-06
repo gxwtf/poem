@@ -236,6 +236,7 @@ function createFullJson(version, poemName, force = false) {
             "comprehensive_appreciation",
             "appreciation",
             "background",
+            "study_tip",
             "pinyin"
         ];
 
@@ -246,6 +247,7 @@ function createFullJson(version, poemName, force = false) {
             "comprehensive_appreciation",
             "appreciation",
             "background",
+            "study_tip",
             "knowledge"
         ];
         for (const key of FORCE_KEYS) {
@@ -290,7 +292,7 @@ function createFullJson(version, poemName, force = false) {
         // 统一字段顺序：固定字段在前、可选字段（videos / recommends）在后
         const CANON_ORDER = [
             "name", "author", "dynasty", "mode", "paragraphs", "tags",
-            "annotation", "comprehensive_appreciation", "appreciation",
+            "study_tip", "annotation", "comprehensive_appreciation", "appreciation",
             "background", "knowledge", "videos", "recommends"
         ];
         const ordered = {};
