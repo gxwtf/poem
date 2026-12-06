@@ -140,7 +140,8 @@ function buildParagraphs(content, translation, pinyin) {
             }
             return {
                 content: contentArr,
-                translation: trans
+                translation: trans,
+                notes: []
             };
         });
 
@@ -239,12 +240,22 @@ function createFullJson(version, poemName, force = false) {
         ];
 
         // 用 meta 中的数据覆盖上述字段
+        // 说明类字段即使源数据没写也补成空串，保证 full.json 的字段集合统一
+        const TEXT_FIELDS = [
+            "annotation",
+            "comprehensive_appreciation",
+            "appreciation",
+            "background",
+            "knowledge"
+        ];
         for (const key of FORCE_KEYS) {
             if (key === "name") {
                 full.name = poemName;
             } else if (key === "content" || key === "translation" || key === "pinyin") {
                 // 这三个字段只用于生成 paragraphs，不直接写入 full
                 continue;
+            } else if (TEXT_FIELDS.includes(key)) {
+                full[key] = typeof meta[key] === "string" ? meta[key] : "";
             } else if (meta[key] !== undefined) {
                 full[key] = meta[key];
             }
@@ -270,6 +281,22 @@ function createFullJson(version, poemName, force = false) {
             meta.translation || "",
             meta.pinyin || ""
         );
+
+        if (!Array.isArray(full.tags)) full.tags = [];
+        // knowledge 由 add_knowledge.mjs 从 knowledge.mdx 导入，
+        // 这里只在缺失时补空串，保证字段集合统一，且不覆盖已导入的内容
+        if (typeof full.knowledge !== "string") full.knowledge = "";
+
+        // 统一字段顺序：固定字段在前、可选字段（videos / recommends）在后
+        const CANON_ORDER = [
+            "name", "author", "dynasty", "mode", "paragraphs", "tags",
+            "annotation", "comprehensive_appreciation", "appreciation",
+            "background", "knowledge", "videos", "recommends"
+        ];
+        const ordered = {};
+        for (const key of CANON_ORDER) if (full[key] !== undefined) ordered[key] = full[key];
+        for (const key of Object.keys(full)) if (!(key in ordered)) ordered[key] = full[key];
+        full = ordered;
 
         // 写入文件，设置权限为所有人可读写
         fs.writeFileSync(fullPath, JSON.stringify(full, null, 2), { mode: 0o666 });
