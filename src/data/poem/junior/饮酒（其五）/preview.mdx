@@ -1,0 +1,34 @@
+import { Meta } from '@/components/poem-meta';
+import { PoemPreview } from '@/components/poem-preview/poem-preview';
+import previewData from './preview.json';
+import indexData from './index.json';
+import { MemorizeContextProvider } from "@/components/poem-preview/memorize-context";
+import { Tags } from "@/components/tag"
+import { BilibiliVideos } from "@/components/video"
+import { PoemQuoteCard, PoemQuoteCards } from "@/components/poem-quote-card"
+
+<Meta 
+  title="饮酒（其五）"
+  author="陶渊明"
+  dynasty="魏晋"
+/>
+
+<MemorizeContextProvider>
+  <PoemPreview data={{ mode: "poem", preview: previewData.preview }} />
+</MemorizeContextProvider>
+
+## 标签
+
+<Tags tags={indexData.tags} type="poem" />
+
+## 学习提示
+
+　　古人有重阳登高、饮酒、赏菊的风俗，可是处于军旅之中，又遭遇战乱，诗人“强欲登高”，感叹“无人送酒”，其中的惆怅、凄凉，难以言表。很快，诗人又从这种自我感伤中走出来，联想到故园的菊花——它们在沦陷的都城，应该是怎样一番景象呢？虽然没有主人欣赏，孤寂而凄凉，但也一定不负秋阳，在断壁残垣间竞相绽放。欣赏诗歌要特别注意体味核心意象，像诗中的“故园菊”，其所负载的意义已经突破了单纯的惜花和思乡，更寄托着对饱经战争忧患的人民的同情和对和平的渴望。前两句写夜晚登城远望，但见大漠似雪，月华如霜，边城夜色，凄神寒骨。这样的宁静如果不被打破，也许诗人可以沉浸其中，体味大漠那亘古的苍茫。可是，就在这万籁俱寂的夜里，夜风送来凄凉幽怨的芦笛声，陡然唤醒了“征人”的思乡情绪。顿时，一切崇高和悲壮都化作了绵绵不绝的乡愁。笛声在扩散，愁思在蔓延，在这样一个凄清的夜晚，集体的失眠也不可避免。读时发挥想象，沉浸其中，试着体会那种苍凉旷远的意境。
+
+## 写作背景
+
+　　关于《饮酒二十首》的写作年代，至今尚无定论。历来大致有六种说法：元兴二年癸卯（403年）说、元兴三年甲辰（404年）说、义熙十年甲寅（414年）说、义熙二年丙午（406年）说、义熙十二三年（416、417年）说、义熙十四年戊午（418年）说。此诗为组诗之一。这首诗大约作于公元四一七年，即诗人归田后的第十二年，正值东晋灭亡前夕。作者感慨甚多，借饮酒来抒情写志。
+
+## 作品赏析
+
+　　《饮酒（其五）》是一首五言古诗，主要表现隐居生活的情趣，诗人在劳动之余，饮酒至醉之后，在晚霞的辉映之下，在山岚的笼罩之中，采菊东篱，遥望南山。此诗意境从虚静忘世，到物化忘我，再到得意忘言，层层推进，表现出诗人悠闲自得的心境和对宁静自由的田园生活的热爱、对黑暗官场的鄙弃和厌恶，抒写宁静安详的心志和闲适自得的情趣，以及返回自然的人生理想，这是他归隐后适意自然人生哲学和返璞归真诗歌风格最深邃、最充分的体现。

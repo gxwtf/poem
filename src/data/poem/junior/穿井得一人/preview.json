@@ -6,7 +6,13 @@
           "sentence": [
             {
               "char": "宋",
-              "pinyin": "sòng"
+              "pinyin": "sòng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "周代诸侯国，在今河南商丘一带。"
+                }
+              ]
             },
             {
               "char": "之",
@@ -35,10 +41,6 @@
             {
               "char": "井",
               "pinyin": "jǐng"
-            },
-            {
-              "char": "，",
-              "pinyin": "　"
             },
             {
               "char": "而",
@@ -88,13 +90,25 @@
           "translation": {
             "translation": "宋国的一户姓丁的人家，家中没有井，需要到外面打水浇地，经常派一人停留在外面专管打水。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 10,
+              "end": 11,
+              "note": "打水浇田。溉，浇灌、灌溉。汲，从井里取水。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "及",
-              "pinyin": "jí"
+              "pinyin": "jí",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "待，等到。"
+                }
+              ]
             },
             {
               "char": "其",
@@ -266,7 +280,13 @@
             },
             {
               "char": "道",
-              "pinyin": "dào"
+              "pinyin": "dào",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "讲述。"
+                }
+              ]
             },
             {
               "char": "之",
@@ -304,7 +324,18 @@
           "translation": {
             "translation": "居住在国都中的人都在谈论这件事，使宋国的国君知道了这件事。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "指居住在国都中的人。"
+            },
+            {
+              "start": 5,
+              "end": 9,
+              "note": "向宋国国君报告这件事。闻，听到，这里是“使听到”的意思。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -358,7 +389,13 @@
             },
             {
               "char": "对",
-              "pinyin": "duì"
+              "pinyin": "duì",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "应答，回答。"
+                }
+              ]
             },
             {
               "char": "曰",
@@ -440,7 +477,13 @@
           "translation": {
             "translation": "宋国国君派人向丁氏询问情况，丁氏回答说：“多得到一个人的劳力，不是在井内挖到了一个人。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 16,
+              "end": 20,
+              "note": "得到一个人使唤，指得到一个人的劳力。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -501,5 +544,5 @@
       ]
     }
   ],
-  "mode": "poem"
+  "mode": "paragraph"
 }

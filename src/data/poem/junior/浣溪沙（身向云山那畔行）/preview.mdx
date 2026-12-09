@@ -1,0 +1,34 @@
+import { Meta } from '@/components/poem-meta';
+import { PoemPreview } from '@/components/poem-preview/poem-preview';
+import previewData from './preview.json';
+import indexData from './index.json';
+import { MemorizeContextProvider } from "@/components/poem-preview/memorize-context";
+import { Tags } from "@/components/tag"
+import { BilibiliVideos } from "@/components/video"
+import { PoemQuoteCard, PoemQuoteCards } from "@/components/poem-quote-card"
+
+<Meta 
+  title="浣溪沙（身向云山那畔行）"
+  author="纳兰性德"
+  dynasty="清代"
+/>
+
+<MemorizeContextProvider>
+  <PoemPreview data={{ mode: "paragraph", preview: previewData.preview }} />
+</MemorizeContextProvider>
+
+## 标签
+
+<Tags tags={indexData.tags} type="poem" />
+
+## 学习提示
+
+　　一曲新词酒一杯，去年天气旧亭台。夕阳西下几时回！ 无可奈何花落去，似曾相识燕归来。小园香在明媚春光里，词人聆听新曲，品尝美酒，过着优雅的生活。但是，面对眼前美景，一种由光阴流转、物是人非带来的感慨与惆怅也轻轻袭来。想到风物依然而时光飞逝，他不禁感慨“夕阳西下几时回”。下片直承此句，既流露了对繁华易尽的“无可奈何”，也传达出看到旧识重来的欣喜，惋惜伤感与通达欣慰交织在一起，融入花开花落、燕去燕来等景物中，透露出某种生活的哲理。最后一句写词人独自徘徊，似赏景，亦似沉思。词作将瞬间的感受与久久的思考熔于一炉，既敏锐，又不乏深沉，自然流畅，轻舟短棹c西湖好，绿水逶迤，芳草长堤。隐隐笙歌处处随。 无风水面琉璃d滑，不觉船移，微动涟这首词歌咏颍州西湖的春景。词人在短桨轻舟的节律中，充分领略到西湖的美好：春水碧绿，流转绵延；长堤芳草，笙歌隐现；水面无风，光滑如镜；船动不觉，沙鸟惊飞。在这湖光波影中，词人目之所及、耳之所闻、身之所感融为一体。这样美好的情境，动静相随，人禽互窥，如梦如幻，令人陶醉、流连。时至今日，我们读这首词，也会真切地感受到作者当年美好的心境、惬意的情怀，更会感叹于作者细入毫芒的观察力和写景手法的细腻。北宋前期词坛，欧阳修与晏殊齐名，均长于小令，词风婉约，但晏词典雅，欧词深挚，多读几首，便能有所体会。
+
+## 写作背景
+
+　　康熙二十一年（1682年）八月，纳兰受命与副都统郎谈等出使觇梭龙打虎山，十二月还京，此篇大约作于此行中。
+
+## 作品赏析
+
+　　该词上片“身向”句说明行程辽远。“北风”句谓寒风吹来，满耳尽是马嘶之声。而后作一小结；下片“一抹”二句写眼前景色，此时边关的云烟、堡垒、落日均染上了情绪的色彩，满目萧瑟的冷清与破败。末句画龙点睛，点明这首词的主旨在于“古今幽恨”。全词情景交融，语意低宛，情感深挚，显示出词人胸中翻涌着的怀古之心、恋乡之情、忧虑之思，纷纷扰扰难以平静。

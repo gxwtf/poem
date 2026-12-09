@@ -13,10 +13,6 @@
               "pinyin": "wēi"
             },
             {
-              "char": "，",
-              "pinyin": "　"
-            },
-            {
               "char": "式",
               "pinyin": "shì"
             },
@@ -30,7 +26,13 @@
             },
             {
               "char": "胡",
-              "pinyin": "hú"
+              "pinyin": "hú",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "何，为什么。"
+                }
+              ]
             },
             {
               "char": "不",
@@ -54,11 +56,23 @@
           "sentence": [
             {
               "char": "微",
-              "pinyin": "wēi"
+              "pinyin": "wēi",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "（如果）不是。"
+                }
+              ]
             },
             {
               "char": "君",
-              "pinyin": "jūn"
+              "pinyin": "jūn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "君主。"
+                }
+              ]
             },
             {
               "char": "之",
@@ -100,7 +114,13 @@
           "translation": {
             "translation": "（如果）不是为了君主，何必还在露水中劳作！"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 8,
+              "end": 9,
+              "note": "即露中，在露水中。"
+            }
+          ]
         }
       ]
     },
@@ -115,10 +135,6 @@
             {
               "char": "微",
               "pinyin": "wēi"
-            },
-            {
-              "char": "，",
-              "pinyin": "　"
             },
             {
               "char": "式",
@@ -204,7 +220,13 @@
           "translation": {
             "translation": "（如果）不是为了养活你们，何必还在泥浆中劳作！"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "（如果）不是为了养活君主。躬，身体。"
+            }
+          ]
         }
       ]
     }

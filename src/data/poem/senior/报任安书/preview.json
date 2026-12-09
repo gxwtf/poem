@@ -6,11 +6,23 @@
           "sentence": [
             {
               "char": "古",
-              "pinyin": "gǔ"
+              "pinyin": "gǔ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "古代。"
+                }
+              ]
             },
             {
               "char": "者",
-              "pinyin": "zhě"
+              "pinyin": "zhě",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "助词，表示停顿。"
+                }
+              ]
             },
             {
               "char": "富",
@@ -42,19 +54,19 @@
             },
             {
               "char": "不",
-              "pinyin": "bù"
+              "pinyin": "，"
             },
             {
               "char": "可",
-              "pinyin": "kě"
+              "pinyin": "bù"
             },
             {
               "char": "胜",
-              "pinyin": "shèng"
+              "pinyin": "kě"
             },
             {
               "char": "记",
-              "pinyin": "jì"
+              "pinyin": "shèng"
             },
             {
               "char": "，",
@@ -62,39 +74,45 @@
             },
             {
               "char": "唯",
-              "pinyin": "wéi"
+              "pinyin": "jì",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "只有。"
+                }
+              ]
             },
             {
               "char": "倜",
-              "pinyin": "tì"
+              "pinyin": "，"
             },
             {
               "char": "傥",
-              "pinyin": "tǎng"
+              "pinyin": "wéi"
             },
             {
               "char": "非",
-              "pinyin": "fēi"
+              "pinyin": "tì"
             },
             {
               "char": "常",
-              "pinyin": "cháng"
+              "pinyin": "tǎng"
             },
             {
               "char": "之",
-              "pinyin": "zhī"
+              "pinyin": "fēi"
             },
             {
               "char": "人",
-              "pinyin": "rén"
+              "pinyin": "cháng"
             },
             {
               "char": "称",
-              "pinyin": "chēng"
+              "pinyin": "zhī"
             },
             {
               "char": "焉",
-              "pinyin": "yān"
+              "pinyin": "rén"
             },
             {
               "char": "。",
@@ -106,59 +124,44 @@
           },
           "notes": [
             {
-              "start": 0,
-              "end": 1,
-              "note": "古：古代。"
-            },
-            {
               "start": 2,
               "end": 3,
-              "note": "者：助词，表示停顿。"
+              "note": "指有钱有地位。"
             },
             {
-              "start": 4,
-              "end": 5,
-              "note": "富贵：指有钱有地位。"
-            },
-            {
-              "start": 6,
+              "start": 5,
               "end": 7,
-              "note": "名摩灭：名声湮没。摩，通“磨”。"
+              "note": "名声湮没。摩，通“磨”。"
             },
             {
               "start": 9,
               "end": 10,
-              "note": "不可：不能。"
+              "note": "不能。"
             },
             {
               "start": 11,
               "end": 12,
-              "note": "胜记：尽记。胜，尽。"
+              "note": "尽记。胜，尽。"
             },
             {
-              "start": 14,
-              "end": 15,
-              "note": "唯：只有。"
+              "start": 15,
+              "end": 16,
+              "note": "卓越，非凡。"
             },
             {
-              "start": 16,
-              "end": 17,
-              "note": "倜傥：卓越，非凡。"
+              "start": 17,
+              "end": 18,
+              "note": "不寻常。"
             },
             {
-              "start": 18,
-              "end": 19,
-              "note": "非常：不寻常。"
+              "start": 19,
+              "end": 20,
+              "note": "这样的人。"
             },
             {
-              "start": 20,
-              "end": 21,
-              "note": "之人：这样的人。"
-            },
-            {
-              "start": 22,
-              "end": 23,
-              "note": "称焉：被称道。焉，句末语气词。"
+              "start": 21,
+              "end": 22,
+              "note": "被称道。焉，句末语气词。"
             }
           ]
         },
@@ -166,103 +169,165 @@
           "sentence": [
             {
               "char": "盖",
-              "pinyin": "gài"
+              "pinyin": "chēng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "发语词，表示推测原因。"
+                }
+              ]
             },
             {
               "char": "文",
-              "pinyin": "wén"
+              "pinyin": "yān"
             },
             {
               "char": "王",
-              "pinyin": "wáng"
+              "pinyin": "。"
             },
             {
               "char": "拘",
-              "pinyin": "jū"
+              "pinyin": "gài",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "被拘禁。"
+                }
+              ]
             },
             {
               "char": "而",
-              "pinyin": "ér"
+              "pinyin": "wén"
             },
             {
               "char": "演",
-              "pinyin": "yǎn"
+              "pinyin": "wáng"
             },
             {
               "char": "《",
-              "pinyin": "《"
+              "pinyin": ""
             },
             {
               "char": "周",
-              "pinyin": "zhōu"
+              "pinyin": "jū"
             },
             {
               "char": "易",
-              "pinyin": "yì"
-            },
-            {
-              "char": "》",
-              "pinyin": "》"
-            },
-            {
-              "char": "；",
-              "pinyin": "　"
-            },
-            {
-              "char": "仲",
-              "pinyin": "zhòng"
-            },
-            {
-              "char": "尼",
-              "pinyin": "ní"
-            },
-            {
-              "char": "厄",
-              "pinyin": "è"
-            },
-            {
-              "char": "而",
               "pinyin": "ér"
             },
             {
-              "char": "作",
-              "pinyin": "zuò"
-            },
-            {
-              "char": "《",
-              "pinyin": "《"
-            },
-            {
-              "char": "春",
-              "pinyin": "chūn"
-            },
-            {
-              "char": "秋",
-              "pinyin": "qiū"
-            },
-            {
               "char": "》",
-              "pinyin": "》"
+              "pinyin": ""
             },
             {
               "char": "；",
               "pinyin": "　"
+            }
+          ],
+          "translation": {
+            "translation": "（那就是：）西伯姬昌被拘禁而扩写《周易》；"
+          },
+          "notes": [
+            {
+              "start": 1,
+              "end": 2,
+              "note": "周文王。"
             },
             {
+              "start": 5,
+              "end": 9,
+              "note": "推演《周易》。演，推演。"
+            }
+          ]
+        },
+        {
+          "sentence": [
+            {
+              "char": "仲",
+              "pinyin": "yǎn"
+            },
+            {
+              "char": "尼",
+              "pinyin": "《"
+            },
+            {
+              "char": "厄",
+              "pinyin": "zhōu",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "困厄，处境艰难。"
+                }
+              ]
+            },
+            {
+              "char": "而",
+              "pinyin": "yì"
+            },
+            {
+              "char": "作",
+              "pinyin": "》",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "写作。"
+                }
+              ]
+            },
+            {
+              "char": "《",
+              "pinyin": ""
+            },
+            {
+              "char": "春",
+              "pinyin": "；"
+            },
+            {
+              "char": "秋",
+              "pinyin": "zhòng"
+            },
+            {
+              "char": "》",
+              "pinyin": ""
+            },
+            {
+              "char": "；",
+              "pinyin": "　"
+            }
+          ],
+          "translation": {
+            "translation": "孔子受困窘而作《春秋》；"
+          },
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "孔子。"
+            },
+            {
+              "start": 5,
+              "end": 8,
+              "note": "孔子所作史书。"
+            }
+          ]
+        },
+        {
+          "sentence": [
+            {
               "char": "屈",
-              "pinyin": "qū"
+              "pinyin": "ní"
             },
             {
               "char": "原",
-              "pinyin": "yuán"
+              "pinyin": "è"
             },
             {
               "char": "放",
-              "pinyin": "fàng"
+              "pinyin": "ér"
             },
             {
               "char": "逐",
-              "pinyin": "zhú"
+              "pinyin": "zuò"
             },
             {
               "char": "，",
@@ -270,47 +335,77 @@
             },
             {
               "char": "乃",
-              "pinyin": "nǎi"
+              "pinyin": "《",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "于是。"
+                }
+              ]
             },
             {
               "char": "赋",
-              "pinyin": "fù"
+              "pinyin": "chūn"
             },
             {
               "char": "《",
-              "pinyin": "《"
+              "pinyin": ""
             },
             {
               "char": "离",
-              "pinyin": "lí"
+              "pinyin": "qiū"
             },
             {
               "char": "骚",
-              "pinyin": "sāo"
+              "pinyin": "》"
             },
             {
               "char": "》",
-              "pinyin": "》"
+              "pinyin": ""
             },
             {
               "char": "；",
               "pinyin": "　"
+            }
+          ],
+          "translation": {
+            "translation": "屈原被放逐，才写了《离骚》；"
+          },
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "战国时期楚国诗人。"
             },
             {
+              "start": 2,
+              "end": 3,
+              "note": "被流放。"
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "note": "创作《离骚》。赋，创作。"
+            }
+          ]
+        },
+        {
+          "sentence": [
+            {
               "char": "左",
-              "pinyin": "zuǒ"
+              "pinyin": "；"
             },
             {
               "char": "丘",
-              "pinyin": "qiū"
+              "pinyin": "qū"
             },
             {
               "char": "失",
-              "pinyin": "shī"
+              "pinyin": "yuán"
             },
             {
               "char": "明",
-              "pinyin": "míng"
+              "pinyin": "fàng"
             },
             {
               "char": "，",
@@ -318,47 +413,77 @@
             },
             {
               "char": "厥",
-              "pinyin": "jué"
+              "pinyin": "zhú",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "乃，于是。"
+                }
+              ]
             },
             {
               "char": "有",
-              "pinyin": "yǒu"
+              "pinyin": "，"
             },
             {
               "char": "《",
-              "pinyin": "《"
+              "pinyin": ""
             },
             {
               "char": "国",
-              "pinyin": "guó"
+              "pinyin": "nǎi"
             },
             {
               "char": "语",
-              "pinyin": "yǔ"
+              "pinyin": "fù"
             },
             {
               "char": "》",
-              "pinyin": "》"
+              "pinyin": ""
             },
             {
               "char": "；",
               "pinyin": "　"
+            }
+          ],
+          "translation": {
+            "translation": "左丘明失去视力，才有《国语》；"
+          },
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "左丘明。"
             },
             {
+              "start": 2,
+              "end": 3,
+              "note": "失去视力。"
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "note": "著有《国语》。"
+            }
+          ]
+        },
+        {
+          "sentence": [
+            {
               "char": "孙",
-              "pinyin": "sūn"
+              "pinyin": "《"
             },
             {
               "char": "子",
-              "pinyin": "zǐ"
+              "pinyin": "lí"
             },
             {
               "char": "膑",
-              "pinyin": "bìn"
+              "pinyin": "sāo"
             },
             {
               "char": "脚",
-              "pinyin": "jiǎo"
+              "pinyin": "》"
             },
             {
               "char": "，",
@@ -366,47 +491,76 @@
             },
             {
               "char": "《",
-              "pinyin": "《"
+              "pinyin": ""
             },
             {
               "char": "兵",
-              "pinyin": "bīng"
+              "pinyin": "；"
             },
             {
               "char": "法",
-              "pinyin": "fǎ"
+              "pinyin": "zuǒ"
             },
             {
               "char": "》",
-              "pinyin": "》"
+              "pinyin": ""
             },
             {
               "char": "修",
-              "pinyin": "xiū"
+              "pinyin": "qiū"
             },
             {
               "char": "列",
-              "pinyin": "liè"
+              "pinyin": "shī"
             },
             {
               "char": "；",
               "pinyin": "　"
+            }
+          ],
+          "translation": {
+            "translation": "孙膑被截去膝盖骨，《兵法》才撰写出来；"
+          },
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "孙膑。"
             },
             {
+              "start": 2,
+              "end": 3,
+              "note": "被剔去膝盖骨。膑，古代剔去膝盖骨的刑罚。"
+            },
+            {
+              "start": 5,
+              "end": 8,
+              "note": "指《孙膑兵法》。"
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "note": "编著。"
+            }
+          ]
+        },
+        {
+          "sentence": [
+            {
               "char": "不",
-              "pinyin": "bù"
+              "pinyin": "míng"
             },
             {
               "char": "韦",
-              "pinyin": "wéi"
+              "pinyin": "，"
             },
             {
               "char": "迁",
-              "pinyin": "qiān"
+              "pinyin": "jué"
             },
             {
               "char": "蜀",
-              "pinyin": "shǔ"
+              "pinyin": "yǒu"
             },
             {
               "char": "，",
@@ -414,47 +568,76 @@
             },
             {
               "char": "世",
-              "pinyin": "shì"
-            },
-            {
-              "char": "传",
-              "pinyin": "chuán"
-            },
-            {
-              "char": "《",
               "pinyin": "《"
             },
             {
+              "char": "传",
+              "pinyin": "guó"
+            },
+            {
+              "char": "《",
+              "pinyin": ""
+            },
+            {
               "char": "吕",
-              "pinyin": "lǚ"
+              "pinyin": "yǔ"
             },
             {
               "char": "览",
-              "pinyin": "lǎn"
+              "pinyin": "》"
             },
             {
               "char": "》",
-              "pinyin": "》"
+              "pinyin": ""
             },
             {
               "char": "；",
               "pinyin": "　"
+            }
+          ],
+          "translation": {
+            "translation": "吕不韦被贬谪蜀地，后世才流传着《吕氏春秋》；"
+          },
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "吕不韦。"
             },
             {
+              "start": 2,
+              "end": 3,
+              "note": "被流放到蜀地。"
+            },
+            {
+              "start": 5,
+              "end": 6,
+              "note": "世间流传。"
+            },
+            {
+              "start": 7,
+              "end": 10,
+              "note": "即《吕氏春秋》。"
+            }
+          ]
+        },
+        {
+          "sentence": [
+            {
               "char": "韩",
-              "pinyin": "hán"
+              "pinyin": "；"
             },
             {
               "char": "非",
-              "pinyin": "fēi"
+              "pinyin": "sūn"
             },
             {
               "char": "囚",
-              "pinyin": "qiú"
+              "pinyin": "zǐ"
             },
             {
               "char": "秦",
-              "pinyin": "qín"
+              "pinyin": "bìn"
             },
             {
               "char": "，",
@@ -462,63 +645,92 @@
             },
             {
               "char": "《",
-              "pinyin": "《"
+              "pinyin": ""
             },
             {
               "char": "说",
-              "pinyin": "shuō"
+              "pinyin": "jiǎo"
             },
             {
               "char": "难",
-              "pinyin": "nán"
+              "pinyin": "，"
             },
             {
               "char": "》",
-              "pinyin": "》"
+              "pinyin": ""
             },
             {
               "char": "《",
-              "pinyin": "《"
+              "pinyin": ""
             },
             {
               "char": "孤",
-              "pinyin": "gū"
+              "pinyin": "《"
             },
             {
               "char": "愤",
-              "pinyin": "fèn"
+              "pinyin": "bīng"
             },
             {
               "char": "》",
-              "pinyin": "》"
+              "pinyin": ""
             },
             {
               "char": "；",
               "pinyin": "　"
+            }
+          ],
+          "translation": {
+            "translation": "韩非被囚禁在秦国，写出《说难》、《孤愤》；"
+          },
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "战国末期法家代表人物。"
             },
             {
+              "start": 2,
+              "end": 3,
+              "note": "被囚禁在秦国。"
+            },
+            {
+              "start": 5,
+              "end": 8,
+              "note": "韩非所作文章。"
+            },
+            {
+              "start": 9,
+              "end": 12,
+              "note": "韩非所作文章。"
+            }
+          ]
+        },
+        {
+          "sentence": [
+            {
               "char": "《",
-              "pinyin": "《"
+              "pinyin": ""
             },
             {
               "char": "诗",
-              "pinyin": "shī"
+              "pinyin": "fǎ"
             },
             {
               "char": "》",
-              "pinyin": "》"
+              "pinyin": ""
             },
             {
               "char": "三",
-              "pinyin": "sān"
+              "pinyin": "》"
             },
             {
               "char": "百",
-              "pinyin": "bǎi"
+              "pinyin": "xiū"
             },
             {
               "char": "篇",
-              "pinyin": "piān"
+              "pinyin": "liè"
             },
             {
               "char": "，",
@@ -526,47 +738,47 @@
             },
             {
               "char": "大",
-              "pinyin": "dà"
+              "pinyin": "；"
             },
             {
               "char": "底",
-              "pinyin": "dǐ"
+              "pinyin": "bù"
             },
             {
               "char": "圣",
-              "pinyin": "shèng"
-            },
-            {
-              "char": "贤",
-              "pinyin": "xián"
-            },
-            {
-              "char": "发",
-              "pinyin": "fā"
-            },
-            {
-              "char": "愤",
-              "pinyin": "fèn"
-            },
-            {
-              "char": "之",
-              "pinyin": "zhī"
-            },
-            {
-              "char": "所",
-              "pinyin": "suǒ"
-            },
-            {
-              "char": "为",
               "pinyin": "wéi"
             },
             {
+              "char": "贤",
+              "pinyin": "qiān"
+            },
+            {
+              "char": "发",
+              "pinyin": "shǔ"
+            },
+            {
+              "char": "愤",
+              "pinyin": "，"
+            },
+            {
+              "char": "之",
+              "pinyin": "shì"
+            },
+            {
+              "char": "所",
+              "pinyin": "chuán"
+            },
+            {
+              "char": "为",
+              "pinyin": "《"
+            },
+            {
               "char": "作",
-              "pinyin": "zuò"
+              "pinyin": "lǚ"
             },
             {
               "char": "也",
-              "pinyin": "yě"
+              "pinyin": "lǎn"
             },
             {
               "char": "。",
@@ -574,183 +786,43 @@
             }
           ],
           "translation": {
-            "translation": "（那就是：）西伯姬昌被拘禁而扩写《周易》；孔子受困窘而作《春秋》；屈原被放逐，才写了《离骚》；左丘明失去视力，才有《国语》；孙膑被截去膝盖骨，《兵法》才撰写出来；吕不韦被贬谪蜀地，后世才流传着《吕氏春秋》；韩非被囚禁在秦国，写出《说难》、《孤愤》；《诗》三百篇，大都是一些圣贤们抒发愤慨而写作的。"
+            "translation": "《诗》三百篇，大都是一些圣贤们抒发愤慨而写作的。"
           },
           "notes": [
             {
               "start": 0,
-              "end": 1,
-              "note": "盖：发语词，表示推测原因。"
+              "end": 2,
+              "note": "指《诗经》。"
             },
             {
-              "start": 2,
-              "end": 3,
-              "note": "文王：周文王。"
-            },
-            {
-              "start": 4,
+              "start": 3,
               "end": 5,
-              "note": "拘：被拘禁。"
+              "note": "概数，指《诗经》共305篇。"
             },
             {
-              "start": 6,
-              "end": 9,
-              "note": "演《周易》：推演《周易》。演，推演。"
+              "start": 7,
+              "end": 8,
+              "note": "大抵，大致。"
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "note": "圣人贤人。"
             },
             {
               "start": 11,
               "end": 12,
-              "note": "仲尼：孔子。"
+              "note": "抒发愤懑。"
             },
             {
               "start": 13,
               "end": 14,
-              "note": "厄：困厄，处境艰难。"
+              "note": "所字结构，表示“...的缘由”。"
             },
             {
               "start": 15,
               "end": 16,
-              "note": "作：写作。"
-            },
-            {
-              "start": 17,
-              "end": 19,
-              "note": "《春秋》：孔子所作史书。"
-            },
-            {
-              "start": 21,
-              "end": 22,
-              "note": "屈原：战国时期楚国诗人。"
-            },
-            {
-              "start": 23,
-              "end": 24,
-              "note": "放逐：被流放。"
-            },
-            {
-              "start": 26,
-              "end": 27,
-              "note": "乃：于是。"
-            },
-            {
-              "start": 28,
-              "end": 31,
-              "note": "赋《离骚》：创作《离骚》。赋，创作。"
-            },
-            {
-              "start": 33,
-              "end": 34,
-              "note": "左丘：左丘明。"
-            },
-            {
-              "start": 35,
-              "end": 36,
-              "note": "失明：失去视力。"
-            },
-            {
-              "start": 38,
-              "end": 39,
-              "note": "厥：乃，于是。"
-            },
-            {
-              "start": 40,
-              "end": 43,
-              "note": "有《国语》：著有《国语》。"
-            },
-            {
-              "start": 45,
-              "end": 46,
-              "note": "孙子：孙膑。"
-            },
-            {
-              "start": 47,
-              "end": 48,
-              "note": "膑脚：被剔去膝盖骨。膑，古代剔去膝盖骨的刑罚。"
-            },
-            {
-              "start": 50,
-              "end": 53,
-              "note": "《兵法》：指《孙膑兵法》。"
-            },
-            {
-              "start": 54,
-              "end": 55,
-              "note": "修列：编著。"
-            },
-            {
-              "start": 57,
-              "end": 58,
-              "note": "不韦：吕不韦。"
-            },
-            {
-              "start": 59,
-              "end": 60,
-              "note": "迁蜀：被流放到蜀地。"
-            },
-            {
-              "start": 62,
-              "end": 63,
-              "note": "世传：世间流传。"
-            },
-            {
-              "start": 64,
-              "end": 67,
-              "note": "《吕览》：即《吕氏春秋》。"
-            },
-            {
-              "start": 69,
-              "end": 70,
-              "note": "韩非：战国末期法家代表人物。"
-            },
-            {
-              "start": 71,
-              "end": 72,
-              "note": "囚秦：被囚禁在秦国。"
-            },
-            {
-              "start": 74,
-              "end": 77,
-              "note": "《说难》：韩非所作文章。"
-            },
-            {
-              "start": 78,
-              "end": 81,
-              "note": "《孤愤》：韩非所作文章。"
-            },
-            {
-              "start": 83,
-              "end": 85,
-              "note": "《诗》：指《诗经》。"
-            },
-            {
-              "start": 86,
-              "end": 88,
-              "note": "三百篇：概数，指《诗经》共305篇。"
-            },
-            {
-              "start": 90,
-              "end": 91,
-              "note": "大底：大抵，大致。"
-            },
-            {
-              "start": 92,
-              "end": 93,
-              "note": "圣贤：圣人贤人。"
-            },
-            {
-              "start": 94,
-              "end": 95,
-              "note": "发愤：抒发愤懑。"
-            },
-            {
-              "start": 96,
-              "end": 97,
-              "note": "之所：所字结构，表示“...的缘由”。"
-            },
-            {
-              "start": 98,
-              "end": 99,
-              "note": "为作：所作。"
+              "note": "所作。"
             }
           ]
         },
@@ -758,35 +830,41 @@
           "sentence": [
             {
               "char": "此",
-              "pinyin": "cǐ"
+              "pinyin": "》"
             },
             {
               "char": "人",
-              "pinyin": "rén"
+              "pinyin": "；"
             },
             {
               "char": "皆",
-              "pinyin": "jiē"
+              "pinyin": "hán"
             },
             {
               "char": "意",
-              "pinyin": "yì"
+              "pinyin": "fēi",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "内心。"
+                }
+              ]
             },
             {
               "char": "有",
-              "pinyin": "yǒu"
+              "pinyin": "qiú"
             },
             {
               "char": "所",
-              "pinyin": "suǒ"
+              "pinyin": "qín"
             },
             {
               "char": "郁",
-              "pinyin": "yù"
+              "pinyin": "，"
             },
             {
               "char": "结",
-              "pinyin": "jié"
+              "pinyin": "《"
             },
             {
               "char": "，",
@@ -794,23 +872,23 @@
             },
             {
               "char": "不",
-              "pinyin": "bù"
+              "pinyin": "shuō"
             },
             {
               "char": "得",
-              "pinyin": "dé"
+              "pinyin": "nán"
             },
             {
               "char": "通",
-              "pinyin": "tōng"
+              "pinyin": "》"
             },
             {
               "char": "其",
-              "pinyin": "qí"
+              "pinyin": "《"
             },
             {
               "char": "道",
-              "pinyin": "dào"
+              "pinyin": "gū"
             },
             {
               "char": "，",
@@ -818,35 +896,41 @@
             },
             {
               "char": "故",
-              "pinyin": "gù"
+              "pinyin": "fèn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "所以。"
+                }
+              ]
             },
             {
               "char": "述",
-              "pinyin": "shù"
+              "pinyin": "》"
             },
             {
               "char": "往",
-              "pinyin": "wǎng"
+              "pinyin": "；"
             },
             {
               "char": "事",
-              "pinyin": "shì"
+              "pinyin": "《"
             },
             {
               "char": "、",
-              "pinyin": "、"
+              "pinyin": ""
             },
             {
               "char": "思",
-              "pinyin": "sī"
+              "pinyin": "shī"
             },
             {
               "char": "来",
-              "pinyin": "lái"
+              "pinyin": "》"
             },
             {
               "char": "者",
-              "pinyin": "zhě"
+              "pinyin": "sān"
             },
             {
               "char": "。",
@@ -859,48 +943,38 @@
           "notes": [
             {
               "start": 0,
-              "end": 2,
-              "note": "此人：这些人。"
+              "end": 1,
+              "note": "这些人。"
             },
             {
-              "start": 3,
-              "end": 4,
-              "note": "意：内心。"
+              "start": 4,
+              "end": 5,
+              "note": "有...的地方。"
             },
             {
-              "start": 5,
-              "end": 6,
-              "note": "有所：有...的地方。"
-            },
-            {
-              "start": 7,
-              "end": 8,
-              "note": "郁结：郁闷纠结。"
+              "start": 6,
+              "end": 7,
+              "note": "郁闷纠结。"
             },
             {
               "start": 9,
               "end": 10,
-              "note": "不得：不能。"
+              "note": "不能。"
             },
             {
               "start": 11,
-              "end": 12,
-              "note": "通其道：实现他们的理想。通，实现；道，理想主张。"
+              "end": 13,
+              "note": "实现他们的理想。通，实现；道，理想主张。"
             },
             {
-              "start": 15,
-              "end": 16,
-              "note": "故：所以。"
-            },
-            {
-              "start": 17,
+              "start": 16,
               "end": 18,
-              "note": "述往事：叙述过去的事。"
+              "note": "叙述过去的事。"
             },
             {
               "start": 20,
-              "end": 21,
-              "note": "思来者：想让后世的人了解。思，想让；来者，后世的人。"
+              "end": 22,
+              "note": "想让后世的人了解。思，想让；来者，后世的人。"
             }
           ]
         },
@@ -908,27 +982,27 @@
           "sentence": [
             {
               "char": "乃",
-              "pinyin": "nǎi"
+              "pinyin": "bǎi"
             },
             {
               "char": "如",
-              "pinyin": "rú"
+              "pinyin": "piān"
             },
             {
               "char": "左",
-              "pinyin": "zuǒ"
+              "pinyin": "，"
             },
             {
               "char": "丘",
-              "pinyin": "qiū"
+              "pinyin": "dà"
             },
             {
               "char": "无",
-              "pinyin": "wú"
+              "pinyin": "dǐ"
             },
             {
               "char": "目",
-              "pinyin": "mù"
+              "pinyin": "shèng"
             },
             {
               "char": "，",
@@ -936,19 +1010,19 @@
             },
             {
               "char": "孙",
-              "pinyin": "sūn"
+              "pinyin": "xián"
             },
             {
               "char": "子",
-              "pinyin": "zǐ"
+              "pinyin": "fā"
             },
             {
               "char": "断",
-              "pinyin": "duàn"
+              "pinyin": "fèn"
             },
             {
               "char": "足",
-              "pinyin": "zú"
+              "pinyin": "zhī"
             },
             {
               "char": "，",
@@ -956,19 +1030,25 @@
             },
             {
               "char": "终",
-              "pinyin": "zhōng"
+              "pinyin": "suǒ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "最终。"
+                }
+              ]
             },
             {
               "char": "不",
-              "pinyin": "bù"
+              "pinyin": "wéi"
             },
             {
               "char": "可",
-              "pinyin": "kě"
+              "pinyin": "zuò"
             },
             {
               "char": "用",
-              "pinyin": "yòng"
+              "pinyin": "yě"
             },
             {
               "char": "，",
@@ -976,23 +1056,29 @@
             },
             {
               "char": "退",
-              "pinyin": "tuì"
+              "pinyin": "。",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "退隐。"
+                }
+              ]
             },
             {
               "char": "而",
-              "pinyin": "ér"
+              "pinyin": "cǐ"
             },
             {
               "char": "论",
-              "pinyin": "lùn"
+              "pinyin": "rén"
             },
             {
               "char": "书",
-              "pinyin": "shū"
+              "pinyin": "jiē"
             },
             {
               "char": "策",
-              "pinyin": "cè"
+              "pinyin": "yì"
             },
             {
               "char": "，",
@@ -1000,19 +1086,25 @@
             },
             {
               "char": "以",
-              "pinyin": "yǐ"
+              "pinyin": "yǒu",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "用来。"
+                }
+              ]
             },
             {
               "char": "舒",
-              "pinyin": "shū"
+              "pinyin": "suǒ"
             },
             {
               "char": "其",
-              "pinyin": "qí"
+              "pinyin": "yù"
             },
             {
               "char": "愤",
-              "pinyin": "fèn"
+              "pinyin": "jié"
             },
             {
               "char": "，",
@@ -1020,31 +1112,31 @@
             },
             {
               "char": "思",
-              "pinyin": "sī"
+              "pinyin": "，"
             },
             {
               "char": "垂",
-              "pinyin": "chuí"
+              "pinyin": "bù"
             },
             {
               "char": "空",
-              "pinyin": "kōng"
+              "pinyin": "dé"
             },
             {
               "char": "文",
-              "pinyin": "wén"
+              "pinyin": "tōng"
             },
             {
               "char": "以",
-              "pinyin": "yǐ"
+              "pinyin": "qí"
             },
             {
               "char": "自",
-              "pinyin": "zì"
+              "pinyin": "dào"
             },
             {
               "char": "见",
-              "pinyin": "jiàn"
+              "pinyin": "，"
             },
             {
               "char": "。",
@@ -1058,72 +1150,57 @@
             {
               "start": 0,
               "end": 1,
-              "note": "乃如：至于。"
+              "note": "至于。"
             },
             {
               "start": 2,
               "end": 3,
-              "note": "左丘：左丘明。"
+              "note": "左丘明。"
             },
             {
               "start": 4,
               "end": 5,
-              "note": "无目：失明。"
+              "note": "失明。"
             },
             {
               "start": 7,
               "end": 8,
-              "note": "孙子：孙膑。"
+              "note": "孙膑。"
             },
             {
               "start": 9,
               "end": 10,
-              "note": "断足：双脚被砍断。"
+              "note": "双脚被砍断。"
             },
             {
-              "start": 12,
-              "end": 13,
-              "note": "终：最终。"
-            },
-            {
-              "start": 14,
+              "start": 13,
               "end": 15,
-              "note": "不可用：不能被任用。"
-            },
-            {
-              "start": 17,
-              "end": 18,
-              "note": "退：退隐。"
+              "note": "不能被任用。"
             },
             {
               "start": 19,
-              "end": 20,
-              "note": "论书策：论述自己的著作。书策，书籍。"
+              "end": 21,
+              "note": "论述自己的著作。书策，书籍。"
             },
             {
-              "start": 23,
-              "end": 24,
-              "note": "以：用来。"
-            },
-            {
-              "start": 25,
+              "start": 24,
               "end": 26,
-              "note": "舒其愤：抒发他们的愤懑。舒，抒发。"
+              "note": "抒发他们的愤懑。舒，抒发。"
             },
             {
               "start": 28,
               "end": 29,
-              "note": "思垂：想让...流传。垂，流传。"
+              "note": "想让...流传。垂，流传。"
             },
             {
               "start": 30,
               "end": 31,
-              "note": "空文：指文章著作（与建功立业相对）。"
+              "note": "指文章著作（与建功立业相对）。"
             },
             {
               "start": 33,
               "end": 34,
-              "note": "自见：表现自己。见，通“现”，表现。"
+              "note": "表现自己。见，通“现”，表现。"
             }
           ]
         }
@@ -1135,19 +1212,25 @@
           "sentence": [
             {
               "char": "仆",
-              "pinyin": "pú"
+              "pinyin": "gù",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "我，谦称。"
+                }
+              ]
             },
             {
               "char": "窃",
-              "pinyin": "qiè"
+              "pinyin": "shù"
             },
             {
               "char": "不",
-              "pinyin": "bù"
+              "pinyin": "wǎng"
             },
             {
               "char": "逊",
-              "pinyin": "xùn"
+              "pinyin": "shì"
             },
             {
               "char": "，",
@@ -1155,35 +1238,35 @@
             },
             {
               "char": "近",
-              "pinyin": "jìn"
+              "pinyin": "、"
             },
             {
               "char": "自",
-              "pinyin": "zì"
+              "pinyin": "sī"
             },
             {
               "char": "托",
-              "pinyin": "tuō"
+              "pinyin": "lái"
             },
             {
               "char": "于",
-              "pinyin": "yú"
+              "pinyin": "zhě"
             },
             {
               "char": "无",
-              "pinyin": "wú"
+              "pinyin": "。"
             },
             {
               "char": "能",
-              "pinyin": "néng"
+              "pinyin": "nǎi"
             },
             {
               "char": "之",
-              "pinyin": "zhī"
+              "pinyin": "rú"
             },
             {
               "char": "辞",
-              "pinyin": "cí"
+              "pinyin": "zuǒ"
             },
             {
               "char": "，",
@@ -1191,35 +1274,35 @@
             },
             {
               "char": "网",
-              "pinyin": "wǎng"
+              "pinyin": "qiū"
             },
             {
               "char": "罗",
-              "pinyin": "luó"
+              "pinyin": "wú"
             },
             {
               "char": "天",
-              "pinyin": "tiān"
+              "pinyin": "mù"
             },
             {
               "char": "下",
-              "pinyin": "xià"
+              "pinyin": "，"
             },
             {
               "char": "放",
-              "pinyin": "fàng"
+              "pinyin": "sūn"
             },
             {
               "char": "失",
-              "pinyin": "shī"
+              "pinyin": "zǐ"
             },
             {
               "char": "旧",
-              "pinyin": "jiù"
+              "pinyin": "duàn"
             },
             {
               "char": "闻",
-              "pinyin": "wén"
+              "pinyin": "zú"
             },
             {
               "char": "，",
@@ -1227,23 +1310,23 @@
             },
             {
               "char": "略",
-              "pinyin": "lüè"
+              "pinyin": "，"
             },
             {
               "char": "考",
-              "pinyin": "kǎo"
+              "pinyin": "zhōng"
             },
             {
               "char": "其",
-              "pinyin": "qí"
+              "pinyin": "bù"
             },
             {
               "char": "行",
-              "pinyin": "xíng"
+              "pinyin": "kě"
             },
             {
               "char": "事",
-              "pinyin": "shì"
+              "pinyin": "yòng"
             },
             {
               "char": "，",
@@ -1251,19 +1334,25 @@
             },
             {
               "char": "综",
-              "pinyin": "zōng"
+              "pinyin": "，",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "综合。"
+                }
+              ]
             },
             {
               "char": "其",
-              "pinyin": "qí"
+              "pinyin": "tuì"
             },
             {
               "char": "终",
-              "pinyin": "zhōng"
+              "pinyin": "ér"
             },
             {
               "char": "始",
-              "pinyin": "shǐ"
+              "pinyin": "lùn"
             },
             {
               "char": "，",
@@ -1271,35 +1360,41 @@
             },
             {
               "char": "稽",
-              "pinyin": "jī"
+              "pinyin": "shū",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "考察。"
+                }
+              ]
             },
             {
               "char": "其",
-              "pinyin": "qí"
+              "pinyin": "cè"
             },
             {
               "char": "成",
-              "pinyin": "chéng"
+              "pinyin": "，"
             },
             {
               "char": "败",
-              "pinyin": "bài"
+              "pinyin": "yǐ"
             },
             {
               "char": "兴",
-              "pinyin": "xīng"
+              "pinyin": "shū"
             },
             {
               "char": "坏",
-              "pinyin": "huài"
+              "pinyin": "qí"
             },
             {
               "char": "之",
-              "pinyin": "zhī"
+              "pinyin": "fèn"
             },
             {
               "char": "纪",
-              "pinyin": "jì"
+              "pinyin": "，"
             },
             {
               "char": "，",
@@ -1307,19 +1402,19 @@
             },
             {
               "char": "上",
-              "pinyin": "shàng"
+              "pinyin": "sī"
             },
             {
               "char": "计",
-              "pinyin": "jì"
+              "pinyin": "chuí"
             },
             {
               "char": "轩",
-              "pinyin": "xuān"
+              "pinyin": "kōng"
             },
             {
               "char": "辕",
-              "pinyin": "yuán"
+              "pinyin": "wén"
             },
             {
               "char": "，",
@@ -1327,19 +1422,25 @@
             },
             {
               "char": "下",
-              "pinyin": "xià"
+              "pinyin": "yǐ"
             },
             {
               "char": "至",
-              "pinyin": "zhì"
+              "pinyin": "zì"
             },
             {
               "char": "于",
-              "pinyin": "yú"
+              "pinyin": "jiàn"
             },
             {
               "char": "兹",
-              "pinyin": "zī"
+              "pinyin": "。",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "现在。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -1347,15 +1448,21 @@
             },
             {
               "char": "为",
-              "pinyin": "wéi"
+              "pinyin": "pú",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "写成。"
+                }
+              ]
             },
             {
               "char": "十",
-              "pinyin": "shí"
+              "pinyin": "qiè"
             },
             {
               "char": "表",
-              "pinyin": "biǎo"
+              "pinyin": "bù"
             },
             {
               "char": "，",
@@ -1363,19 +1470,19 @@
             },
             {
               "char": "本",
-              "pinyin": "běn"
+              "pinyin": "xùn"
             },
             {
               "char": "纪",
-              "pinyin": "jì"
+              "pinyin": "，"
             },
             {
               "char": "十",
-              "pinyin": "shí"
+              "pinyin": "jìn"
             },
             {
               "char": "二",
-              "pinyin": "èr"
+              "pinyin": "zì"
             },
             {
               "char": "，",
@@ -1383,15 +1490,21 @@
             },
             {
               "char": "书",
-              "pinyin": "shū"
+              "pinyin": "tuō",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "八篇书。"
+                }
+              ]
             },
             {
               "char": "八",
-              "pinyin": "bā"
+              "pinyin": "yú"
             },
             {
               "char": "章",
-              "pinyin": "zhāng"
+              "pinyin": "wú"
             },
             {
               "char": "，",
@@ -1399,19 +1512,19 @@
             },
             {
               "char": "世",
-              "pinyin": "shì"
+              "pinyin": "néng"
             },
             {
               "char": "家",
-              "pinyin": "jiā"
+              "pinyin": "zhī"
             },
             {
               "char": "三",
-              "pinyin": "sān"
+              "pinyin": "cí"
             },
             {
               "char": "十",
-              "pinyin": "shí"
+              "pinyin": "，"
             },
             {
               "char": "，",
@@ -1419,19 +1532,19 @@
             },
             {
               "char": "列",
-              "pinyin": "liè"
+              "pinyin": "wǎng"
             },
             {
               "char": "传",
-              "pinyin": "zhuàn"
+              "pinyin": "luó"
             },
             {
               "char": "七",
-              "pinyin": "qī"
+              "pinyin": "tiān"
             },
             {
               "char": "十",
-              "pinyin": "shí"
+              "pinyin": "xià"
             },
             {
               "char": "，",
@@ -1439,23 +1552,29 @@
             },
             {
               "char": "凡",
-              "pinyin": "fán"
+              "pinyin": "fàng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "总共。"
+                }
+              ]
             },
             {
               "char": "百",
-              "pinyin": "bǎi"
+              "pinyin": "shī"
             },
             {
               "char": "三",
-              "pinyin": "sān"
+              "pinyin": "jiù"
             },
             {
               "char": "十",
-              "pinyin": "shí"
+              "pinyin": "wén"
             },
             {
               "char": "篇",
-              "pinyin": "piān"
+              "pinyin": "，"
             },
             {
               "char": "。",
@@ -1463,158 +1582,123 @@
             }
           ],
           "translation": {
-            "translation": "我私下里也自不量力，近来用我那不高明的文辞，收集天下散失的历史传闻，粗略地考订其真实性，综述其事实的本末，推究其成败盛衰的道理，上自黄帝，下至于当今，写成十篇表，十二篇本纪，八篇书，三十篇世家，七十篇列传，一共一百三十篇，"
+            "translation": "我私下里也自不量力，近来用我那不高明的文辞，收集天下散失的历史传闻，粗略地考订其真实性，综述其事实的本末，推究其成败盛衰的道理，上自黄帝，下至于当今，写成十篇表，十二篇本纪，八篇书，三十篇世家，七十篇列传，一共一百三十篇，也是想探求天道与人事之间的关系，贯通古往今来变化的脉络，成为一家的言论。"
           },
           "notes": [
             {
-              "start": 0,
-              "end": 1,
-              "note": "仆：我，谦称。"
-            },
-            {
-              "start": 2,
+              "start": 1,
               "end": 3,
-              "note": "窃不逊：私下不自量力。窃，私下；逊，谦逊。"
+              "note": "私下不自量力。窃，私下；逊，谦逊。"
             },
             {
               "start": 5,
               "end": 6,
-              "note": "近自：最近自己。"
+              "note": "最近自己。"
             },
             {
               "start": 7,
               "end": 8,
-              "note": "托于：寄托于。"
+              "note": "寄托于。"
             },
             {
               "start": 9,
               "end": 12,
-              "note": "无能之辞：拙劣的文辞。"
+              "note": "拙劣的文辞。"
             },
             {
               "start": 14,
               "end": 15,
-              "note": "网罗：搜集。"
+              "note": "搜集。"
             },
             {
               "start": 16,
               "end": 17,
-              "note": "天下：全国。"
+              "note": "全国。"
             },
             {
               "start": 18,
               "end": 21,
-              "note": "放失旧闻：散失的旧闻。失，通“佚”，散失。"
+              "note": "散失的旧闻。失，通“佚”，散失。"
             },
             {
               "start": 23,
               "end": 24,
-              "note": "略考：粗略考证。"
+              "note": "粗略考证。"
             },
             {
               "start": 25,
               "end": 27,
-              "note": "其行事：他们的事迹。"
-            },
-            {
-              "start": 29,
-              "end": 30,
-              "note": "综：综合。"
+              "note": "他们的事迹。"
             },
             {
               "start": 31,
               "end": 32,
-              "note": "终始：始末。"
-            },
-            {
-              "start": 34,
-              "end": 35,
-              "note": "稽：考察。"
+              "note": "始末。"
             },
             {
               "start": 36,
-              "end": 40,
-              "note": "成败兴坏之纪：成功失败兴盛衰亡的规律。纪，纲纪，规律。"
+              "end": 41,
+              "note": "成功失败兴盛衰亡的规律。纪，纲纪，规律。"
             },
             {
               "start": 43,
               "end": 44,
-              "note": "上计：上述计及。"
+              "note": "上述计及。"
             },
             {
               "start": 45,
               "end": 46,
-              "note": "轩辕：黄帝。"
+              "note": "黄帝。"
             },
             {
               "start": 48,
-              "end": 49,
-              "note": "下至于：下至。"
+              "end": 50,
+              "note": "下至。"
             },
             {
-              "start": 51,
-              "end": 52,
-              "note": "兹：现在。"
-            },
-            {
-              "start": 53,
-              "end": 54,
-              "note": "为：写成。"
-            },
-            {
-              "start": 55,
-              "end": 56,
-              "note": "十表：十篇表。"
+              "start": 54,
+              "end": 55,
+              "note": "十篇表。"
             },
             {
               "start": 57,
               "end": 58,
-              "note": "本纪：十二篇本纪。"
+              "note": "十二篇本纪。"
             },
             {
               "start": 59,
               "end": 60,
-              "note": "十二：十二篇。"
+              "note": "十二篇。"
             },
             {
-              "start": 62,
-              "end": 63,
-              "note": "书：八篇书。"
-            },
-            {
-              "start": 64,
-              "end": 65,
-              "note": "八章：八篇。"
+              "start": 63,
+              "end": 64,
+              "note": "八篇。"
             },
             {
               "start": 66,
               "end": 67,
-              "note": "世家：三十篇世家。"
+              "note": "三十篇世家。"
             },
             {
               "start": 68,
               "end": 69,
-              "note": "三十：三十篇。"
+              "note": "三十篇。"
             },
             {
               "start": 71,
               "end": 72,
-              "note": "列传：七十篇列传。"
+              "note": "七十篇列传。"
             },
             {
               "start": 73,
               "end": 74,
-              "note": "七十：七十篇。"
+              "note": "七十篇。"
             },
             {
-              "start": 76,
-              "end": 77,
-              "note": "凡：总共。"
-            },
-            {
-              "start": 78,
+              "start": 77,
               "end": 80,
-              "note": "百三十篇：一百三十篇。"
+              "note": "一百三十篇。"
             }
           ]
         },
@@ -1622,35 +1706,41 @@
           "sentence": [
             {
               "char": "亦",
-              "pinyin": "yì"
+              "pinyin": "lüè"
             },
             {
               "char": "欲",
-              "pinyin": "yù"
+              "pinyin": "kǎo"
             },
             {
               "char": "以",
-              "pinyin": "yǐ"
+              "pinyin": "qí",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "用来。"
+                }
+              ]
             },
             {
               "char": "究",
-              "pinyin": "jiū"
+              "pinyin": "xíng"
             },
             {
               "char": "天",
-              "pinyin": "tiān"
+              "pinyin": "shì"
             },
             {
               "char": "人",
-              "pinyin": "rén"
+              "pinyin": "，"
             },
             {
               "char": "之",
-              "pinyin": "zhī"
+              "pinyin": "zōng"
             },
             {
               "char": "际",
-              "pinyin": "jì"
+              "pinyin": "qí"
             },
             {
               "char": "，",
@@ -1658,23 +1748,23 @@
             },
             {
               "char": "通",
-              "pinyin": "tōng"
+              "pinyin": "zhōng"
             },
             {
               "char": "古",
-              "pinyin": "gǔ"
+              "pinyin": "shǐ"
             },
             {
               "char": "今",
-              "pinyin": "jīn"
+              "pinyin": "，"
             },
             {
               "char": "之",
-              "pinyin": "zhī"
+              "pinyin": "jī"
             },
             {
               "char": "变",
-              "pinyin": "biàn"
+              "pinyin": "qí"
             },
             {
               "char": "，",
@@ -1686,153 +1776,19 @@
             },
             {
               "char": "一",
-              "pinyin": "yī"
+              "pinyin": "bài"
             },
             {
               "char": "家",
-              "pinyin": "jiā"
+              "pinyin": "xīng"
             },
             {
               "char": "之",
-              "pinyin": "zhī"
+              "pinyin": "huài"
             },
             {
               "char": "言",
-              "pinyin": "yán"
-            },
-            {
-              "char": "。",
-              "pinyin": "　"
-            }
-          ],
-          "translation": {
-            "translation": "也是想探求天道与人事之间的关系，贯通古往今来变化的脉络，成为一家的言论。"
-          },
-          "notes": [
-            {
-              "start": 0,
-              "end": 1,
-              "note": "亦欲：也想。"
-            },
-            {
-              "start": 2,
-              "end": 3,
-              "note": "以：用来。"
-            },
-            {
-              "start": 4,
-              "end": 7,
-              "note": "究天人之际：探究天道与人事的关系。究，探究；际，关系。"
-            },
-            {
-              "start": 9,
-              "end": 13,
-              "note": "通古今之变：贯通古今的变化。通，贯通。"
-            },
-            {
-              "start": 15,
-              "end": 19,
-              "note": "成一家之言：成为一家独有的言论。"
-            }
-          ]
-        },
-        {
-          "sentence": [
-            {
-              "char": "草",
-              "pinyin": "cǎo"
-            },
-            {
-              "char": "创",
-              "pinyin": "chuàng"
-            },
-            {
-              "char": "未",
-              "pinyin": "wèi"
-            },
-            {
-              "char": "就",
-              "pinyin": "jiù"
-            },
-            {
-              "char": "，",
-              "pinyin": "　"
-            },
-            {
-              "char": "会",
-              "pinyin": "huì"
-            },
-            {
-              "char": "遭",
-              "pinyin": "zāo"
-            },
-            {
-              "char": "此",
-              "pinyin": "cǐ"
-            },
-            {
-              "char": "祸",
-              "pinyin": "huò"
-            },
-            {
-              "char": "，",
-              "pinyin": "　"
-            },
-            {
-              "char": "惜",
-              "pinyin": "xī"
-            },
-            {
-              "char": "其",
-              "pinyin": "qí"
-            },
-            {
-              "char": "不",
-              "pinyin": "bù"
-            },
-            {
-              "char": "成",
-              "pinyin": "chéng"
-            },
-            {
-              "char": "，",
-              "pinyin": "　"
-            },
-            {
-              "char": "是",
-              "pinyin": "shì"
-            },
-            {
-              "char": "以",
-              "pinyin": "yǐ"
-            },
-            {
-              "char": "就",
-              "pinyin": "jiù"
-            },
-            {
-              "char": "极",
-              "pinyin": "jí"
-            },
-            {
-              "char": "刑",
-              "pinyin": "xíng"
-            },
-            {
-              "char": "而",
-              "pinyin": "ér"
-            },
-            {
-              "char": "无",
-              "pinyin": "wú"
-            },
-            {
-              "char": "愠",
-              "pinyin": "yùn"
-            },
-            {
-              "char": "色",
-              "pinyin": "sè"
+              "pinyin": "zhī"
             },
             {
               "char": "。",
@@ -1846,42 +1802,171 @@
             {
               "start": 0,
               "end": 1,
-              "note": "草创：起草创作。"
+              "note": "也想。"
+            },
+            {
+              "start": 3,
+              "end": 7,
+              "note": "探究天道与人事的关系。究，探究；际，关系。"
+            },
+            {
+              "start": 9,
+              "end": 13,
+              "note": "贯通古今的变化。通，贯通。"
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "note": "成为一家独有的言论。"
+            }
+          ]
+        },
+        {
+          "sentence": [
+            {
+              "char": "草",
+              "pinyin": "jì"
+            },
+            {
+              "char": "创",
+              "pinyin": "，"
+            },
+            {
+              "char": "未",
+              "pinyin": "shàng"
+            },
+            {
+              "char": "就",
+              "pinyin": "jì"
+            },
+            {
+              "char": "，",
+              "pinyin": "　"
+            },
+            {
+              "char": "会",
+              "pinyin": "xuān"
+            },
+            {
+              "char": "遭",
+              "pinyin": "yuán"
+            },
+            {
+              "char": "此",
+              "pinyin": "，"
+            },
+            {
+              "char": "祸",
+              "pinyin": "xià"
+            },
+            {
+              "char": "，",
+              "pinyin": "　"
+            },
+            {
+              "char": "惜",
+              "pinyin": "zhì"
+            },
+            {
+              "char": "其",
+              "pinyin": "yú"
+            },
+            {
+              "char": "不",
+              "pinyin": "zī"
+            },
+            {
+              "char": "成",
+              "pinyin": "，"
+            },
+            {
+              "char": "，",
+              "pinyin": "　"
+            },
+            {
+              "char": "是",
+              "pinyin": "wéi"
+            },
+            {
+              "char": "以",
+              "pinyin": "shí"
+            },
+            {
+              "char": "就",
+              "pinyin": "biǎo"
+            },
+            {
+              "char": "极",
+              "pinyin": "，"
+            },
+            {
+              "char": "刑",
+              "pinyin": "běn"
+            },
+            {
+              "char": "而",
+              "pinyin": "jì"
+            },
+            {
+              "char": "无",
+              "pinyin": "shí"
+            },
+            {
+              "char": "愠",
+              "pinyin": "èr"
+            },
+            {
+              "char": "色",
+              "pinyin": "，"
+            },
+            {
+              "char": "。",
+              "pinyin": "　"
+            }
+          ],
+          "translation": {
+            "translation": "我确实想完成这本书，把它（暂时）藏在名山之中，（以后）再传给跟自己志同道合的人，再让它广传于天下。"
+          },
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "起草创作。"
             },
             {
               "start": 2,
               "end": 3,
-              "note": "未就：没有完成。"
+              "note": "没有完成。"
             },
             {
               "start": 5,
               "end": 6,
-              "note": "会遭：恰逢遭受。会，恰逢。"
+              "note": "恰逢遭受。会，恰逢。"
             },
             {
               "start": 7,
               "end": 8,
-              "note": "此祸：指司马迁遭受宫刑之事。"
+              "note": "指司马迁遭受宫刑之事。"
             },
             {
               "start": 10,
-              "end": 11,
-              "note": "惜其不成：痛惜它没有完成。"
+              "end": 13,
+              "note": "痛惜它没有完成。"
             },
             {
               "start": 15,
               "end": 16,
-              "note": "是以：因此。"
+              "note": "因此。"
             },
             {
               "start": 17,
-              "end": 18,
-              "note": "就极刑：接受极刑（指宫刑）。就，接受。"
+              "end": 19,
+              "note": "接受极刑（指宫刑）。就，接受。"
             },
             {
-              "start": 19,
-              "end": 20,
-              "note": "而无愠色：而没有怨恨的神色。愠，怨恨。"
+              "start": 20,
+              "end": 23,
+              "note": "而没有怨恨的神色。愠，怨恨。"
             }
           ]
         },
@@ -1889,27 +1974,27 @@
           "sentence": [
             {
               "char": "仆",
-              "pinyin": "pú"
+              "pinyin": "shū"
             },
             {
               "char": "诚",
-              "pinyin": "chéng"
+              "pinyin": "bā"
             },
             {
               "char": "以",
-              "pinyin": "yǐ"
+              "pinyin": "zhāng"
             },
             {
               "char": "著",
-              "pinyin": "zhù"
+              "pinyin": "，"
             },
             {
               "char": "此",
-              "pinyin": "cǐ"
+              "pinyin": "shì"
             },
             {
               "char": "书",
-              "pinyin": "shū"
+              "pinyin": "jiā"
             },
             {
               "char": "，",
@@ -1917,19 +2002,19 @@
             },
             {
               "char": "藏",
-              "pinyin": "cáng"
+              "pinyin": "sān"
             },
             {
               "char": "之",
-              "pinyin": "zhī"
+              "pinyin": "shí"
             },
             {
               "char": "名",
-              "pinyin": "míng"
+              "pinyin": "，"
             },
             {
               "char": "山",
-              "pinyin": "shān"
+              "pinyin": "liè"
             },
             {
               "char": "，",
@@ -1937,19 +2022,19 @@
             },
             {
               "char": "传",
-              "pinyin": "chuán"
+              "pinyin": "zhuàn"
             },
             {
               "char": "之",
-              "pinyin": "zhī"
+              "pinyin": "qī"
             },
             {
               "char": "其",
-              "pinyin": "qí"
+              "pinyin": "shí"
             },
             {
               "char": "人",
-              "pinyin": "rén"
+              "pinyin": "，"
             },
             {
               "char": "，",
@@ -1957,19 +2042,19 @@
             },
             {
               "char": "通",
-              "pinyin": "tōng"
+              "pinyin": "fán"
             },
             {
               "char": "邑",
-              "pinyin": "yì"
+              "pinyin": "bǎi"
             },
             {
               "char": "大",
-              "pinyin": "dà"
+              "pinyin": "sān"
             },
             {
               "char": "都",
-              "pinyin": "dū"
+              "pinyin": "shí"
             },
             {
               "char": "，",
@@ -1977,31 +2062,37 @@
             },
             {
               "char": "则",
-              "pinyin": "zé"
+              "pinyin": "piān",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "那么。"
+                }
+              ]
             },
             {
               "char": "仆",
-              "pinyin": "pú"
+              "pinyin": "。"
             },
             {
               "char": "偿",
-              "pinyin": "cháng"
+              "pinyin": "yì"
             },
             {
               "char": "前",
-              "pinyin": "qián"
+              "pinyin": "yù"
             },
             {
               "char": "辱",
-              "pinyin": "rǔ"
+              "pinyin": "yǐ"
             },
             {
               "char": "之",
-              "pinyin": "zhī"
+              "pinyin": "jiū"
             },
             {
               "char": "责",
-              "pinyin": "zé"
+              "pinyin": "tiān"
             },
             {
               "char": "，",
@@ -2009,19 +2100,19 @@
             },
             {
               "char": "虽",
-              "pinyin": "suī"
+              "pinyin": "rén"
             },
             {
               "char": "万",
-              "pinyin": "wàn"
+              "pinyin": "zhī"
             },
             {
               "char": "被",
-              "pinyin": "bèi"
+              "pinyin": "jì"
             },
             {
               "char": "戮",
-              "pinyin": "lù"
+              "pinyin": "，"
             },
             {
               "char": "，",
@@ -2029,19 +2120,19 @@
             },
             {
               "char": "岂",
-              "pinyin": "qǐ"
+              "pinyin": "tōng"
             },
             {
               "char": "有",
-              "pinyin": "yǒu"
+              "pinyin": "gǔ"
             },
             {
               "char": "悔",
-              "pinyin": "huǐ"
+              "pinyin": "jīn"
             },
             {
               "char": "哉",
-              "pinyin": "zāi"
+              "pinyin": "zhī"
             },
             {
               "char": "！",
@@ -2049,63 +2140,58 @@
             }
           ],
           "translation": {
-            "translation": "我确实想完成这本书，把它（暂时）藏在名山之中，（以后）再传给跟自己志同道合的人，再让它广传于天下。那么，我便抵偿了以前所受的侮辱，即使受再多的侮辱，难道会后悔吗？"
+            "translation": "那么，我便抵偿了以前所受的侮辱，即使受再多的侮辱，难道会后悔吗？"
           },
           "notes": [
             {
               "start": 0,
               "end": 1,
-              "note": "仆诚：我确实。"
+              "note": "我确实。"
             },
             {
               "start": 2,
-              "end": 3,
-              "note": "以著此书：来写成这本书。以，来；著，写作。"
+              "end": 5,
+              "note": "来写成这本书。以，来；著，写作。"
             },
             {
               "start": 7,
-              "end": 8,
-              "note": "藏之名山：把它藏在名山之中。"
+              "end": 10,
+              "note": "把它藏在名山之中。"
             },
             {
               "start": 12,
-              "end": 13,
-              "note": "传之其人：传给那些能理解它的人。其人，那样的人（指能理解此书价值的人）。"
+              "end": 15,
+              "note": "传给那些能理解它的人。其人，那样的人（指能理解此书价值的人）。"
             },
             {
               "start": 17,
               "end": 20,
-              "note": "通邑大都：四通八达的大城市。通邑，大城；大都，大城市。"
-            },
-            {
-              "start": 22,
-              "end": 23,
-              "note": "则：那么。"
+              "note": "四通八达的大城市。通邑，大城；大都，大城市。"
             },
             {
               "start": 24,
-              "end": 25,
-              "note": "偿前辱之责：补偿从前受辱的债。责，通“债”。"
+              "end": 28,
+              "note": "补偿从前受辱的债。责，通“债”。"
             },
             {
               "start": 30,
               "end": 31,
-              "note": "虽万：即使一万次。"
+              "note": "即使一万次。"
             },
             {
               "start": 32,
               "end": 33,
-              "note": "被戮：遭受杀戮。"
+              "note": "遭受杀戮。"
             },
             {
               "start": 35,
               "end": 36,
-              "note": "岂有：难道会有。"
+              "note": "难道会有。"
             },
             {
               "start": 37,
               "end": 38,
-              "note": "悔哉：后悔吗。哉，语气词。"
+              "note": "后悔吗。哉，语气词。"
             }
           ]
         },
@@ -2113,31 +2199,37 @@
           "sentence": [
             {
               "char": "然",
-              "pinyin": "rán"
+              "pinyin": "biàn"
             },
             {
               "char": "此",
-              "pinyin": "cǐ"
+              "pinyin": "，"
             },
             {
               "char": "可",
-              "pinyin": "kě"
+              "pinyin": "chéng"
             },
             {
               "char": "为",
-              "pinyin": "wéi"
+              "pinyin": "yī"
             },
             {
               "char": "智",
-              "pinyin": "zhì"
+              "pinyin": "jiā"
             },
             {
               "char": "者",
-              "pinyin": "zhě"
+              "pinyin": "zhī"
             },
             {
               "char": "道",
-              "pinyin": "dào"
+              "pinyin": "yán",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "说。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -2145,27 +2237,27 @@
             },
             {
               "char": "难",
-              "pinyin": "nán"
+              "pinyin": "。"
             },
             {
               "char": "为",
-              "pinyin": "wéi"
+              "pinyin": "cǎo"
             },
             {
               "char": "俗",
-              "pinyin": "sú"
+              "pinyin": "chuàng"
             },
             {
               "char": "人",
-              "pinyin": "rén"
+              "pinyin": "wèi"
             },
             {
               "char": "言",
-              "pinyin": "yán"
+              "pinyin": "jiù"
             },
             {
               "char": "也",
-              "pinyin": "yě"
+              "pinyin": "，"
             },
             {
               "char": "！",
@@ -2179,37 +2271,32 @@
             {
               "start": 0,
               "end": 1,
-              "note": "然此：然而这些。"
+              "note": "然而这些。"
             },
             {
               "start": 2,
               "end": 3,
-              "note": "可为：可以对。"
+              "note": "可以对。"
             },
             {
               "start": 4,
               "end": 5,
-              "note": "智者：有智慧的人。"
-            },
-            {
-              "start": 6,
-              "end": 7,
-              "note": "道：说。"
+              "note": "有智慧的人。"
             },
             {
               "start": 8,
               "end": 9,
-              "note": "难为：难以对。"
+              "note": "难以对。"
             },
             {
               "start": 10,
               "end": 11,
-              "note": "俗人：世俗的人。"
+              "note": "世俗的人。"
             },
             {
               "start": 12,
               "end": 13,
-              "note": "言也：说啊。也，句末语气词。"
+              "note": "说啊。也，句末语气词。"
             }
           ]
         }

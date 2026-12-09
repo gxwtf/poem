@@ -26,7 +26,13 @@
             },
             {
               "char": "师",
-              "pinyin": "shī"
+              "pinyin": "shī",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "军队。"
+                }
+              ]
             },
             {
               "char": "伐",
@@ -34,7 +40,13 @@
             },
             {
               "char": "我",
-              "pinyin": "wǒ"
+              "pinyin": "wǒ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "《左传》是按照鲁国纪年顺序编写的，所以称鲁国为“我”。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -44,13 +56,25 @@
           "translation": {
             "translation": "鲁庄公十年的春天，齐国的军队攻打鲁国。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "鲁庄公十年（前684）。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "公",
-              "pinyin": "gōng"
+              "pinyin": "gōng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "指鲁庄公，鲁国国君，前693—前662年在位。"
+                }
+              ]
             },
             {
               "char": "将",
@@ -86,7 +110,7 @@
             }
           ],
           "translation": {
-            "translation": "鲁庄公将要迎战。曹刿请求鲁庄公接见自己。"
+            "translation": "鲁庄公将要迎战.曹刿请求鲁庄公接见自己。"
           },
           "notes": []
         },
@@ -150,7 +174,13 @@
             },
             {
               "char": "间",
-              "pinyin": "jiàn"
+              "pinyin": "jiàn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "参与。"
+                }
+              ]
             },
             {
               "char": "焉",
@@ -168,7 +198,13 @@
           "translation": {
             "translation": "他的同乡说：“打仗的事当权者自会谋划，你又何必参与呢？”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 8,
+              "note": "吃肉的人。这里指居高位、享厚禄的人。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -202,7 +238,13 @@
             },
             {
               "char": "鄙",
-              "pinyin": "bǐ"
+              "pinyin": "bǐ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "浅陋。这里指目光短浅。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -300,7 +342,13 @@
           "translation": {
             "translation": "曹刿问：“您凭借什么作战？”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 3,
+              "end": 5,
+              "note": "即“以何战”，凭借什么作战？以，凭、靠。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -388,13 +436,30 @@
           "translation": {
             "translation": "鲁庄公说：“衣食这类安身的东西，不敢独自享有，一定把它分给别人。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 12,
+              "note": "衣食这类用来安身的东西，不敢独自享受。安，指安身。专，独自享有。"
+            },
+            {
+              "start": 14,
+              "end": 17,
+              "note": "一定把它分给别人。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "对",
-              "pinyin": "duì"
+              "pinyin": "duì",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "回答。一般用于下对上的回答。"
+                }
+              ]
             },
             {
               "char": "曰",
@@ -426,7 +491,7 @@
               "note": [
                 {
                   "title": "注释",
-                  "content": "遍，一作“徧”。"
+                  "content": "遍及，普遍。"
                 }
               ]
             },
@@ -512,7 +577,13 @@
             },
             {
               "char": "加",
-              "pinyin": "jiā"
+              "pinyin": "jiā",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "虚夸，夸大。"
+                }
+              ]
             },
             {
               "char": "也",
@@ -532,7 +603,13 @@
             },
             {
               "char": "信",
-              "pinyin": "xìn"
+              "pinyin": "xìn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "实情。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -546,7 +623,13 @@
           "translation": {
             "translation": "鲁庄公说：“祭祀神灵的牛、羊、玉帛之类的用品，我(从来)不敢虚报数目，一定按照承诺的去做。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 7,
+              "note": "古代祭祀用的祭品。牺牲，指祭祀用的色纯、体全的牲畜。玉帛，祭祀用的玉和丝织品。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -596,7 +679,13 @@
             },
             {
               "char": "福",
-              "pinyin": "fú"
+              "pinyin": "fú",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "赐福，保佑。"
+                }
+              ]
             },
             {
               "char": "也",
@@ -614,7 +703,13 @@
           "translation": {
             "translation": "曹刿说：“这只是小信用，未能让神灵信服，神是不会保佑你的。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 7,
+              "note": "（这只是）小信用，未能让神灵信服。孚，使信服。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -648,7 +743,13 @@
             },
             {
               "char": "狱",
-              "pinyin": "yù"
+              "pinyin": "yù",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "指诉讼事件。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -668,7 +769,13 @@
             },
             {
               "char": "察",
-              "pinyin": "chá"
+              "pinyin": "chá",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "明察。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -684,7 +791,13 @@
             },
             {
               "char": "情",
-              "pinyin": "qíng"
+              "pinyin": "qíng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "诚，诚实。这里指诚心。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -742,7 +855,13 @@
           "translation": {
             "translation": "曹刿回答说：“这才是尽了本职一类的事。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 7,
+              "note": "（这）是尽职分之类的事情。忠，尽力做好分内的事。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -770,7 +889,13 @@
           "translation": {
             "translation": "可以凭借这个条件打一仗。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "可凭借（这个条件）打一仗。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -854,7 +979,13 @@
           "translation": {
             "translation": "鲁庄公和曹刿共坐一辆战车，在长勺与齐军作战。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "鲁庄公和他共乘一辆战车。之，指曹刿。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -882,7 +1013,13 @@
           "translation": {
             "translation": "鲁庄公将要下令击鼓进军。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "击鼓进军。古代作战，击鼓命令进军。下文的“三鼓”就是三次击鼓命令军队出击。之，起补足音节作用。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1018,7 +1155,13 @@
           "translation": {
             "translation": "齐国军队溃败。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "溃败。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1032,7 +1175,13 @@
             },
             {
               "char": "驰",
-              "pinyin": "chí"
+              "pinyin": "chí",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "驱车追赶。"
+                }
+              ]
             },
             {
               "char": "之",
@@ -1166,7 +1315,18 @@
           "translation": {
             "translation": "说完就向下看，查看齐军车轮碾出的痕迹，又登上战车，扶着轼远望齐军的队形，这才说：“可以追击了。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "向下察看车轮碾出的痕迹。"
+            },
+            {
+              "start": 5,
+              "end": 9,
+              "note": "登上车前的横木眺望齐国军队。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1238,7 +1398,13 @@
           "translation": {
             "translation": "战胜齐军后，鲁庄公问他这样做的原因。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "战胜齐军后。既，已经。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1290,7 +1456,13 @@
           "translation": {
             "translation": "曹刿回答说：“作战，靠的是勇气。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 9,
+              "note": "作战，靠的是勇气。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1316,7 +1488,13 @@
             },
             {
               "char": "再",
-              "pinyin": "zài"
+              "pinyin": "zài",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "第二次。"
+                }
+              ]
             },
             {
               "char": "而",
@@ -1340,7 +1518,13 @@
             },
             {
               "char": "竭",
-              "pinyin": "jié"
+              "pinyin": "jié",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "穷尽。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -1348,9 +1532,15 @@
             }
           ],
           "translation": {
-            "translation": "第一次击鼓能够振作士气。第二次击鼓士兵们的士气就开始低落了，第三次击鼓士兵们的士气就穷尽了。"
+            "translation": "第一次击鼓能够振作士气.第二次击鼓士兵们的士气就开始低落了，第三次击鼓士兵们的士气就穷尽了。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "第一次击鼓能够鼓起士气。作，鼓起。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1368,7 +1558,13 @@
             },
             {
               "char": "盈",
-              "pinyin": "yíng"
+              "pinyin": "yíng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "充满。这里指士气正旺盛。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -1420,7 +1616,13 @@
             },
             {
               "char": "测",
-              "pinyin": "cè"
+              "pinyin": "cè",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "推测，估计。"
+                }
+              ]
             },
             {
               "char": "也",
@@ -1440,7 +1642,13 @@
             },
             {
               "char": "伏",
-              "pinyin": "fú"
+              "pinyin": "fú",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "埋伏。"
+                }
+              ]
             },
             {
               "char": "焉",
@@ -1496,7 +1704,13 @@
             },
             {
               "char": "靡",
-              "pinyin": "mǐ"
+              "pinyin": "mǐ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "倒下。"
+                }
+              ]
             },
             {
               "char": "，",

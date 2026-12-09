@@ -49,36 +49,32 @@
               "pinyin": "shuāng"
             },
             {
-              "char": " ",
-              "pinyin": "gōng"
-            },
-            {
               "char": "，",
               "pinyin": "　"
             },
             {
               "char": "公",
-              "pinyin": "yì"
+              "pinyin": "gōng"
             },
             {
               "char": "亦",
-              "pinyin": "yǐ"
+              "pinyin": "yì"
             },
             {
               "char": "以",
-              "pinyin": "cǐ"
+              "pinyin": "yǐ"
             },
             {
               "char": "此",
-              "pinyin": "zì"
+              "pinyin": "cǐ"
             },
             {
               "char": "自",
-              "pinyin": "jīn"
+              "pinyin": "zì"
             },
             {
               "char": "矜",
-              "pinyin": "cháng"
+              "pinyin": "jīn"
             },
             {
               "char": "。",
@@ -88,29 +84,51 @@
           "translation": {
             "translation": "康肃公陈尧咨擅长射箭，当时世上没有第二个人能跟他相媲美，他也凭借这种本领而自夸。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "即陈尧咨（970—1034），字嘉谟，谥号康肃，阆（làng）州阆中（今属四川）人，北宋官员，曾任多种文武官职，善骑射。公，对男子的尊称。"
+            },
+            {
+              "start": 4,
+              "end": 5,
+              "note": "擅长射箭。"
+            },
+            {
+              "start": 16,
+              "end": 17,
+              "note": "自夸。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "尝",
-              "pinyin": "shè"
+              "pinyin": "cháng"
             },
             {
               "char": "射",
-              "pinyin": "yú"
+              "pinyin": "shè"
             },
             {
               "char": "于",
-              "pinyin": "jiā"
+              "pinyin": "yú"
             },
             {
               "char": "家",
-              "pinyin": "pǔ"
+              "pinyin": "jiā"
             },
             {
               "char": "圃",
-              "pinyin": "yǒu"
+              "pinyin": "pǔ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "园子。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -118,35 +136,35 @@
             },
             {
               "char": "有",
-              "pinyin": "mài"
+              "pinyin": "yǒu"
             },
             {
               "char": "卖",
-              "pinyin": "yóu"
+              "pinyin": "mài"
             },
             {
               "char": "油",
-              "pinyin": "wēng"
+              "pinyin": "yóu"
             },
             {
               "char": "翁",
-              "pinyin": "shì"
+              "pinyin": "wēng"
             },
             {
               "char": "释",
-              "pinyin": "dàn"
+              "pinyin": "shì"
             },
             {
               "char": "担",
-              "pinyin": "ér"
+              "pinyin": "dàn"
             },
             {
               "char": "而",
-              "pinyin": "lì"
+              "pinyin": "ér"
             },
             {
               "char": "立",
-              "pinyin": "nì"
+              "pinyin": "lì"
             },
             {
               "char": "，",
@@ -154,27 +172,33 @@
             },
             {
               "char": "睨",
-              "pinyin": "zhī"
+              "pinyin": "nì",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "斜着眼看。"
+                }
+              ]
             },
             {
               "char": "之",
-              "pinyin": "jiǔ"
+              "pinyin": "zhī"
             },
             {
               "char": "久",
-              "pinyin": "ér"
+              "pinyin": "jiǔ"
             },
             {
               "char": "而",
-              "pinyin": "bù"
+              "pinyin": "ér"
             },
             {
               "char": "不",
-              "pinyin": "qù"
+              "pinyin": "bù"
             },
             {
               "char": "去",
-              "pinyin": "jiàn"
+              "pinyin": "qù"
             },
             {
               "char": "。",
@@ -184,41 +208,47 @@
           "translation": {
             "translation": "曾经有一次，他在家里的场地射箭，有个卖油的老翁放下担子，站在那里不在意地看着他，很久都不离开。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 10,
+              "end": 11,
+              "note": "放下担子。释，放下。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "见",
-              "pinyin": "qí"
+              "pinyin": "jiàn"
             },
             {
               "char": "其",
-              "pinyin": "fā"
+              "pinyin": "qí"
             },
             {
               "char": "发",
-              "pinyin": "shǐ"
+              "pinyin": "fā"
             },
             {
               "char": "矢",
-              "pinyin": "shí"
+              "pinyin": "shǐ"
             },
             {
               "char": "十",
-              "pinyin": "zhòng"
+              "pinyin": "shí"
             },
             {
               "char": "中",
-              "pinyin": "bā"
+              "pinyin": "zhòng"
             },
             {
               "char": "八",
-              "pinyin": "jiǔ"
+              "pinyin": "bā"
             },
             {
               "char": "九",
-              "pinyin": "dàn"
+              "pinyin": "jiǔ"
             },
             {
               "char": "，",
@@ -226,19 +256,19 @@
             },
             {
               "char": "但",
-              "pinyin": "wēi"
+              "pinyin": "dàn"
             },
             {
               "char": "微",
-              "pinyin": "hàn"
+              "pinyin": "wēi"
             },
             {
               "char": "颔",
-              "pinyin": "zhī"
+              "pinyin": "hàn"
             },
             {
               "char": "之",
-              "pinyin": "kāng"
+              "pinyin": "zhī"
             },
             {
               "char": "。",
@@ -248,7 +278,13 @@
           "translation": {
             "translation": "卖油的老翁看他射十箭中了八九次，只是微微点头。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 9,
+              "end": 12,
+              "note": "只是对他微微点头（意思是略微表示赞许）。颔，点头。"
+            }
+          ]
         }
       ]
     },
@@ -258,19 +294,19 @@
           "sentence": [
             {
               "char": "康",
-              "pinyin": "sù"
+              "pinyin": "kāng"
             },
             {
               "char": "肃",
-              "pinyin": "wèn"
+              "pinyin": "sù"
             },
             {
               "char": "问",
-              "pinyin": "yuē"
+              "pinyin": "wèn"
             },
             {
               "char": "曰",
-              "pinyin": "rǔ"
+              "pinyin": "yuē"
             },
             {
               "char": "：",
@@ -282,23 +318,29 @@
             },
             {
               "char": "汝",
-              "pinyin": "yì"
+              "pinyin": "rǔ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "人称代词，你。"
+                }
+              ]
             },
             {
               "char": "亦",
-              "pinyin": "zhī"
+              "pinyin": "yì"
             },
             {
               "char": "知",
-              "pinyin": "shè"
+              "pinyin": "zhī"
             },
             {
               "char": "射",
-              "pinyin": "hū"
+              "pinyin": "shè"
             },
             {
               "char": "乎",
-              "pinyin": "wú"
+              "pinyin": "hū"
             },
             {
               "char": "？",
@@ -314,27 +356,27 @@
           "sentence": [
             {
               "char": "吾",
-              "pinyin": "shè"
+              "pinyin": "wú"
             },
             {
               "char": "射",
-              "pinyin": "bù"
+              "pinyin": "shè"
             },
             {
               "char": "不",
-              "pinyin": "yì"
+              "pinyin": "bù"
             },
             {
               "char": "亦",
-              "pinyin": "jīng"
+              "pinyin": "yì"
             },
             {
               "char": "精",
-              "pinyin": "hū"
+              "pinyin": "jīng"
             },
             {
               "char": "乎",
-              "pinyin": "wēng"
+              "pinyin": "hū"
             },
             {
               "char": "？",
@@ -354,11 +396,11 @@
           "sentence": [
             {
               "char": "翁",
-              "pinyin": "yuē"
+              "pinyin": "wēng"
             },
             {
               "char": "曰",
-              "pinyin": "wú"
+              "pinyin": "yuē"
             },
             {
               "char": "：",
@@ -370,11 +412,11 @@
             },
             {
               "char": "无",
-              "pinyin": "tā"
+              "pinyin": "wú"
             },
             {
               "char": "他",
-              "pinyin": "dàn"
+              "pinyin": "tā"
             },
             {
               "char": "，",
@@ -382,19 +424,19 @@
             },
             {
               "char": "但",
-              "pinyin": "shǒu"
+              "pinyin": "dàn"
             },
             {
               "char": "手",
-              "pinyin": "shú"
+              "pinyin": "shǒu"
             },
             {
               "char": "熟",
-              "pinyin": "ěr"
+              "pinyin": "shú"
             },
             {
               "char": "尔",
-              "pinyin": "kāng"
+              "pinyin": "ěr"
             },
             {
               "char": "。",
@@ -408,29 +450,40 @@
           "translation": {
             "translation": "卖油的老翁说：“没有别的奥妙，不过是手法熟练罢了。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 5,
+              "note": "没有别的（奥妙）。"
+            },
+            {
+              "start": 7,
+              "end": 10,
+              "note": "只是手法技艺熟练罢了。熟，熟练。尔，同“耳”，相当于“罢了”。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "康",
-              "pinyin": "sù"
+              "pinyin": "kāng"
             },
             {
               "char": "肃",
-              "pinyin": "fèn"
+              "pinyin": "sù"
             },
             {
               "char": "忿",
-              "pinyin": "rán"
+              "pinyin": "fèn"
             },
             {
               "char": "然",
-              "pinyin": "yuē"
+              "pinyin": "rán"
             },
             {
               "char": "曰",
-              "pinyin": "ěr"
+              "pinyin": "yuē"
             },
             {
               "char": "：",
@@ -442,27 +495,33 @@
             },
             {
               "char": "尔",
-              "pinyin": "ān"
+              "pinyin": "ěr"
             },
             {
               "char": "安",
-              "pinyin": "gǎn"
+              "pinyin": "ān",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "怎么。"
+                }
+              ]
             },
             {
               "char": "敢",
-              "pinyin": "qīng"
+              "pinyin": "gǎn"
             },
             {
               "char": "轻",
-              "pinyin": "wú"
+              "pinyin": "qīng"
             },
             {
               "char": "吾",
-              "pinyin": "shè"
+              "pinyin": "wú"
             },
             {
               "char": "射",
-              "pinyin": "wēng"
+              "pinyin": "shè"
             },
             {
               "char": "！",
@@ -476,17 +535,28 @@
           "translation": {
             "translation": "陈尧咨听后气愤地说：“你怎么敢看轻我射箭的本领！”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "气愤的样子。然，表示“……的样子”。"
+            },
+            {
+              "start": 10,
+              "end": 12,
+              "note": "轻视我射箭的本领。轻，轻视。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "翁",
-              "pinyin": "yuē"
+              "pinyin": "wēng"
             },
             {
               "char": "曰",
-              "pinyin": "yǐ"
+              "pinyin": "yuē"
             },
             {
               "char": "：",
@@ -498,19 +568,19 @@
             },
             {
               "char": "以",
-              "pinyin": "wǒ"
+              "pinyin": "yǐ"
             },
             {
               "char": "我",
-              "pinyin": "zhuó"
+              "pinyin": "wǒ"
             },
             {
               "char": "酌",
-              "pinyin": "yóu"
+              "pinyin": "zhuó"
             },
             {
               "char": "油",
-              "pinyin": "zhī"
+              "pinyin": "yóu"
             },
             {
               "char": "知",
@@ -518,7 +588,7 @@
             },
             {
               "char": "之",
-              "pinyin": "nǎi"
+              "pinyin": "zhī"
             },
             {
               "char": "。",
@@ -532,41 +602,47 @@
           "translation": {
             "translation": "老翁说：“凭我倒油的经验知道这个道理。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 9,
+              "note": "凭我倒油（的经验）知道这个道理。以，凭、靠。酌，这里指倒入，后面的“酌”是“舀取”的意思。之，指射箭是凭手熟的道理。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "乃",
-              "pinyin": "qǔ"
+              "pinyin": "nǎi"
             },
             {
               "char": "取",
-              "pinyin": "yī"
+              "pinyin": "qǔ"
             },
             {
               "char": "一",
-              "pinyin": "hú"
+              "pinyin": "yī"
             },
             {
               "char": "葫",
-              "pinyin": "lu"
+              "pinyin": "hú"
             },
             {
               "char": "芦",
-              "pinyin": "zhì"
+              "pinyin": "lu"
             },
             {
               "char": "置",
-              "pinyin": "yú"
+              "pinyin": "zhì"
             },
             {
               "char": "于",
-              "pinyin": "dì"
+              "pinyin": "yú"
             },
             {
               "char": "地",
-              "pinyin": "yǐ"
+              "pinyin": "dì"
             },
             {
               "char": "，",
@@ -574,23 +650,29 @@
             },
             {
               "char": "以",
-              "pinyin": "qián"
+              "pinyin": "yǐ"
             },
             {
               "char": "钱",
-              "pinyin": "fù"
+              "pinyin": "qián"
             },
             {
               "char": "覆",
-              "pinyin": "qí"
+              "pinyin": "fù",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "盖。"
+                }
+              ]
             },
             {
               "char": "其",
-              "pinyin": "kǒu"
+              "pinyin": "qí"
             },
             {
               "char": "口",
-              "pinyin": "xú"
+              "pinyin": "kǒu"
             },
             {
               "char": "，",
@@ -598,31 +680,49 @@
             },
             {
               "char": "徐",
-              "pinyin": "yǐ"
+              "pinyin": "xú",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "慢慢地。"
+                }
+              ]
             },
             {
               "char": "以",
-              "pinyin": "sháo"
+              "pinyin": "yǐ"
             },
             {
               "char": "杓",
-              "pinyin": "zhuó"
+              "pinyin": "sháo",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "同“勺”。"
+                }
+              ]
             },
             {
               "char": "酌",
-              "pinyin": "yóu"
+              "pinyin": "zhuó"
             },
             {
               "char": "油",
-              "pinyin": "lì"
+              "pinyin": "yóu"
             },
             {
               "char": "沥",
-              "pinyin": "zhī"
+              "pinyin": "lì",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "这里指把油通过钱孔注入葫芦。"
+                }
+              ]
             },
             {
               "char": "之",
-              "pinyin": "zì"
+              "pinyin": "zhī"
             },
             {
               "char": "，",
@@ -630,19 +730,19 @@
             },
             {
               "char": "自",
-              "pinyin": "qián"
+              "pinyin": "zì"
             },
             {
               "char": "钱",
-              "pinyin": "kǒng"
+              "pinyin": "qián"
             },
             {
               "char": "孔",
-              "pinyin": "rù"
+              "pinyin": "kǒng"
             },
             {
               "char": "入",
-              "pinyin": "ér"
+              "pinyin": "rù"
             },
             {
               "char": "，",
@@ -650,19 +750,19 @@
             },
             {
               "char": "而",
-              "pinyin": "qián"
+              "pinyin": "ér"
             },
             {
               "char": "钱",
-              "pinyin": "bù"
+              "pinyin": "qián"
             },
             {
               "char": "不",
-              "pinyin": "shī"
+              "pinyin": "bù"
             },
             {
               "char": "湿",
-              "pinyin": "yīn"
+              "pinyin": "shī"
             },
             {
               "char": "。",
@@ -678,11 +778,11 @@
           "sentence": [
             {
               "char": "因",
-              "pinyin": "yuē"
+              "pinyin": "yīn"
             },
             {
               "char": "曰",
-              "pinyin": "wǒ"
+              "pinyin": "yuē"
             },
             {
               "char": "：",
@@ -694,19 +794,19 @@
             },
             {
               "char": "我",
-              "pinyin": "yì"
+              "pinyin": "wǒ"
             },
             {
               "char": "亦",
-              "pinyin": "wú"
+              "pinyin": "yì"
             },
             {
               "char": "无",
-              "pinyin": "tā"
+              "pinyin": "wú"
             },
             {
               "char": "他",
-              "pinyin": "wéi"
+              "pinyin": "tā"
             },
             {
               "char": "，",
@@ -714,19 +814,19 @@
             },
             {
               "char": "惟",
-              "pinyin": "shǒu"
+              "pinyin": "wéi"
             },
             {
               "char": "手",
-              "pinyin": "shú"
+              "pinyin": "shǒu"
             },
             {
               "char": "熟",
-              "pinyin": "ěr"
+              "pinyin": "shú"
             },
             {
               "char": "尔",
-              "pinyin": "kāng"
+              "pinyin": "ěr"
             },
             {
               "char": "。",
@@ -746,27 +846,27 @@
           "sentence": [
             {
               "char": "康",
-              "pinyin": "sù"
+              "pinyin": "kāng"
             },
             {
               "char": "肃",
-              "pinyin": "xiào"
+              "pinyin": "sù"
             },
             {
               "char": "笑",
-              "pinyin": "ér"
+              "pinyin": "xiào"
             },
             {
               "char": "而",
-              "pinyin": "qiǎn"
+              "pinyin": "ér"
             },
             {
               "char": "遣",
-              "pinyin": "zhī"
+              "pinyin": "qiǎn"
             },
             {
               "char": "之",
-              "pinyin": "cǐ"
+              "pinyin": "zhī"
             },
             {
               "char": "。",
@@ -774,121 +874,15 @@
             }
           ],
           "translation": {
-            "translation": "陈尧咨笑着打发了他（卖油翁）。"
+            "translation": "陈尧咨笑着打发了他（卖油翁）.这与庄子所讲的庖丁解牛、轮扁斫轮的故事，有什么不同呢？"
           },
-          "notes": []
-        }
-      ]
-    },
-    {
-      "paragraph": [
-        {
-          "sentence": [
+          "notes": [
             {
-              "char": "此",
-              "pinyin": "yǔ"
-            },
-            {
-              "char": "与",
-              "pinyin": "zhuāng"
-            },
-            {
-              "char": "庄",
-              "pinyin": "shēng"
-            },
-            {
-              "char": "生",
-              "pinyin": "suǒ"
-            },
-            {
-              "char": "所",
-              "pinyin": "wèi"
-            },
-            {
-              "char": "谓",
-              "pinyin": "jiě"
-            },
-            {
-              "char": "解",
-              "pinyin": "niú"
-            },
-            {
-              "char": "牛",
-              "pinyin": "zhuó"
-            },
-            {
-              "char": "斫",
-              "pinyin": "lún"
-            },
-            {
-              "char": "轮",
-              "pinyin": "zhě"
-            },
-            {
-              "char": "者",
-              "pinyin": "hé"
-            },
-            {
-              "char": "何",
-              "pinyin": "yì"
-            },
-            {
-              "char": "异",
-              "pinyin": ""
-            },
-            {
-              "char": "？",
-              "pinyin": "　"
+              "start": 4,
+              "end": 5,
+              "note": "让他走。遣，打发。"
             }
-          ],
-          "translation": {
-            "translation": "这与庄子所讲的庖丁解牛、轮扁斫轮的故事，有什么不同呢？"
-          },
-          "notes": []
-        },
-        {
-          "sentence": [
-            {
-              "char": "(",
-              "pinyin": ""
-            },
-            {
-              "char": "部",
-              "pinyin": ""
-            },
-            {
-              "char": "分",
-              "pinyin": ""
-            },
-            {
-              "char": "教",
-              "pinyin": ""
-            },
-            {
-              "char": "材",
-              "pinyin": ""
-            },
-            {
-              "char": "无",
-              "pinyin": ""
-            },
-            {
-              "char": "此",
-              "pinyin": ""
-            },
-            {
-              "char": "句",
-              "pinyin": ""
-            },
-            {
-              "char": ")",
-              "pinyin": ""
-            }
-          ],
-          "translation": {
-            "translation": ""
-          },
-          "notes": []
+          ]
         }
       ]
     }

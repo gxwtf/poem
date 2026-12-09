@@ -72,7 +72,18 @@
           "translation": {
             "translation": "北风席卷大地折断了白草，塞北的天空八月就飘降大雪。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 5,
+              "note": "一种牧草，干熟时变为白色。"
+            },
+            {
+              "start": 8,
+              "end": 9,
+              "note": "胡人地域的天空。泛指胡人居住的地方。"
+            }
+          ]
         }
       ]
     },
@@ -224,7 +235,23 @@
           "translation": {
             "translation": "雪花飞进珠帘沾湿了罗幕，狐裘不保暖盖上锦被也嫌单薄。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "珍珠缀成的帘子。"
+            },
+            {
+              "start": 5,
+              "end": 6,
+              "note": "丝绸制作的帐幕。"
+            },
+            {
+              "start": 12,
+              "end": 14,
+              "note": "织锦被都显得单薄了。"
+            }
+          ]
         }
       ]
     },
@@ -258,7 +285,13 @@
             },
             {
               "char": "控",
-              "pinyin": "kòng"
+              "pinyin": "kòng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "拉开（弓弦）。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -290,7 +323,13 @@
             },
             {
               "char": "着",
-              "pinyin": "zhuó"
+              "pinyin": "zhuó",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "穿。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -300,7 +339,13 @@
           "translation": {
             "translation": "将军战士们冷得拉不开弓，铠甲冻得难以穿上。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "一种以兽角作装饰的弓。"
+            }
+          ]
         }
       ]
     },
@@ -376,7 +421,18 @@
           "translation": {
             "translation": "无边沙漠结着厚厚的冰，万里长空凝聚着惨淡愁云。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "指沙漠。"
+            },
+            {
+              "start": 2,
+              "end": 3,
+              "note": "纵横交错的样子。"
+            }
+          ]
         }
       ]
     },
@@ -402,7 +458,13 @@
             },
             {
               "char": "饮",
-              "pinyin": "yìn"
+              "pinyin": "yìn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "宴请。"
+                }
+              ]
             },
             {
               "char": "归",
@@ -452,7 +514,13 @@
           "translation": {
             "translation": "主帅帐中摆酒为归客饯行，胡琴琵琶羌笛合奏来助兴。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "指主将所居的营帐。"
+            }
+          ]
         }
       ]
     },
@@ -498,7 +566,13 @@
             },
             {
               "char": "掣",
-              "pinyin": "chè"
+              "pinyin": "chè",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "拉，扯。"
+                }
+              ]
             },
             {
               "char": "红",
@@ -518,7 +592,13 @@
             },
             {
               "char": "翻",
-              "pinyin": "fān"
+              "pinyin": "fān",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "飘动。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -528,7 +608,13 @@
           "translation": {
             "translation": "傍晚辕门前大雪落个不停，红旗冻僵了风也无法牵引。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 6,
+              "note": "领兵将帅的营门。"
+            }
+          ]
         }
       ]
     },

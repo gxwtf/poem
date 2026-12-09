@@ -54,9 +54,25 @@
             }
           ],
           "translation": {
-            "translation": "陈太丘和朋友相朋同行，朋定的时间在正午，过了正午朋友还没有到，陈太丘不再等朋他而离开了，陈太丘离开后朋友才到。"
+            "translation": "陈太丘和朋友相约同行，约定的时间在正午。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 2,
+              "note": "即陈寔（shí）（104—186或187），字仲弓，东汉颍（yǐng）川许县（今河南许昌东）人。曾任太丘长。太丘，县名，治所在今河南永城西北。"
+            },
+            {
+              "start": 5,
+              "end": 6,
+              "note": "相约同行。期，约定。"
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "note": "正午时分。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -110,7 +126,13 @@
             },
             {
               "char": "乃",
-              "pinyin": "nǎi"
+              "pinyin": "nǎi",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "才。"
+                }
+              ]
             },
             {
               "char": "至",
@@ -122,9 +144,15 @@
             }
           ],
           "translation": {
-            "translation": "元方当时年龄七岁，在门外玩耍。"
+            "translation": "陈太丘和朋友相朋同行，朋定的时间在正午，过了正午朋友还没有到，陈太丘不再等朋他而离开了，陈太丘离开后朋友才到。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 7,
+              "end": 8,
+              "note": "丢下（他）而离开。舍，丢下。去，离开。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -174,9 +202,15 @@
             }
           ],
           "translation": {
-            "translation": "陈太丘的朋友却元方：“你的父亲在吗？”"
+            "translation": "元方当时年龄七岁，在门外玩耍。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "即陈纪（129—199），字元方，陈寔的长子。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -230,9 +264,15 @@
             }
           ],
           "translation": {
-            "translation": "元方回答道：“我父亲等了您很久您却还没有到，已经离开了。”"
+            "translation": "陈太丘的朋友却元方：“你的父亲在吗？”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 9,
+              "note": "令尊在不在？尊君，对别人父亲的尊称。不，同“否”。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -294,7 +334,7 @@
             }
           ],
           "translation": {
-            "translation": "友人便生气地说道：“真不是君子啊！"
+            "translation": "元方回答道：“我父亲等了您很久您却还没有到，已经离开了。”"
           },
           "notes": []
         },
@@ -346,7 +386,7 @@
             }
           ],
           "translation": {
-            "translation": "和别人相朋同行，却丢下别人先离开了。”"
+            "translation": "友人便生气地说道：“真不是君子啊！"
           },
           "notes": []
         },
@@ -398,9 +438,15 @@
             }
           ],
           "translation": {
-            "translation": "元方说：“您与我父亲朋在正午，正午您没到，就是不讲信用；"
+            "translation": "和别人相朋同行，却丢下别人先离开了。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 8,
+              "note": "丢下我走了。相，表示动作偏指一方。委，丢下。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -458,9 +504,15 @@
             }
           ],
           "translation": {
-            "translation": "对着孩子骂父亲，就是没有礼貌。”"
+            "translation": "元方说：“您与我父亲约在正午。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 7,
+              "end": 8,
+              "note": "对人谦称自己的父亲。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -506,7 +558,7 @@
             }
           ],
           "translation": {
-            "translation": "朋友感到惭愧，下了车想去拉元方的手，元方头也不回地走进家门。"
+            "translation": "元方说：“您与我父亲朋在正午，正午您没到，就是不讲信用；"
           },
           "notes": []
         },
@@ -558,7 +610,7 @@
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "对着孩子骂父亲，就是没有礼貌。”"
           },
           "notes": []
         },
@@ -590,7 +642,13 @@
             },
             {
               "char": "引",
-              "pinyin": "yǐn"
+              "pinyin": "yǐn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "拉。"
+                }
+              ]
             },
             {
               "char": "之",
@@ -602,7 +660,7 @@
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "朋友感到惭愧，下了车想去拉元方的手，元方头也不回地走进家门。"
           },
           "notes": []
         },
@@ -630,7 +688,13 @@
             },
             {
               "char": "顾",
-              "pinyin": "gù"
+              "pinyin": "gù",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "回头看。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -638,12 +702,12 @@
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "元方头也不回地走进家门。"
           },
           "notes": []
         }
       ]
     }
   ],
-  "mode": "poem"
+  "mode": "paragraph"
 }

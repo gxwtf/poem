@@ -2,11 +2,7 @@
   "name": "穿井得一人",
   "author": "吕不韦",
   "dynasty": "先秦",
-  "mode": "poem",
-  "annotation": "宋：周代诸侯国，在今河南商丘一带。而：于是，就。溉汲：打水浇田。溉：浇灌；灌溉。汲：从井里取水。居：停留。及：待，等到。国人：指居住在国都中的人。道：讲述。闻之于宋君：使宋国的国君知道这件事。闻，知道；听说，这里是“使知道”的意思。对：应答，回答。得一人之使：多得到一个人使唤，指多得到一个人的劳力。于：在。",
-  "comprehensive_appreciation": "",
-  "appreciation": "《穿井得一人》出自《吕氏春秋》。这则故事精简地揭示了信息传播中容易出现的误解和失真现象。丁氏原本只是说挖井后节省了人力，但传言却逐渐变形，最终变成了丁氏挖井挖出了一个人。这种误传不仅曲解了丁氏的原意，还可能引起不必要的恐慌和误解。全文阐明这样一个道理：在信息传播过程中要保持警惕，避免轻信谣言，同时也要注意自己的言辞，避免因表述不清而引起误解。",
-  "background": "",
+  "mode": "paragraph",
   "paragraphs": [
     {
       "sentences": [
@@ -53,555 +49,609 @@
               "index": 7
             },
             {
-              "char": "，",
-              "pinyin": "",
-              "index": 8
-            },
-            {
               "char": "而",
               "pinyin": "ér",
-              "index": 9
+              "index": 8
             },
             {
               "char": "出",
               "pinyin": "chū",
-              "index": 10
+              "index": 9
             },
             {
               "char": "溉",
               "pinyin": "guì",
-              "index": 11
+              "index": 10
             },
             {
               "char": "汲",
               "pinyin": "jí",
-              "index": 12
+              "index": 11
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 13
+              "index": 12
             },
             {
               "char": "常",
               "pinyin": "cháng",
-              "index": 14
+              "index": 13
             },
             {
               "char": "一",
               "pinyin": "yī",
-              "index": 15
+              "index": 14
             },
             {
               "char": "人",
               "pinyin": "rén",
-              "index": 16
+              "index": 15
             },
             {
               "char": "居",
               "pinyin": "jū",
-              "index": 17
+              "index": 16
             },
             {
               "char": "外",
               "pinyin": "wài",
-              "index": 18
+              "index": 17
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 19
+              "index": 18
             }
           ],
-          "translation": "宋国的一户姓丁的人家，家中没有井，需要到外面打水浇地，经常派一人停留在外面专管打水。"
+          "translation": "宋国的一户姓丁的人家，家中没有井，需要到外面打水浇地，经常派一人停留在外面专管打水。",
+          "notes": [
+            {
+              "start": 0,
+              "end": 0,
+              "content": "周代诸侯国，在今河南商丘一带。"
+            },
+            {
+              "start": 10,
+              "end": 11,
+              "content": "打水浇田。溉，浇灌、灌溉。汲，从井里取水。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "及",
               "pinyin": "jí",
-              "index": 20
+              "index": 19
             },
             {
               "char": "其",
               "pinyin": "qí",
-              "index": 21
+              "index": 20
             },
             {
               "char": "家",
               "pinyin": "jiā",
-              "index": 22
+              "index": 21
             },
             {
               "char": "穿",
               "pinyin": "chuān",
-              "index": 23
+              "index": 22
             },
             {
               "char": "井",
               "pinyin": "jǐng",
-              "index": 24
+              "index": 23
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 25
+              "index": 24
             },
             {
               "char": "告",
               "pinyin": "gào",
-              "index": 26
+              "index": 25
             },
             {
               "char": "人",
               "pinyin": "rén",
-              "index": 27
+              "index": 26
             },
             {
               "char": "曰",
               "pinyin": "yuē",
-              "index": 28
+              "index": 27
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 29
+              "index": 28
             },
             {
               "char": "“",
               "pinyin": "",
-              "index": 30
+              "index": 29
             },
             {
               "char": "吾",
               "pinyin": "wú",
-              "index": 31
+              "index": 30
             },
             {
               "char": "穿",
               "pinyin": "chuān",
-              "index": 32
+              "index": 31
             },
             {
               "char": "井",
               "pinyin": "jǐng",
-              "index": 33
+              "index": 32
             },
             {
               "char": "得",
               "pinyin": "dé",
-              "index": 34
+              "index": 33
             },
             {
               "char": "一",
               "pinyin": "yī",
-              "index": 35
+              "index": 34
             },
             {
               "char": "人",
               "pinyin": "rén",
-              "index": 36
+              "index": 35
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 37
+              "index": 36
             },
             {
               "char": "”",
               "pinyin": "",
-              "index": 38
+              "index": 37
             }
           ],
-          "translation": "等到他家打了水井的时候，丁氏告诉别人说：“我家打水井得到了一个人。”"
+          "translation": "等到他家打了水井的时候，丁氏告诉别人说：“我家打水井得到了一个人。”",
+          "notes": [
+            {
+              "start": 0,
+              "end": 0,
+              "content": "待，等到。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "有",
               "pinyin": "yǒu",
-              "index": 39
+              "index": 38
             },
             {
               "char": "闻",
               "pinyin": "wén",
-              "index": 40
+              "index": 39
             },
             {
               "char": "而",
               "pinyin": "ér",
-              "index": 41
+              "index": 40
             },
             {
               "char": "传",
               "pinyin": "chuán",
-              "index": 42
+              "index": 41
             },
             {
               "char": "之",
               "pinyin": "zhī",
-              "index": 43
+              "index": 42
             },
             {
               "char": "者",
               "pinyin": "zhě",
-              "index": 44
+              "index": 43
             },
             {
               "char": "曰",
               "pinyin": "yuē",
-              "index": 45
+              "index": 44
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 46
+              "index": 45
             },
             {
               "char": "“",
               "pinyin": "",
-              "index": 47
+              "index": 46
             },
             {
               "char": "丁",
               "pinyin": "dīng",
-              "index": 48
+              "index": 47
             },
             {
               "char": "氏",
               "pinyin": "shì",
-              "index": 49
+              "index": 48
             },
             {
               "char": "穿",
               "pinyin": "chuān",
-              "index": 50
+              "index": 49
             },
             {
               "char": "井",
               "pinyin": "jǐng",
-              "index": 51
+              "index": 50
             },
             {
               "char": "得",
               "pinyin": "dé",
-              "index": 52
+              "index": 51
             },
             {
               "char": "一",
               "pinyin": "yī",
-              "index": 53
+              "index": 52
             },
             {
               "char": "人",
               "pinyin": "rén",
-              "index": 54
+              "index": 53
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 55
+              "index": 54
             },
             {
               "char": "”",
               "pinyin": "",
-              "index": 56
+              "index": 55
             }
           ],
-          "translation": "有人听了就去传播：“丁家挖井挖到了一个人。”"
+          "translation": "有人听了就去传播：“丁家挖井挖到了一个人。”",
+          "notes": []
         },
         {
           "content": [
             {
               "char": "国",
               "pinyin": "guó",
-              "index": 57
+              "index": 56
             },
             {
               "char": "人",
               "pinyin": "rén",
-              "index": 58
+              "index": 57
             },
             {
               "char": "道",
               "pinyin": "dào",
-              "index": 59
+              "index": 58
             },
             {
               "char": "之",
               "pinyin": "zhī",
-              "index": 60
+              "index": 59
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 61
+              "index": 60
             },
             {
               "char": "闻",
               "pinyin": "wén",
-              "index": 62
+              "index": 61
             },
             {
               "char": "之",
               "pinyin": "zhī",
-              "index": 63
+              "index": 62
             },
             {
               "char": "于",
               "pinyin": "yú",
-              "index": 64
+              "index": 63
             },
             {
               "char": "宋",
               "pinyin": "sòng",
-              "index": 65
+              "index": 64
             },
             {
               "char": "君",
               "pinyin": "jūn",
-              "index": 66
+              "index": 65
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 67
+              "index": 66
             }
           ],
-          "translation": "居住在国都中的人都在谈论这件事，使宋国的国君知道了这件事。"
+          "translation": "居住在国都中的人都在谈论这件事，使宋国的国君知道了这件事。",
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "content": "指居住在国都中的人。"
+            },
+            {
+              "start": 2,
+              "end": 2,
+              "content": "讲述。"
+            },
+            {
+              "start": 5,
+              "end": 9,
+              "content": "向宋国国君报告这件事。闻，听到，这里是“使听到”的意思。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "宋",
               "pinyin": "sòng",
-              "index": 68
+              "index": 67
             },
             {
               "char": "君",
               "pinyin": "jūn",
-              "index": 69
+              "index": 68
             },
             {
               "char": "令",
               "pinyin": "lìng",
-              "index": 70
+              "index": 69
             },
             {
               "char": "人",
               "pinyin": "rén",
-              "index": 71
+              "index": 70
             },
             {
               "char": "问",
               "pinyin": "wèn",
-              "index": 72
+              "index": 71
             },
             {
               "char": "之",
               "pinyin": "zhī",
-              "index": 73
+              "index": 72
             },
             {
               "char": "于",
               "pinyin": "yú",
-              "index": 74
+              "index": 73
             },
             {
               "char": "丁",
               "pinyin": "dīng",
-              "index": 75
+              "index": 74
             },
             {
               "char": "氏",
               "pinyin": "shì",
-              "index": 76
+              "index": 75
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 77
+              "index": 76
             },
             {
               "char": "丁",
               "pinyin": "dīng",
-              "index": 78
+              "index": 77
             },
             {
               "char": "氏",
               "pinyin": "shì",
-              "index": 79
+              "index": 78
             },
             {
               "char": "对",
               "pinyin": "duì",
-              "index": 80
+              "index": 79
             },
             {
               "char": "曰",
               "pinyin": "yuē",
-              "index": 81
+              "index": 80
             },
             {
               "char": "：",
               "pinyin": "",
-              "index": 82
+              "index": 81
             },
             {
               "char": "“",
               "pinyin": "",
-              "index": 83
+              "index": 82
             },
             {
               "char": "得",
               "pinyin": "dé",
-              "index": 84
+              "index": 83
             },
             {
               "char": "一",
               "pinyin": "yī",
-              "index": 85
+              "index": 84
             },
             {
               "char": "人",
               "pinyin": "rén",
-              "index": 86
+              "index": 85
             },
             {
               "char": "之",
               "pinyin": "zhī",
-              "index": 87
+              "index": 86
             },
             {
               "char": "使",
               "pinyin": "shǐ",
-              "index": 88
+              "index": 87
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 89
+              "index": 88
             },
             {
               "char": "非",
               "pinyin": "fēi",
-              "index": 90
+              "index": 89
             },
             {
               "char": "得",
               "pinyin": "dé",
-              "index": 91
+              "index": 90
             },
             {
               "char": "一",
               "pinyin": "yī",
-              "index": 92
+              "index": 91
             },
             {
               "char": "人",
               "pinyin": "rén",
-              "index": 93
+              "index": 92
             },
             {
               "char": "于",
               "pinyin": "yú",
-              "index": 94
+              "index": 93
             },
             {
               "char": "井",
               "pinyin": "jǐng",
-              "index": 95
+              "index": 94
             },
             {
               "char": "中",
               "pinyin": "zhōng",
-              "index": 96
+              "index": 95
             },
             {
               "char": "也",
               "pinyin": "yě",
-              "index": 97
+              "index": 96
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 98
+              "index": 97
             },
             {
               "char": "”",
               "pinyin": "",
-              "index": 99
+              "index": 98
             }
           ],
-          "translation": "宋国国君派人向丁氏询问情况，丁氏回答说：“多得到一个人的劳力，不是在井内挖到了一个人。”"
+          "translation": "宋国国君派人向丁氏询问情况，丁氏回答说：“多得到一个人的劳力，不是在井内挖到了一个人。”",
+          "notes": [
+            {
+              "start": 12,
+              "end": 12,
+              "content": "应答，回答。"
+            },
+            {
+              "start": 16,
+              "end": 20,
+              "content": "得到一个人使唤，指得到一个人的劳力。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "求",
               "pinyin": "qiú",
-              "index": 100
+              "index": 99
             },
             {
               "char": "闻",
               "pinyin": "wén",
-              "index": 101
+              "index": 100
             },
             {
               "char": "之",
               "pinyin": "zhī",
-              "index": 102
+              "index": 101
             },
             {
               "char": "若",
               "pinyin": "ruò",
-              "index": 103
+              "index": 102
             },
             {
               "char": "此",
               "pinyin": "cǐ",
-              "index": 104
+              "index": 103
             },
             {
               "char": "，",
               "pinyin": "",
-              "index": 105
+              "index": 104
             },
             {
               "char": "不",
               "pinyin": "bù",
-              "index": 106
+              "index": 105
             },
             {
               "char": "若",
               "pinyin": "ruò",
-              "index": 107
+              "index": 106
             },
             {
               "char": "无",
               "pinyin": "wú",
-              "index": 108
+              "index": 107
             },
             {
               "char": "闻",
               "pinyin": "wén",
-              "index": 109
+              "index": 108
             },
             {
               "char": "也",
               "pinyin": "yě",
-              "index": 110
+              "index": 109
             },
             {
               "char": "。",
               "pinyin": "",
-              "index": 111
+              "index": 110
             }
           ],
-          "translation": "像这样得到的消息，还不如不知道。"
+          "translation": "像这样得到的消息，还不如不知道。",
+          "notes": []
         }
       ]
     }
   ],
+  "tags": [
+    "七上",
+    "文言文"
+  ],
+  "study_tip": "你以前一定读过不少寓言故事，哪些特别有趣，给你留下了深刻印象？讲给同学听听，并说说你对其寓意的理解。寓言一般比较短小，常常用假托的故事寄寓意味深长的道理，给人以启示。故事的主人公可以是人，也可以是人格化的动植物或其他事物。阅读课文，联系以往的阅读经验，体会寓言这种文体的特点。",
+  "annotation": "",
+  "comprehensive_appreciation": "",
+  "appreciation": "《穿井得一人》出自《吕氏春秋》。这则故事精简地揭示了信息传播中容易出现的误解和失真现象。丁氏原本只是说挖井后节省了人力，但传言却逐渐变形，最终变成了丁氏挖井挖出了一个人。这种误传不仅曲解了丁氏的原意，还可能引起不必要的恐慌和误解。全文阐明这样一个道理：在信息传播过程中要保持警惕，避免轻信谣言，同时也要注意自己的言辞，避免因表述不清而引起误解。",
+  "background": "",
   "knowledge": ""
 }

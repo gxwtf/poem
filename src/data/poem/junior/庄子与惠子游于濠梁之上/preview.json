@@ -56,7 +56,18 @@
           "translation": {
             "translation": "庄子与惠施在濠水的桥上游玩。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 3,
+              "end": 4,
+              "note": "即惠施，战国时期哲学家，庄子的好友。"
+            },
+            {
+              "start": 7,
+              "end": 8,
+              "note": "濠水上的桥。濠，水名，在今安徽凤阳。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -140,7 +151,13 @@
           "translation": {
             "translation": "庄子说：“鲦鱼在河水中游得多么悠闲自得，这是鱼的快乐啊。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 6,
+              "note": "一种白色小鱼。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -426,7 +443,13 @@
             },
             {
               "char": "全",
-              "pinyin": "quán"
+              "pinyin": "quán",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "完全，完备。"
+                }
+              ]
             },
             {
               "char": "矣",
@@ -492,7 +515,13 @@
           "translation": {
             "translation": "庄子说：“请追溯话题本源。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 8,
+              "note": "追溯话题本源。循，追寻、追溯。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -618,12 +647,12 @@
             }
           ],
           "translation": {
-            "translation": "你说‘你哪儿知道鱼快乐’的话，说明你已经知道我知道鱼快乐而在问我。"
+            "translation": "你说‘你哪儿知道鱼快乐’的话，说明你已经知道我知道鱼快乐而在问我.我是在濠水的桥上知道的啊。”"
           },
           "notes": []
         }
       ]
     }
   ],
-  "mode": "poem"
+  "mode": "paragraph"
 }

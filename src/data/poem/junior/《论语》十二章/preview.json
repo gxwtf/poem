@@ -6,7 +6,13 @@
           "sentence": [
             {
               "char": "子",
-              "pinyin": "zi"
+              "pinyin": "zǐ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "古代对男子的尊称，这里指孔子。"
+                }
+              ]
             },
             {
               "char": "曰",
@@ -68,7 +74,18 @@
           "translation": {
             "translation": "孔子说：“学了（知识）然后按一定的时间复习它（一说学习的道理在合适的时机去实践），不也是很愉快吗？"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 7,
+              "note": "按时温习。时，按时。"
+            },
+            {
+              "start": 10,
+              "end": 13,
+              "note": "不是很愉快吗？不亦……乎，常用于表示委婉的反问。说，同“悦”，愉快。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -82,7 +99,7 @@
             },
             {
               "char": "自",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "远",
@@ -150,7 +167,13 @@
             },
             {
               "char": "愠",
-              "pinyin": "yun"
+              "pinyin": "yun",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "生气，恼怒。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -170,7 +193,7 @@
             },
             {
               "char": "子",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "乎",
@@ -188,10 +211,20 @@
           "translation": {
             "translation": "人家不了解我，我却不恼怒，不也是一个有德的君子吗？”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 9,
+              "end": 10,
+              "note": "指有才德的人。"
+            }
+          ]
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
@@ -202,17 +235,27 @@
             },
             {
               "char": "而",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": "曾子说：“我每天多次反省自己：替别人办事是不是尽心竭力了？"
+            "translation": "（出自《学而》篇）。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "和下文的“为政”“雍也”“述而”等一样，都是《论语》的篇名，是从各篇第一章第一句中摘取出来的，并没有特别的意义。"
+            }
+          ]
         }
       ]
     },
@@ -242,11 +285,23 @@
             },
             {
               "char": "吾",
-              "pinyin": "san"
+              "pinyin": "san",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "人称代词，我。"
+                }
+              ]
             },
             {
               "char": "日",
-              "pinyin": "xing"
+              "pinyin": "xing",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "每天。"
+                }
+              ]
             },
             {
               "char": "三",
@@ -290,7 +345,13 @@
             },
             {
               "char": "忠",
-              "pinyin": "yu"
+              "pinyin": "yu",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "竭尽自己的心力。"
+                }
+              ]
             },
             {
               "char": "乎",
@@ -302,9 +363,25 @@
             }
           ],
           "translation": {
-            "translation": "同朋友交往是不是诚实可信了？"
+            "translation": "曾子说：“我每天多次反省自己：替别人办事是不是尽心竭力了？"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "（前505—前436）姓曾，名参（shēn），字子舆，春秋末期鲁国人，孔子的弟子。"
+            },
+            {
+              "start": 7,
+              "end": 8,
+              "note": "多次进行自我检查。三，泛指多次。一说，实指，即下文所说的三个方面。省，自我检查、反省。"
+            },
+            {
+              "start": 12,
+              "end": 14,
+              "note": "替人谋划事情。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -334,7 +411,13 @@
             },
             {
               "char": "信",
-              "pinyin": "chuan"
+              "pinyin": "chuan",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "诚信。"
+                }
+              ]
             },
             {
               "char": "乎",
@@ -346,7 +429,7 @@
             }
           ],
           "translation": {
-            "translation": "老师传授的知识是不是复习了？”"
+            "translation": "同朋友交往是不是诚实可信了？"
           },
           "notes": []
         },
@@ -354,7 +437,13 @@
           "sentence": [
             {
               "char": "传",
-              "pinyin": "xi"
+              "pinyin": "xi",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "传授，这里指老师传授的知识。"
+                }
+              ]
             },
             {
               "char": "不",
@@ -362,7 +451,7 @@
             },
             {
               "char": "习",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "乎",
@@ -378,12 +467,16 @@
             }
           ],
           "translation": {
-            "translation": "孔子说：“我十五岁就立志学习，三十岁就能立足于世，四十岁（遇事）不再感到迷惑，五十岁知道哪些是不能为人力所支配的事情，六十岁能听得进不同的意见，七十岁可以随心所欲、收放自如，却又不超出规矩。”"
+            "translation": "老师传授的知识是不是复习了？”"
           },
           "notes": []
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
@@ -399,10 +492,14 @@
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": "孔子说：“温习学过的知识，可以从中获得新的理解与体会，那么就可以凭借这一点去做老师了。”"
+            "translation": "（出自《学而》篇）。"
           },
           "notes": []
         }
@@ -478,7 +575,13 @@
             },
             {
               "char": "立",
-              "pinyin": "bu"
+              "pinyin": "bu",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "立身，指能有所成就。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -502,7 +605,13 @@
             },
             {
               "char": "惑",
-              "pinyin": "zhi"
+              "pinyin": "zhi",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "疑惑。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -586,7 +695,7 @@
             },
             {
               "char": "欲",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "，",
@@ -614,12 +723,42 @@
             }
           ],
           "translation": {
-            "translation": "孔子说：“只是学习却不思考就会感到迷茫而无所适从，只是思考却不学习就会心中充满疑惑而无定见。”"
+            "translation": "孔子说：“我十五岁就立志学习，三十岁就能立足于世，四十岁（遇事）不再感到迷惑，五十岁知道哪些是不能为人力所支配的事情，六十岁能听得进不同的意见，七十岁可以随心所欲、收放自如，却又不超出规矩。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 7,
+              "note": "十五岁。有，同“又”，用于整数和零数之间。"
+            },
+            {
+              "start": 28,
+              "end": 29,
+              "note": "上天的意旨。古人认为天是世间万物的主宰。命，命令。"
+            },
+            {
+              "start": 34,
+              "end": 35,
+              "note": "对此有多种解释，通常认为是指能听得进不同的意见。"
+            },
+            {
+              "start": 40,
+              "end": 43,
+              "note": "顺从意愿。"
+            },
+            {
+              "start": 46,
+              "end": 47,
+              "note": "越过法度。逾，越过。矩，法度。"
+            }
+          ]
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
@@ -635,10 +774,14 @@
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": "孔子说：“颜回的品质是多么高尚啊！"
+            "translation": "（出自《为政》篇）。"
           },
           "notes": []
         }
@@ -682,7 +825,7 @@
             },
             {
               "char": "新",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "，",
@@ -718,12 +861,22 @@
             }
           ],
           "translation": {
-            "translation": "一碗饭，一瓢水，住在简陋的小巷中，别人都忍受不了这种穷困清苦，颜回却没有改变他的乐趣。"
+            "translation": "孔子说：“温习学过的知识，可以从中获得新的理解与体会，那么就可以凭借这一点去做老师了。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 8,
+              "note": "温习学过的知识，可以得到新的理解和体会。"
+            }
+          ]
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
@@ -739,10 +892,14 @@
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": "颜回的品质是多么高尚啊！”"
+            "translation": "（出自《为政》篇）。"
           },
           "notes": []
         }
@@ -786,11 +943,17 @@
             },
             {
               "char": "则",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "罔",
-              "pinyin": "yue"
+              "pinyin": "yue",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "迷惑，意思是感到迷茫而无所适从。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -818,7 +981,13 @@
             },
             {
               "char": "殆",
-              "pinyin": "dan"
+              "pinyin": "dan",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "疑惑。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -830,12 +999,16 @@
             }
           ],
           "translation": {
-            "translation": "孔子说：“知道学习的人比不上爱好学习的人；"
+            "translation": "孔子说：“只是学习却不思考就会感到迷茫而无所适从，只是思考却不学习就会心中充满疑惑而无定见。”"
           },
           "notes": []
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
@@ -851,10 +1024,14 @@
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": "爱好学习的人比不上以学习为乐的人。”"
+            "translation": "（出自《为政》篇）。"
           },
           "notes": []
         }
@@ -894,7 +1071,13 @@
             },
             {
               "char": "回",
-              "pinyin": "xiang"
+              "pinyin": "xiang",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "即颜回（前521—前490），字子渊，春秋末期鲁国人，孔子的弟子。"
+                }
+              ]
             },
             {
               "char": "也",
@@ -906,7 +1089,7 @@
             }
           ],
           "translation": {
-            "translation": "孔子说：“我整天吃粗陋的饭食，喝冷水，弯着胳膊做枕头，也自得其乐。"
+            "translation": "孔子说：“颜回的品质是多么高尚啊！"
           },
           "notes": []
         },
@@ -918,7 +1101,13 @@
             },
             {
               "char": "箪",
-              "pinyin": "kan"
+              "pinyin": "kan",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "古代盛饭用的圆形竹器，也有用芦苇等制成的。"
+                }
+              ]
             },
             {
               "char": "食",
@@ -970,7 +1159,13 @@
             },
             {
               "char": "堪",
-              "pinyin": "zai"
+              "pinyin": "zai",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "能忍受。"
+                }
+              ]
             },
             {
               "char": "其",
@@ -986,7 +1181,7 @@
             },
             {
               "char": "回",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "也",
@@ -1014,7 +1209,7 @@
             }
           ],
           "translation": {
-            "translation": "用不正当的手段得来的富贵，我把它看作天上的浮云。”"
+            "translation": "一碗饭，一瓢水，住在简陋的小巷中，别人都忍受不了这种穷困清苦，颜回却没有改变他的乐趣。"
           },
           "notes": []
         },
@@ -1050,12 +1245,16 @@
             }
           ],
           "translation": {
-            "translation": "孔子说：“多人同行，其中必定有人可以做我老师的人。"
+            "translation": "颜回的品质是多么高尚啊！”"
           },
           "notes": []
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
@@ -1071,10 +1270,14 @@
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": "我选择他好的方面向他学习，看到他不好的方面就对照自己，改正自己的缺点。”"
+            "translation": "（出自《雍也》篇）。"
           },
           "notes": []
         }
@@ -1106,11 +1309,23 @@
             },
             {
               "char": "之",
-              "pinyin": "le"
+              "pinyin": "le",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "代词，它，指学问和事业。一说，指仁德。"
+                }
+              ]
             },
             {
               "char": "者",
-              "pinyin": "zhi"
+              "pinyin": "zhi",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "代词，……的人。"
+                }
+              ]
             },
             {
               "char": "不",
@@ -1118,11 +1333,17 @@
             },
             {
               "char": "如",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "好",
-              "pinyin": "yue"
+              "pinyin": "yue",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "喜爱，爱好。"
+                }
+              ]
             },
             {
               "char": "之",
@@ -1158,7 +1379,13 @@
             },
             {
               "char": "乐",
-              "pinyin": "er"
+              "pinyin": "er",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "以……为快乐。"
+                }
+              ]
             },
             {
               "char": "之",
@@ -1178,12 +1405,16 @@
             }
           ],
           "translation": {
-            "translation": "孔子在河边感叹道：“时光的流逝就像这河水一样啊！"
+            "translation": "孔子说：“知道学习的人比不上爱好学习的人;爱好学习的人比不上以学习为乐的人。”"
           },
           "notes": []
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
@@ -1199,10 +1430,14 @@
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": "日夜不停地流淌。”"
+            "translation": "（出自《雍也》篇）。"
           },
           "notes": []
         }
@@ -1262,7 +1497,13 @@
             },
             {
               "char": "肱",
-              "pinyin": "qie"
+              "pinyin": "qie",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "胳膊上从肩到肘的部分，这里指胳膊。"
+                }
+              ]
             },
             {
               "char": "而",
@@ -1294,7 +1535,7 @@
             },
             {
               "char": "其",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "中",
@@ -1310,9 +1551,15 @@
             }
           ],
           "translation": {
-            "translation": "孔子说：“军队的主帅可以改变，普通人的志向却不可改变。”"
+            "translation": "孔子说：“我整天吃粗陋的饭食，喝冷水，弯着胳膊做枕头，也自得其乐。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 9,
+              "note": "吃粗粮，喝冷水。饭，吃。疏食，粗粮。水，文言文中称冷水为“水”，热水为“汤”。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1346,7 +1593,13 @@
             },
             {
               "char": "于",
-              "pinyin": "yan"
+              "pinyin": "yan",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "介词，对，对于。"
+                }
+              ]
             },
             {
               "char": "我",
@@ -1374,12 +1627,22 @@
             }
           ],
           "translation": {
-            "translation": "子夏说：“博闻广学又坚持自己的志向，仔细地求问，多考虑当前的事，仁德就在其中了。”"
+            "translation": "用不正当的手段得来的富贵，我把它看作天上的浮云。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 9,
+              "end": 11,
+              "note": "像浮云一样。"
+            }
+          ]
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
@@ -1395,10 +1658,14 @@
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "（出自《述而》篇）。"
           },
           "notes": []
         }
@@ -1454,11 +1721,17 @@
             },
             {
               "char": "师",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "焉",
-              "pinyin": "zai"
+              "pinyin": "zai",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "于此，意思是在其中。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -1466,7 +1739,7 @@
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "孔子说：“多人同行，其中必定有人可以做我老师的人。"
           },
           "notes": []
         },
@@ -1526,7 +1799,7 @@
             },
             {
               "char": "改",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "之",
@@ -1542,12 +1815,22 @@
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "我选择他好的方面向他学习，看到他不好的方面就对照自己，改正自己的缺点。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "好的方面，优点。"
+            }
+          ]
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
@@ -1563,10 +1846,14 @@
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "（出自《述而》篇）。"
           },
           "notes": []
         }
@@ -1634,7 +1921,7 @@
             },
             {
               "char": "舍",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "昼",
@@ -1654,12 +1941,27 @@
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "孔子在河边感叹道：“时光的流逝就像这河水一样啊!日夜不停地流淌。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "河边。川，河流。"
+            },
+            {
+              "start": 7,
+              "end": 16,
+              "note": "逝去的一切像河水一样流去，日夜不停。逝，往、离去。斯，代词，这，指河水。夫，语气词，用于句末表示感叹。"
+            }
+          ]
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
@@ -1675,10 +1977,14 @@
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "（出自《子罕》篇）。"
           },
           "notes": []
         }
@@ -1718,7 +2024,13 @@
             },
             {
               "char": "夺",
-              "pinyin": "er"
+              "pinyin": "er",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "改变。"
+                }
+              ]
             },
             {
               "char": "帅",
@@ -1754,11 +2066,11 @@
             },
             {
               "char": "志",
-              "pinyin": ""
+              "pinyin": "zhì"
             },
             {
               "char": "也",
-              "pinyin": ""
+              "pinyin": "yě"
             },
             {
               "char": "。",
@@ -1770,31 +2082,50 @@
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "孔子说：“军队的主帅可以改变，普通人的志向却不可改变。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 4,
+              "end": 5,
+              "note": "指军队。"
+            },
+            {
+              "start": 11,
+              "end": 12,
+              "note": "指平民中的男子，这里泛指平民百姓。"
+            }
+          ]
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
             },
             {
               "char": "子",
-              "pinyin": ""
+              "pinyin": "zǐ"
             },
             {
               "char": "罕",
-              "pinyin": ""
+              "pinyin": "hǎn"
             },
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "（出自《子罕》篇）。"
           },
           "notes": []
         }
@@ -1806,15 +2137,15 @@
           "sentence": [
             {
               "char": "子",
-              "pinyin": ""
+              "pinyin": "zǐ"
             },
             {
               "char": "夏",
-              "pinyin": ""
+              "pinyin": "xià"
             },
             {
               "char": "曰",
-              "pinyin": ""
+              "pinyin": "yuē"
             },
             {
               "char": "：",
@@ -1826,23 +2157,23 @@
             },
             {
               "char": "博",
-              "pinyin": ""
+              "pinyin": "bó"
             },
             {
               "char": "学",
-              "pinyin": ""
+              "pinyin": "xué"
             },
             {
               "char": "而",
-              "pinyin": ""
+              "pinyin": "ér"
             },
             {
               "char": "笃",
-              "pinyin": ""
+              "pinyin": "dǔ"
             },
             {
               "char": "志",
-              "pinyin": ""
+              "pinyin": "zhì"
             },
             {
               "char": "，",
@@ -1850,23 +2181,23 @@
             },
             {
               "char": "切",
-              "pinyin": ""
+              "pinyin": "qiè"
             },
             {
               "char": "问",
-              "pinyin": ""
+              "pinyin": "wèn"
             },
             {
               "char": "而",
-              "pinyin": ""
+              "pinyin": "ér"
             },
             {
               "char": "近",
-              "pinyin": ""
+              "pinyin": "jìn"
             },
             {
               "char": "思",
-              "pinyin": ""
+              "pinyin": "sī"
             },
             {
               "char": "，",
@@ -1874,23 +2205,29 @@
             },
             {
               "char": "仁",
-              "pinyin": ""
+              "pinyin": "rén",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "仁德。"
+                }
+              ]
             },
             {
               "char": "在",
-              "pinyin": ""
+              "pinyin": "zài"
             },
             {
               "char": "其",
-              "pinyin": ""
+              "pinyin": "qí"
             },
             {
               "char": "中",
-              "pinyin": ""
+              "pinyin": "zhōng"
             },
             {
               "char": "矣",
-              "pinyin": ""
+              "pinyin": "yǐ"
             },
             {
               "char": "。",
@@ -1902,31 +2239,55 @@
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "子夏说：“博闻广学又坚持自己的志向，仔细地求问，多考虑当前的事，仁德就在其中了。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "（前507—？）即卜商，字子夏，春秋末期晋国人，孔子的弟子。"
+            },
+            {
+              "start": 8,
+              "end": 9,
+              "note": "坚定志向。笃，坚定。"
+            },
+            {
+              "start": 11,
+              "end": 15,
+              "note": "恳切地发问求教，多思考当前的事情。切，恳切。"
+            }
+          ]
         },
         {
           "sentence": [
+            {
+              "char": "（",
+              "pinyin": ""
+            },
             {
               "char": "《",
               "pinyin": ""
             },
             {
               "char": "子",
-              "pinyin": ""
+              "pinyin": "zǐ"
             },
             {
               "char": "张",
-              "pinyin": ""
+              "pinyin": "zhāng"
             },
             {
               "char": "》",
               "pinyin": ""
+            },
+            {
+              "char": "）",
+              "pinyin": ""
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "（出自《子张》篇）。"
           },
           "notes": []
         }

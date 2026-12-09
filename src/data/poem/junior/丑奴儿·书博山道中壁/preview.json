@@ -60,7 +60,13 @@
           "translation": {
             "translation": "人年轻高时候不懂忧愁高滋味，喜欢登高远望。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 10,
+              "end": 11,
+              "note": "高楼。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -102,7 +108,13 @@
             },
             {
               "char": "强",
-              "pinyin": "qiǎng"
+              "pinyin": "qiǎng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "勉强，极力。"
+                }
+              ]
             },
             {
               "char": "说",

@@ -1,0 +1,34 @@
+import { Meta } from '@/components/poem-meta';
+import { PoemPreview } from '@/components/poem-preview/poem-preview';
+import previewData from './preview.json';
+import indexData from './index.json';
+import { MemorizeContextProvider } from "@/components/poem-preview/memorize-context";
+import { Tags } from "@/components/tag"
+import { BilibiliVideos } from "@/components/video"
+import { PoemQuoteCard, PoemQuoteCards } from "@/components/poem-quote-card"
+
+<Meta 
+  title="潼关"
+  author="谭嗣同"
+  dynasty="清代"
+/>
+
+<MemorizeContextProvider>
+  <PoemPreview data={{ mode: "poem", preview: previewData.preview }} />
+</MemorizeContextProvider>
+
+## 标签
+
+<Tags tags={indexData.tags} type="poem" />
+
+## 学习提示
+
+　　诗以“僵卧孤村”开篇，写出风雨夜老人凄凉的处境。但这不是诗人所要强调的意趣，“不自哀”才是他要坚持的信念。不以衰老自弃的诗人，内心燃烧着为国戍边的志愿。他静听着窗外肆虐的风雨，并把这些音响编入梦境，成为为国征战的铁骑踏冰之声。这是何等悲壮！
+
+## 写作背景
+
+　　这首诗是诗人十八岁时所作，为公元1882年（光绪八年）。此年春，诗人从浏阳起身，往其父亲谭继洵任职地甘肃兰州。途经潼关，诗人即景有感而作此诗。
+
+## 作品赏析
+
+　　《潼关》是一首七言绝句。此诗首句写潼关雄踞山腰，下临黄河，形势十分险要；次句写诗人行经此地，马蹄声声，被秋风吹散，点明时间和旅程；三、四句写黄河浩浩荡荡以及潼关境域内的山峦起伏。全诗豪迈奔放，以雄健豪放的笔触描绘了潼关一带山河的雄伟壮阔，折射出诗人冲决罗网、勇往直前、追求个性解放的少年意气，将写景与言情巧妙结合，含蓄而又生动。

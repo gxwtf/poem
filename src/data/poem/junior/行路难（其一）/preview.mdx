@@ -1,0 +1,34 @@
+import { Meta } from '@/components/poem-meta';
+import { PoemPreview } from '@/components/poem-preview/poem-preview';
+import previewData from './preview.json';
+import indexData from './index.json';
+import { MemorizeContextProvider } from "@/components/poem-preview/memorize-context";
+import { Tags } from "@/components/tag"
+import { BilibiliVideos } from "@/components/video"
+import { PoemQuoteCard, PoemQuoteCards } from "@/components/poem-quote-card"
+
+<Meta 
+  title="行路难（其一）"
+  author="李白"
+  dynasty="唐代"
+/>
+
+<MemorizeContextProvider>
+  <PoemPreview data={{ mode: "poem", preview: previewData.preview }} />
+</MemorizeContextProvider>
+
+## 标签
+
+<Tags tags={indexData.tags} type="poem" />
+
+## 学习提示
+
+　　本文题为《创造宣言》，作者会就“创造”提出怎样的主张呢？带着这个问题进入文章，会发现一条清晰的论证线索：先论述教育者要创造真善美的“活人”，要以集体之力创造出值得自己崇拜或彼此崇拜的“活人”，明确何谓“创造”；再从客观和主观两方面列举事例，批评一些人的错误看法，指出“处处”“天天”“人人”皆可创造；有了这样的理念，进一步指出要从点滴做起，不能像东山樵夫那样因循守旧，要让创造之神常驻心中；最后一段借罗丹的话发出宣言，激励人们用自己的“汗”“血”“热情”去创造。找到了这条线索，同学们不妨再读文章，看看围绕这些观点，作者选用了哪些材料，材料和观点之间是怎样建立起联系的。文中有不少内涵深刻的句子，找出来，理解品味，并抄在笔记本上。
+
+## 写作背景
+
+　　公元742年（天宝元年），李白奉诏入京，担任翰林供奉。却没被唐玄宗重用，还受到权臣的谗毁排挤，两年后被“赐金放还”，变相撵出了长安。李白被逼出京，朋友们都来为他饯行，求仕无望的他深感仕路的艰难，满怀愤慨写下了此篇《行路难》。
+
+## 作品赏析
+
+　　这首诗是《行路难三首》中的第一首，此诗浩荡纵横，具有长篇的气势格局，它百步九折地揭示了诗人感情的激荡起伏、复杂变化。诗人的情绪从宴酣之乐转为迷茫苦闷，却又不愿停止追索，最后又变得高昂乐观起来；其心理上的失望与希望、抑郁与追求，急遽变化交替，通过这样层层迭迭的感情起伏变化，充分显示出黑暗污浊的政治现实对诗人宏大理想抱负的阻遏，由此引起他内心的强烈苦闷、愤郁和不平；同时又突出表现了诗人的倔强、自信和对理想的执着追求，展示了他力图从苦闷中挣脱出来的强大精神力量。

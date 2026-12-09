@@ -140,7 +140,8 @@ function buildParagraphs(content, translation, pinyin) {
             }
             return {
                 content: contentArr,
-                translation: trans
+                translation: trans,
+                notes: []
             };
         });
 
@@ -235,22 +236,41 @@ function createFullJson(version, poemName, force = false) {
             "comprehensive_appreciation",
             "appreciation",
             "background",
+            "study_tip",
             "pinyin"
         ];
 
         // 用 meta 中的数据覆盖上述字段
+        // 说明类字段即使源数据没写也补成空串，保证 full.json 的字段集合统一
+        const TEXT_FIELDS = [
+            "annotation",
+            "comprehensive_appreciation",
+            "appreciation",
+            "background",
+            "study_tip",
+            "knowledge"
+        ];
         for (const key of FORCE_KEYS) {
             if (key === "name") {
                 full.name = poemName;
             } else if (key === "content" || key === "translation" || key === "pinyin") {
                 // 这三个字段只用于生成 paragraphs，不直接写入 full
                 continue;
+            } else if (TEXT_FIELDS.includes(key)) {
+                full[key] = typeof meta[key] === "string" ? meta[key] : "";
             } else if (meta[key] !== undefined) {
                 full[key] = meta[key];
             }
         }
 
-        if (Array.isArray(GLOBAL_TAG_LIST) && GLOBAL_TAG_LIST.length > 0) {
+        // 标签：源数据（junior.json / senior.json）里若写了 tags，以此为准；
+        // 否则沿用 full.json 原有标签，再并上 --tags 传入的临时标签。
+        if (Array.isArray(meta.tags) && meta.tags.length > 0) {
+            full.tags = Array.from(new Set([
+                ...meta.tags,
+                ...(GLOBAL_TAG_LIST || [])
+            ]));
+        } else if (Array.isArray(GLOBAL_TAG_LIST) && GLOBAL_TAG_LIST.length > 0) {
             full.tags = Array.from(new Set([
                 ...(full.tags || []),
                 ...GLOBAL_TAG_LIST
@@ -263,6 +283,22 @@ function createFullJson(version, poemName, force = false) {
             meta.translation || "",
             meta.pinyin || ""
         );
+
+        if (!Array.isArray(full.tags)) full.tags = [];
+        // knowledge 由 add_knowledge.mjs 从 knowledge.mdx 导入，
+        // 这里只在缺失时补空串，保证字段集合统一，且不覆盖已导入的内容
+        if (typeof full.knowledge !== "string") full.knowledge = "";
+
+        // 统一字段顺序：固定字段在前、可选字段（videos / recommends）在后
+        const CANON_ORDER = [
+            "name", "author", "dynasty", "mode", "paragraphs", "tags",
+            "study_tip", "annotation", "comprehensive_appreciation", "appreciation",
+            "background", "knowledge", "videos", "recommends"
+        ];
+        const ordered = {};
+        for (const key of CANON_ORDER) if (full[key] !== undefined) ordered[key] = full[key];
+        for (const key of Object.keys(full)) if (!(key in ordered)) ordered[key] = full[key];
+        full = ordered;
 
         // 写入文件，设置权限为所有人可读写
         fs.writeFileSync(fullPath, JSON.stringify(full, null, 2), { mode: 0o666 });
@@ -288,6 +324,9 @@ let ENABLE_LOG = false;
 function main() {
     const args = process.argv.slice(2);
     ENABLE_LOG = args.includes("--log");
+    // --version=junior / --version=senior：只处理指定版本（避免 --force 误伤另一个版本）
+    const versionArg = args.find(a => a.startsWith("--version="));
+    const onlyVersions = versionArg ? [versionArg.slice("--version=".length)].filter(v => ["junior", "senior"].includes(v)) : null;
 
     const forceNames = parseArgList(args, "force");
     GLOBAL_TAG_LIST = parseArgList(args, "tags");
@@ -304,7 +343,7 @@ function main() {
     // --add 模式
     if (isAddMode) {
         console.log("🔍 开始添加模式...");
-        const versions = ["junior", "senior"];
+        const versions = onlyVersions || ["junior", "senior"];
         const successList = [];
         const failList = [];
 
@@ -342,7 +381,7 @@ function main() {
     // --force 模式
     if (isForceMode) {
         console.log("🔄 开始强制更新模式...");
-        const versions = ["junior", "senior"];
+        const versions = onlyVersions || ["junior", "senior"];
 
         // 额外的跨版本强制列表（--force=A,B,C）
         const extraForceSet = new Set(forceNames);
@@ -385,7 +424,7 @@ function main() {
     // --all 模式：强制更新所有文件
     if (isAllMode) {
         console.log("🔄 开始强制更新所有文件模式...");
-        const versions = ["junior", "senior"];
+        const versions = onlyVersions || ["junior", "senior"];
 
         const successList = [];
         const failList = [];

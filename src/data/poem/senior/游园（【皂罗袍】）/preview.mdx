@@ -1,0 +1,34 @@
+import { Meta } from '@/components/poem-meta';
+import { PoemPreview } from '@/components/poem-preview/poem-preview';
+import previewData from './preview.json';
+import indexData from './index.json';
+import { MemorizeContextProvider } from "@/components/poem-preview/memorize-context";
+import { Tags } from "@/components/tag"
+import { BilibiliVideos } from "@/components/video"
+import { PoemQuoteCard, PoemQuoteCards } from "@/components/poem-quote-card"
+
+<Meta 
+  title="游园（【皂罗袍】）"
+  author="汤显祖"
+  dynasty="明代"
+/>
+
+<MemorizeContextProvider>
+  <PoemPreview data={{ mode: "paragraph", preview: previewData.preview }} />
+</MemorizeContextProvider>
+
+## 标签
+
+<Tags tags={indexData.tags} type="poem" />
+
+## 学习提示
+
+　　杜丽娘出生于官宦家庭，从小受封建家长的管束和封建礼教的压抑。她受到《诗经·关雎》的触动，青春意识开始觉醒。于是违背父母、塾师训诫，走出深闺，偷偷前往后花园游赏。盛开的百花，绚烂的色彩，开启了她的心扉。这段曲词细腻生动地描摹了一个少女青春萌动时的微妙心理，情真意切。诵读时注意把握主人公的情绪流转，体会作者融情于景的写法。
+
+## 写作背景
+
+　　这支曲子出自《牡丹亭》第十出《惊梦》。《牡丹亭》是汤显祖在明代万历（明神宗年号，1563－1620）年间据明人小说《杜丽娘慕色还魂》改编而成的传奇作品。《惊梦·皂罗袍》是《牡丹亭》女主人公杜丽娘偶尔来到后园游赏时的一段唱词。
+
+## 作品赏析
+
+　　《惊梦·皂罗袍》描写贵族小姐杜丽娘游览自己家的后花园，发现万紫千红与破井断墙相伴，无人欣赏，良辰美景空自流逝，感到惊异和惋惜，抒发了她对美好青春被禁锢、被扼杀的叹息。全曲语言精美，雅丽浓艳而不失蕴藉，情真意切，随景摇荡，充分展示了杜丽娘在游园时的情绪流转，体现出情、景、戏、思一体化的特点，其细腻生动，真切感人，流动着优雅的韵律之美。

@@ -102,7 +102,7 @@
               "note": [
                 {
                   "title": "注释",
-                  "content": "着，同“著”。"
+                  "content": "遭受。"
                 }
               ]
             },
@@ -144,7 +144,13 @@
             },
             {
               "char": "苦",
-              "pinyin": "kǔ"
+              "pinyin": "kǔ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "苦苦，极力。"
+                }
+              ]
             },
             {
               "char": "争",
@@ -186,7 +192,13 @@
           "translation": {
             "translation": "梅花并不想费尽心思与百花争奇斗艳，任凭百花嫉妒。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 7,
+              "note": "任凭。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -250,7 +262,13 @@
           "translation": {
             "translation": "即使凋零被碾作泥土，又化作尘土，它仍和往常一样散发出缕缕清香。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "凋谢。"
+            }
+          ]
         }
       ]
     }

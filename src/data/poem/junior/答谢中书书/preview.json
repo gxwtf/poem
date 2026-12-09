@@ -144,7 +144,13 @@
           "translation": {
             "translation": "两岸的石壁色彩斑斓，交相辉映。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 8,
+              "note": "这里形容石壁色彩斑斓，交相辉映。晖，辉映。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -192,7 +198,13 @@
           "translation": {
             "translation": "青葱的树林，翠绿的竹子，四季长存。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 6,
+              "note": "四季。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -210,7 +222,13 @@
             },
             {
               "char": "歇",
-              "pinyin": "xiē"
+              "pinyin": "xiē",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "消散。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -288,7 +306,18 @@
           "translation": {
             "translation": "夕阳快要落山的时候，潜游在水中的鱼儿争相跳出水面。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "夕阳快要落山了。颓，坠落。"
+            },
+            {
+              "start": 5,
+              "end": 6,
+              "note": "指水中潜游的鱼。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -328,7 +357,13 @@
           "translation": {
             "translation": "这里确实是人间仙境啊。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 6,
+              "note": "人间仙境。欲界，没有摆脱世俗七情六欲的众生所处的境界，这里指人间。仙都，神仙居住的美好世界。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -374,7 +409,13 @@
             },
             {
               "char": "与",
-              "pinyin": "yù"
+              "pinyin": "yù",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "参与。这里有“欣赏”“领悟”的意思。"
+                }
+              ]
             },
             {
               "char": "其",
@@ -396,10 +437,16 @@
           "translation": {
             "translation": "自从南朝的谢灵运以来，就再也没有人能够欣赏这种奇异的山水景色了。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 1,
+              "end": 2,
+              "note": "指南朝宋山水诗人谢灵运（385—433），他承袭祖父谢玄（343—388）的爵位，被封为康乐公。谢灵运好游山水，所作山水诗鲜丽清新，开创了中国文学史上的山水诗派。"
+            }
+          ]
         }
       ]
     }
   ],
-  "mode": "poem"
+  "mode": "paragraph"
 }

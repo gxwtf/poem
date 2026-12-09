@@ -50,7 +50,13 @@
             },
             {
               "char": "亡",
-              "pinyin": "wáng"
+              "pinyin": "wáng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "同“无”，没有。"
+                }
+              ]
             },
             {
               "char": "所",
@@ -142,7 +148,13 @@
             },
             {
               "char": "晓",
-              "pinyin": "xiǎo"
+              "pinyin": "xiǎo",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "告知，开导。"
+                }
+              ]
             },
             {
               "char": "之",
@@ -212,13 +224,25 @@
           "translation": {
             "translation": "另外又有个人为这个杞国人的担心而担心的人，就去开导他，说：“天不过是积聚的气体罢了，没有一个地方没有气的。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 19,
+              "end": 20,
+              "note": "聚积的气体。"
+            }
+          ]
         },
         {
           "sentence": [
             {
               "char": "若",
-              "pinyin": "ruò"
+              "pinyin": "ruò",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "你。"
+                }
+              ]
             },
             {
               "char": "屈",
@@ -308,7 +332,18 @@
           "translation": {
             "translation": "你一举一动，一呼一吸，整天都在天空里活动，怎么还担心天会塌下来呢？”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 11,
+              "end": 12,
+              "note": "行动，活动。"
+            },
+            {
+              "start": 14,
+              "end": 15,
+              "note": "为何，为什么。"
+            }
+          ]
         }
       ]
     },
@@ -552,7 +587,18 @@
           "translation": {
             "translation": "开导他的人说：“日月星辰也是气体积聚的东西中那些能发光的，即使掉下来，也不会有什么伤害。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 21,
+              "end": 22,
+              "note": "纵使，即使。"
+            },
+            {
+              "start": 30,
+              "end": 31,
+              "note": "伤害。"
+            }
+          ]
         }
       ]
     },
@@ -708,7 +754,18 @@
           "translation": {
             "translation": "开导他的人说：“地不过是堆积的土块罢了，填满了四处，没有一个地方是没有土块的。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 8,
+              "end": 9,
+              "note": "聚积的土块。"
+            },
+            {
+              "start": 14,
+              "end": 15,
+              "note": "四方。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -800,7 +857,13 @@
           "translation": {
             "translation": "你踩踏行走，整天都在地上活动，怎么还担心地会陷下去呢？”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 1,
+              "end": 4,
+              "note": "这四个字都是踩、踏的意思。"
+            }
+          ]
         }
       ]
     },
@@ -874,9 +937,15 @@
             }
           ],
           "translation": {
-            "translation": "那个杞国人消除疑虑，非常高兴；"
+            "translation": "那个杞国人消除疑虑，非常高兴;开导他的人也消除疑虑，非常高兴。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "消除疑虑的样子。舍，同“释”，解除、消除。"
+            }
+          ]
         }
       ]
     }

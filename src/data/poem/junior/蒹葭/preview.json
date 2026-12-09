@@ -48,7 +48,13 @@
           "translation": {
             "translation": "河边芦苇青苍苍，秋深露水结成霜。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "茂盛的样子。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -94,9 +100,25 @@
             }
           ],
           "translation": {
-            "translation": "意中之人在何处？"
+            "translation": "意中之人在何处?就在河水那一方。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "所说的。"
+            },
+            {
+              "start": 2,
+              "end": 3,
+              "note": "那人，指所爱的人。"
+            },
+            {
+              "start": 5,
+              "end": 8,
+              "note": "在水的另一边。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -126,7 +148,13 @@
             },
             {
               "char": "阻",
-              "pinyin": "zǔ"
+              "pinyin": "zǔ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "艰险。"
+                }
+              ]
             },
             {
               "char": "且",
@@ -142,9 +170,15 @@
             }
           ],
           "translation": {
-            "translation": "就在河水那一方。"
+            "translation": "逆着流水去找她，道路险阻又太长。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "逆流而上去追寻那人。溯洄，逆流而上。洄，逆流。从，跟随、追寻。之，代指“伊人”。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -194,9 +228,20 @@
             }
           ],
           "translation": {
-            "translation": "逆着流水去找她，道路险阻又太长。"
+            "translation": "顺着流水去找她，仿佛在那水中央。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "顺流而下。"
+            },
+            {
+              "start": 5,
+              "end": 9,
+              "note": "好像在水的中央，意思是相距不远却无法接近。"
+            }
+          ]
         }
       ]
     },
@@ -238,7 +283,13 @@
             },
             {
               "char": "晞",
-              "pinyin": "xī"
+              "pinyin": "xī",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "干。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -246,7 +297,7 @@
             }
           ],
           "translation": {
-            "translation": "顺着流水去找她，仿佛在那水中央。"
+            "translation": "河边芦苇密又繁，清晨露水未曾干。"
           },
           "notes": []
         },
@@ -286,7 +337,13 @@
             },
             {
               "char": "湄",
-              "pinyin": "méi"
+              "pinyin": "méi",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "岸边，水与草相接的地方。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -294,7 +351,7 @@
             }
           ],
           "translation": {
-            "translation": "河边芦苇密又繁，清晨露水未曾干。"
+            "translation": "意中之人在何处?就在河岸那一边。"
           },
           "notes": []
         },
@@ -334,7 +391,13 @@
             },
             {
               "char": "跻",
-              "pinyin": "jī"
+              "pinyin": "jī",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "（路）高而陡。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -342,7 +405,7 @@
             }
           ],
           "translation": {
-            "translation": "意中之人在何处？"
+            "translation": "逆着流水去找她，道路险阻攀登难。"
           },
           "notes": []
         },
@@ -394,7 +457,7 @@
             }
           ],
           "translation": {
-            "translation": "就在河岸那一边。"
+            "translation": "顺着流水去找她，仿佛就在水中滩。"
           },
           "notes": []
         }
@@ -446,9 +509,20 @@
             }
           ],
           "translation": {
-            "translation": "逆着流水去找她，道路险阻攀登难。"
+            "translation": "河边芦苇密稠稠，早晨露水未全收。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "茂盛的样子。"
+            },
+            {
+              "start": 7,
+              "end": 8,
+              "note": "没有完，这里指还没有干。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -486,7 +560,13 @@
             },
             {
               "char": "涘",
-              "pinyin": "sì"
+              "pinyin": "sì",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "水边。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -494,7 +574,7 @@
             }
           ],
           "translation": {
-            "translation": "顺着流水去找她，仿佛就在水中滩。"
+            "translation": "意中之人在何处?就在水边那一头。"
           },
           "notes": []
         },
@@ -534,7 +614,13 @@
             },
             {
               "char": "右",
-              "pinyin": "yòu"
+              "pinyin": "yòu",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "迂曲。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -542,7 +628,7 @@
             }
           ],
           "translation": {
-            "translation": "河边芦苇密稠稠，早晨露水未全收。"
+            "translation": "逆着流水去找她，道路险阻曲难求。"
           },
           "notes": []
         },
@@ -586,7 +672,13 @@
             },
             {
               "char": "沚",
-              "pinyin": "zhǐ"
+              "pinyin": "zhǐ",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "水中的小块陆地。"
+                }
+              ]
             },
             {
               "char": "。",
@@ -594,7 +686,7 @@
             }
           ],
           "translation": {
-            "translation": "意中之人在何处？"
+            "translation": "顺着流水去找她，仿佛就在水中洲。"
           },
           "notes": []
         }

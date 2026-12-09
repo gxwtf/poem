@@ -60,7 +60,18 @@
           "translation": {
             "translation": "汉文帝后元六年，匈奴大规模侵入汉朝边境。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 5,
+              "note": "指汉文帝后元六年（前158）。文帝，汉高祖刘邦之子刘恒（前202—前157），公元前180年至公元前157年在位。"
+            },
+            {
+              "start": 10,
+              "end": 11,
+              "note": "侵入边境。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -124,7 +135,18 @@
           "translation": {
             "translation": "于是，朝廷委派宗正官刘礼为将军，驻军在灞上；"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "掌管皇族事务的官员。"
+            },
+            {
+              "start": 11,
+              "end": 12,
+              "note": "地名，一作“灞上”，因地处灞水西岸高原而得名，在今陕西西安东。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -184,7 +206,18 @@
           "translation": {
             "translation": "委派祝兹侯徐厉为将军，驻军在棘门；"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 2,
+              "note": "封号。"
+            },
+            {
+              "start": 10,
+              "end": 11,
+              "note": "地名，原为秦宫门，在今陕西咸阳东北。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -264,7 +297,13 @@
           "translation": {
             "translation": "委派河内郡太守周亚夫为将军，驻军在细柳，以防备匈奴侵扰。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 1,
+              "end": 3,
+              "note": "河内郡的郡守。河内，郡名，今河南北部地区。守，郡守，是汉代郡一级的行政长官。"
+            }
+          ]
         }
       ]
     },
@@ -296,7 +335,13 @@
           "translation": {
             "translation": "皇上亲自去慰问军队。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "皇帝亲自去慰劳军队。劳，慰劳。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -326,7 +371,13 @@
             },
             {
               "char": "军",
-              "pinyin": "jūn"
+              "pinyin": "jūn",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "军营。"
+                }
+              ]
             },
             {
               "char": "，",
@@ -394,7 +445,13 @@
             },
             {
               "char": "之",
-              "pinyin": "zhī"
+              "pinyin": "zhī",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "到，往。"
+                }
+              ]
             },
             {
               "char": "细",
@@ -426,7 +483,13 @@
             },
             {
               "char": "被",
-              "pinyin": "pī"
+              "pinyin": "pī",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "同“披”，穿着。"
+                }
+              ]
             },
             {
               "char": "甲",
@@ -484,7 +547,28 @@
           "translation": {
             "translation": "不久来到细柳的军营，只见官兵都披戴盔甲，手持锋利的兵器，开弓搭箭，弓拉满，戒备森严。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "不久。"
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "note": "这里指刀出鞘。"
+            },
+            {
+              "start": 17,
+              "end": 19,
+              "note": "张开弓弩。彀，张开。弩，用机械发箭的弓。"
+            },
+            {
+              "start": 21,
+              "end": 22,
+              "note": "把弓拉满。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -532,7 +616,13 @@
           "translation": {
             "translation": "皇上的先行卫队到了营前，不准进入。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "先行引导的人员。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -566,7 +656,13 @@
             },
             {
               "char": "且",
-              "pinyin": "qiě"
+              "pinyin": "qiě",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "将要。"
+                }
+              ]
             },
             {
               "char": "至",
@@ -686,14 +782,20 @@
             },
             {
               "char": "诏",
-              "pinyin": "zhào"
-            },
-            {
-              "char": "。",
-              "pinyin": "　"
+              "pinyin": "zhào",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "皇帝发布的命令。下文的“诏”是“下令”的意思。"
+                }
+              ]
             },
             {
               "char": "’",
+              "pinyin": "　"
+            },
+            {
+              "char": "。",
               "pinyin": "　"
             },
             {
@@ -702,9 +804,15 @@
             }
           ],
           "translation": {
-            "translation": "守卫军营的将官回答：“将军有令：‘军中只听从将军的命令，不听从皇帝的命令。’”"
+            "translation": "守卫军营的将官回答：“将军有令：‘军中只听从将军的命令，不听从皇帝的命令.’”。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 3,
+              "note": "守卫军营的将官，职位低于将军。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -760,7 +868,13 @@
           "translation": {
             "translation": "过了不久，皇上驾到，也不让进入军营。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 2,
+              "note": "过了不久。居，经过。无何，不久。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -848,7 +962,13 @@
           "translation": {
             "translation": "在这种情况下皇上就派使者手持符节去告诉将军：“我要进营慰问军队。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 6,
+              "end": 7,
+              "note": "手持符节。节，符节，皇帝派遣使者或调动军队的凭证。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -878,7 +998,13 @@
             },
             {
               "char": "壁",
-              "pinyin": "bì"
+              "pinyin": "bì",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "营垒。"
+                }
+              ]
             },
             {
               "char": "门",
@@ -1044,7 +1170,13 @@
           "translation": {
             "translation": "于是皇上的车队也只好控制住车马，缓慢前行。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 5,
+              "end": 6,
+              "note": "控制住车马。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1160,7 +1292,18 @@
           "translation": {
             "translation": "到了大营前，将军周亚夫手持兵器拱手行礼，说：“穿戴着盔甲之将不行跪拜礼，请陛下允许我按照军礼参见。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 7,
+              "end": 9,
+              "note": "手执兵器行礼。揖，拱手行礼。"
+            },
+            {
+              "start": 13,
+              "end": 18,
+              "note": "披甲戴盔的将士不行跪拜礼。介胄，铠甲和头盔，这里用作动词，指披甲戴盔。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1206,9 +1349,20 @@
             }
           ],
           "translation": {
-            "translation": "皇上被感动，表情严肃起来，扶着车前横木俯下身子，派人向周亚夫致意说：“皇帝敬重地慰问将军。”"
+            "translation": "皇上被感动，表情严肃起来，扶着车前横木俯下身子。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "被感动。"
+            },
+            {
+              "start": 5,
+              "end": 8,
+              "note": "表情严肃起来，扶着车前横木俯下身子，表示敬意。式，同“轼”，车前横木，这里用作动词，指扶轼。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1270,9 +1424,15 @@
             }
           ],
           "translation": {
-            "translation": "劳军礼仪完毕后便离开了。"
+            "translation": "派人向周亚夫致意说：“皇帝敬重地慰问将军。”"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "note": "向人致意，表示问候。"
+            }
+          ]
         },
         {
           "sentence": [
@@ -1298,7 +1458,7 @@
             }
           ],
           "translation": {
-            "translation": "已经出了细柳军营的大门，群臣都深感惊诧。"
+            "translation": "劳军礼仪完毕后便离开了。"
           },
           "notes": []
         }
@@ -1350,7 +1510,7 @@
             }
           ],
           "translation": {
-            "translation": "文帝感叹地说：“啊！"
+            "translation": "已经出了细柳军营的大门，群臣都深感惊诧。"
           },
           "notes": []
         },
@@ -1414,7 +1574,7 @@
             }
           ],
           "translation": {
-            "translation": "这才是真正的将军。"
+            "translation": "文帝感叹地说：“啊！"
           },
           "notes": []
         },
@@ -1422,7 +1582,13 @@
           "sentence": [
             {
               "char": "曩",
-              "pinyin": "nǎng"
+              "pinyin": "nǎng",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "先前。"
+                }
+              ]
             },
             {
               "char": "者",
@@ -1486,7 +1652,13 @@
             },
             {
               "char": "固",
-              "pinyin": "gù"
+              "pinyin": "gù",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "必，一定。"
+                }
+              ]
             },
             {
               "char": "可",
@@ -1514,7 +1686,7 @@
             }
           ],
           "translation": {
-            "translation": "先前的灞上、棘门的军营，简直像是儿戏，匈奴是完全可以通过偷袭而俘虏那里的将军，至于周亚夫，难道能够侵犯吗？”"
+            "translation": "这才是真正的将军。"
           },
           "notes": []
         },
@@ -1570,7 +1742,7 @@
             }
           ],
           "translation": {
-            "translation": "称赞他很久。"
+            "translation": "先前的灞上、棘门的军营，简直像是儿戏，匈奴是完全可以通过偷袭而俘虏那里的将军，至于周亚夫，难道能够侵犯吗？”"
           },
           "notes": []
         },
@@ -1602,7 +1774,7 @@
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "称赞他很久。"
           },
           "notes": []
         }

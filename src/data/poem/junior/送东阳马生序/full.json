@@ -44,7 +44,8 @@
               "index": 6
             }
           ],
-          "translation": "我年幼时就非常喜欢读书。"
+          "translation": "我年幼时就非常喜欢读书。",
+          "notes": []
         },
         {
           "content": [
@@ -194,7 +195,19 @@
               "index": 35
             }
           ],
-          "translation": "家境贫穷，无法得到书来看，常常向藏书的人家求借，亲手用笔抄录，计算着日期按时送还。"
+          "translation": "家境贫穷，无法得到书来看，常常向藏书的人家求借，亲手用笔抄录，计算着日期按时送还。",
+          "notes": [
+            {
+              "start": 5,
+              "end": 5,
+              "content": "得到。"
+            },
+            {
+              "start": 11,
+              "end": 12,
+              "content": "借。"
+            }
+          ]
         },
         {
           "content": [
@@ -294,7 +307,14 @@
               "index": 54
             }
           ],
-          "translation": "冬天非常寒冷，砚台里的墨汁都结了冰，手指冻得不能弯曲和伸直，也不放松抄录书。"
+          "translation": "冬天非常寒冷，砚台里的墨汁都结了冰，手指冻得不能弯曲和伸直，也不放松抄录书。",
+          "notes": [
+            {
+              "start": 15,
+              "end": 17,
+              "content": "即“弗怠之”，不懈怠，指不放松抄书。"
+            }
+          ]
         },
         {
           "content": [
@@ -364,7 +384,19 @@
               "index": 67
             }
           ],
-          "translation": "抄写完毕后，便马上跑去还书，不敢稍微超过约定的期限。"
+          "translation": "抄写完毕后，便马上跑去还书，不敢稍微超过约定的期限。",
+          "notes": [
+            {
+              "start": 3,
+              "end": 3,
+              "content": "跑。"
+            },
+            {
+              "start": 10,
+              "end": 11,
+              "content": "超过约定期限。"
+            }
+          ]
         },
         {
           "content": [
@@ -454,7 +486,14 @@
               "index": 84
             }
           ],
-          "translation": "因此有很多人都愿意把书借给我，于是我能够遍观群书。"
+          "translation": "因此有很多人都愿意把书借给我，于是我能够遍观群书。",
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "content": "因此。"
+            }
+          ]
         },
         {
           "content": [
@@ -509,592 +548,671 @@
               "index": 94
             },
             {
-              "char": " ",
-              "pinyin": "yòu",
-              "index": 95
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 96
+              "index": 95
             }
           ],
-          "translation": "成年以后，我更加仰慕古代圣贤的学说，又苦于不能与学识渊博的老师和名人交游，曾经快步赶到数百里以外，拿着经书向乡里有道德学问的前辈请教。"
+          "translation": "成年以后，我更加仰慕古代圣贤的学说，又苦于不能与学识渊博的老师和名人交游，曾经快步赶到数百里以外，拿着经书向乡里有道德学问的前辈请教。",
+          "notes": [
+            {
+              "start": 0,
+              "end": 2,
+              "content": "加冠之后，指已成年。古时男子二十岁举行加冠（束发戴帽）仪式，表示已经成人。后人常用“冠”或“加冠”表示年已二十。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "又",
+              "pinyin": "yòu",
+              "index": 96
+            },
+            {
+              "char": "患",
               "pinyin": "huàn",
               "index": 97
             },
             {
-              "char": "患",
+              "char": "无",
               "pinyin": "wú",
               "index": 98
             },
             {
-              "char": "无",
+              "char": "硕",
               "pinyin": "shuò",
               "index": 99
             },
             {
-              "char": "硕",
+              "char": "师",
               "pinyin": "shī",
               "index": 100
             },
             {
-              "char": "师",
+              "char": "名",
               "pinyin": "míng",
               "index": 101
             },
             {
-              "char": "名",
+              "char": "人",
               "pinyin": "rén",
               "index": 102
             },
             {
-              "char": "人",
+              "char": "与",
               "pinyin": "yǔ",
               "index": 103
             },
             {
-              "char": "与",
+              "char": "游",
               "pinyin": "yóu",
               "index": 104
             },
             {
-              "char": "游",
-              "pinyin": "cháng",
+              "char": "，",
+              "pinyin": "",
               "index": 105
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "尝",
+              "pinyin": "cháng",
               "index": 106
             },
             {
-              "char": "尝",
+              "char": "趋",
               "pinyin": "qū",
               "index": 107
             },
             {
-              "char": "趋",
+              "char": "百",
               "pinyin": "bǎi",
               "index": 108
             },
             {
-              "char": "百",
+              "char": "里",
               "pinyin": "lǐ",
               "index": 109
             },
             {
-              "char": "里",
+              "char": "外",
               "pinyin": "wài",
               "index": 110
             },
             {
-              "char": "外",
-              "pinyin": "cóng",
+              "char": "，",
+              "pinyin": "",
               "index": 111
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "从",
+              "pinyin": "cóng",
               "index": 112
             },
             {
-              "char": "从",
+              "char": "乡",
               "pinyin": "xiāng",
               "index": 113
             },
             {
-              "char": "乡",
+              "char": "之",
               "pinyin": "zhī",
               "index": 114
             },
             {
-              "char": "之",
+              "char": "先",
               "pinyin": "xiān",
               "index": 115
             },
             {
-              "char": "先",
+              "char": "达",
               "pinyin": "dá",
               "index": 116
             },
             {
-              "char": "达",
+              "char": "执",
               "pinyin": "zhí",
               "index": 117
             },
             {
-              "char": "执",
+              "char": "经",
               "pinyin": "jīng",
               "index": 118
             },
             {
-              "char": "经",
+              "char": "叩",
               "pinyin": "kòu",
               "index": 119
             },
             {
-              "char": "叩",
+              "char": "问",
               "pinyin": "wèn",
               "index": 120
             },
             {
-              "char": "问",
-              "pinyin": "xiān",
-              "index": 121
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 122
+              "index": 121
             }
           ],
-          "translation": "前辈德高望重，门人弟子挤满了他的屋子，他的言辞和脸色从未稍变得缓和。"
+          "translation": "前辈德高望重，门人弟子挤满了他的屋子，他的言辞和脸色从未稍变得缓和。",
+          "notes": [
+            {
+              "start": 3,
+              "end": 4,
+              "content": "学问渊博的老师。"
+            },
+            {
+              "start": 11,
+              "end": 11,
+              "content": "快步走。"
+            },
+            {
+              "start": 16,
+              "end": 24,
+              "content": "拿着经书向同乡有道德有学问的前辈请教。叩问，请教。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "先",
+              "pinyin": "xiān",
+              "index": 122
+            },
+            {
+              "char": "达",
               "pinyin": "dá",
               "index": 123
             },
             {
-              "char": "达",
+              "char": "德",
               "pinyin": "dé",
               "index": 124
             },
             {
-              "char": "德",
+              "char": "隆",
               "pinyin": "lóng",
               "index": 125
             },
             {
-              "char": "隆",
+              "char": "望",
               "pinyin": "wàng",
               "index": 126
             },
             {
-              "char": "望",
+              "char": "尊",
               "pinyin": "zūn",
               "index": 127
             },
             {
-              "char": "尊",
-              "pinyin": "mén",
+              "char": "，",
+              "pinyin": "",
               "index": 128
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "门",
+              "pinyin": "mén",
               "index": 129
             },
             {
-              "char": "门",
+              "char": "人",
               "pinyin": "rén",
               "index": 130
             },
             {
-              "char": "人",
+              "char": "弟",
               "pinyin": "dì",
               "index": 131
             },
             {
-              "char": "弟",
+              "char": "子",
               "pinyin": "zǐ",
               "index": 132
             },
             {
-              "char": "子",
+              "char": "填",
               "pinyin": "tián",
               "index": 133
             },
             {
-              "char": "填",
+              "char": "其",
               "pinyin": "qí",
               "index": 134
             },
             {
-              "char": "其",
+              "char": "室",
               "pinyin": "shì",
               "index": 135
             },
             {
-              "char": "室",
-              "pinyin": "wèi",
+              "char": "，",
+              "pinyin": "",
               "index": 136
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "未",
+              "pinyin": "wèi",
               "index": 137
             },
             {
-              "char": "未",
+              "char": "尝",
               "pinyin": "cháng",
               "index": 138
             },
             {
-              "char": "尝",
+              "char": "稍",
               "pinyin": "shāo",
               "index": 139
             },
             {
-              "char": "稍",
+              "char": "降",
               "pinyin": "jiàng",
               "index": 140
             },
             {
-              "char": "降",
+              "char": "辞",
               "pinyin": "cí",
               "index": 141
             },
             {
-              "char": "辞",
+              "char": "色",
               "pinyin": "sè",
               "index": 142
             },
             {
-              "char": "色",
-              "pinyin": "yú",
-              "index": 143
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 144
+              "index": 143
             }
           ],
-          "translation": "我站着陪侍在他左右，提出疑难，询问道理，俯下身子，侧着耳朵恭敬地请教；"
+          "translation": "我站着陪侍在他左右，提出疑难，询问道理，俯下身子，侧着耳朵恭敬地请教；",
+          "notes": [
+            {
+              "start": 2,
+              "end": 5,
+              "content": "道德声望高。"
+            },
+            {
+              "start": 11,
+              "end": 11,
+              "content": "挤满。"
+            },
+            {
+              "start": 17,
+              "end": 20,
+              "content": "把言辞和脸色略变得温和一些。稍，略微。辞色，言辞和脸色。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "余",
+              "pinyin": "yú",
+              "index": 144
+            },
+            {
+              "char": "立",
               "pinyin": "lì",
               "index": 145
             },
             {
-              "char": "立",
+              "char": "侍",
               "pinyin": "shì",
               "index": 146
             },
             {
-              "char": "侍",
+              "char": "左",
               "pinyin": "zuǒ",
               "index": 147
             },
             {
-              "char": "左",
+              "char": "右",
               "pinyin": "yòu",
               "index": 148
             },
             {
-              "char": "右",
-              "pinyin": "yuán",
+              "char": "，",
+              "pinyin": "",
               "index": 149
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "援",
+              "pinyin": "yuán",
               "index": 150
             },
             {
-              "char": "援",
+              "char": "疑",
               "pinyin": "yí",
               "index": 151
             },
             {
-              "char": "疑",
+              "char": "质",
               "pinyin": "zhì",
               "index": 152
             },
             {
-              "char": "质",
+              "char": "理",
               "pinyin": "lǐ",
               "index": 153
             },
             {
-              "char": "理",
-              "pinyin": "fǔ",
+              "char": "，",
+              "pinyin": "",
               "index": 154
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "俯",
+              "pinyin": "fǔ",
               "index": 155
             },
             {
-              "char": "俯",
+              "char": "身",
               "pinyin": "shēn",
               "index": 156
             },
             {
-              "char": "身",
+              "char": "倾",
               "pinyin": "qīng",
               "index": 157
             },
             {
-              "char": "倾",
+              "char": "耳",
               "pinyin": "ěr",
               "index": 158
             },
             {
-              "char": "耳",
+              "char": "以",
               "pinyin": "yǐ",
               "index": 159
             },
             {
-              "char": "以",
+              "char": "请",
               "pinyin": "qǐng",
               "index": 160
             },
             {
-              "char": "请",
-              "pinyin": "huò",
-              "index": 161
-            },
-            {
               "char": "；",
               "pinyin": "",
-              "index": 162
+              "index": 161
             }
           ],
-          "translation": "有时遇到他大声训斥，我的表情更加恭顺，礼节更加周到，不敢说一个字反驳；"
+          "translation": "有时遇到他大声训斥，我的表情更加恭顺，礼节更加周到，不敢说一个字反驳；",
+          "notes": [
+            {
+              "start": 6,
+              "end": 9,
+              "content": "提出疑难，询问道理。援，引、提出。质，询问。"
+            },
+            {
+              "start": 11,
+              "end": 16,
+              "content": "弯下身子，侧着耳朵来请教。表示专心而恭敬。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "或",
+              "pinyin": "huò",
+              "index": 162
+            },
+            {
+              "char": "遇",
               "pinyin": "yù",
               "index": 163
             },
             {
-              "char": "遇",
+              "char": "其",
               "pinyin": "qí",
               "index": 164
             },
             {
-              "char": "其",
+              "char": "叱",
               "pinyin": "chì",
               "index": 165
             },
             {
-              "char": "叱",
+              "char": "咄",
               "pinyin": "duō",
               "index": 166
             },
             {
-              "char": "咄",
-              "pinyin": "sè",
+              "char": "，",
+              "pinyin": "",
               "index": 167
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "色",
+              "pinyin": "sè",
               "index": 168
             },
             {
-              "char": "色",
+              "char": "愈",
               "pinyin": "yù",
               "index": 169
             },
             {
-              "char": "愈",
+              "char": "恭",
               "pinyin": "gōng",
               "index": 170
             },
             {
-              "char": "恭",
-              "pinyin": "lǐ",
+              "char": "，",
+              "pinyin": "",
               "index": 171
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "礼",
+              "pinyin": "lǐ",
               "index": 172
             },
             {
-              "char": "礼",
+              "char": "愈",
               "pinyin": "yù",
               "index": 173
             },
             {
-              "char": "愈",
+              "char": "至",
               "pinyin": "zhì",
               "index": 174
             },
             {
-              "char": "至",
-              "pinyin": "bù",
+              "char": "，",
+              "pinyin": "",
               "index": 175
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "不",
+              "pinyin": "bù",
               "index": 176
             },
             {
-              "char": "不",
+              "char": "敢",
               "pinyin": "gǎn",
               "index": 177
             },
             {
-              "char": "敢",
+              "char": "出",
               "pinyin": "chū",
               "index": 178
             },
             {
-              "char": "出",
+              "char": "一",
               "pinyin": "yī",
               "index": 179
             },
             {
-              "char": "一",
+              "char": "言",
               "pinyin": "yán",
               "index": 180
             },
             {
-              "char": "言",
+              "char": "以",
               "pinyin": "yǐ",
               "index": 181
             },
             {
-              "char": "以",
+              "char": "复",
               "pinyin": "fù",
               "index": 182
             },
             {
-              "char": "复",
-              "pinyin": "sì",
-              "index": 183
-            },
-            {
               "char": "；",
               "pinyin": "",
-              "index": 184
+              "index": 183
             }
           ],
-          "translation": "等到他高兴了，则又去请教。"
+          "translation": "等到他高兴了，则又去请教。",
+          "notes": [
+            {
+              "start": 3,
+              "end": 4,
+              "content": "训斥，呵责。"
+            },
+            {
+              "start": 12,
+              "end": 12,
+              "content": "周到。"
+            },
+            {
+              "start": 20,
+              "end": 20,
+              "content": "回答，答复。这里是辩解的意思。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "俟",
+              "pinyin": "sì",
+              "index": 184
+            },
+            {
+              "char": "其",
               "pinyin": "qí",
               "index": 185
             },
             {
-              "char": "其",
+              "char": "欣",
               "pinyin": "xīn",
               "index": 186
             },
             {
-              "char": "欣",
+              "char": "悦",
               "pinyin": "yuè",
               "index": 187
             },
             {
-              "char": "悦",
-              "pinyin": "zé",
+              "char": "，",
+              "pinyin": "",
               "index": 188
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "则",
+              "pinyin": "zé",
               "index": 189
             },
             {
-              "char": "则",
+              "char": "又",
               "pinyin": "yòu",
               "index": 190
             },
             {
-              "char": "又",
+              "char": "请",
               "pinyin": "qǐng",
               "index": 191
             },
             {
-              "char": "请",
+              "char": "焉",
               "pinyin": "yān",
               "index": 192
             },
             {
-              "char": "焉",
-              "pinyin": "gù",
-              "index": 193
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 194
+              "index": 193
             }
           ],
-          "translation": "所以我虽然愚笨，但最终获得不少教益。"
+          "translation": "所以我虽然愚笨，但最终获得不少教益。",
+          "notes": [
+            {
+              "start": 0,
+              "end": 0,
+              "content": "等待。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "故",
+              "pinyin": "gù",
+              "index": 194
+            },
+            {
+              "char": "余",
               "pinyin": "yú",
               "index": 195
             },
             {
-              "char": "余",
+              "char": "虽",
               "pinyin": "suī",
               "index": 196
             },
             {
-              "char": "虽",
+              "char": "愚",
               "pinyin": "yú",
               "index": 197
             },
             {
-              "char": "愚",
-              "pinyin": "zú",
+              "char": "，",
+              "pinyin": "",
               "index": 198
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "卒",
+              "pinyin": "zú",
               "index": 199
             },
             {
-              "char": "卒",
+              "char": "获",
               "pinyin": "huò",
               "index": 200
             },
             {
-              "char": "获",
+              "char": "有",
               "pinyin": "yǒu",
               "index": 201
             },
             {
-              "char": "有",
+              "char": "所",
               "pinyin": "suǒ",
               "index": 202
             },
             {
-              "char": "所",
+              "char": "闻",
               "pinyin": "wén",
               "index": 203
             },
             {
-              "char": "闻",
-              "pinyin": "dāng",
-              "index": 204
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 205
+              "index": 204
             }
           ],
-          "translation": "当我外出求师的时候，背着书箱，拖着鞋子，行走在深山峡谷之中。"
+          "translation": "当我外出求师的时候，背着书箱，拖着鞋子，行走在深山峡谷之中。",
+          "notes": [
+            {
+              "start": 6,
+              "end": 6,
+              "content": "能够。"
+            }
+          ]
         }
       ]
     },
@@ -1104,1141 +1222,1271 @@
           "content": [
             {
               "char": "当",
+              "pinyin": "dāng",
+              "index": 205
+            },
+            {
+              "char": "余",
               "pinyin": "yú",
               "index": 206
             },
             {
-              "char": "余",
+              "char": "之",
               "pinyin": "zhī",
               "index": 207
             },
             {
-              "char": "之",
+              "char": "从",
               "pinyin": "cóng",
               "index": 208
             },
             {
-              "char": "从",
+              "char": "师",
               "pinyin": "shī",
               "index": 209
             },
             {
-              "char": "师",
+              "char": "也",
               "pinyin": "yě",
               "index": 210
             },
             {
-              "char": "也",
-              "pinyin": "fù",
+              "char": "，",
+              "pinyin": "",
               "index": 211
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "负",
+              "pinyin": "fù",
               "index": 212
             },
             {
-              "char": "负",
+              "char": "箧",
               "pinyin": "qiè",
               "index": 213
             },
             {
-              "char": "箧",
+              "char": "曳",
               "pinyin": "yè",
               "index": 214
             },
             {
-              "char": "曳",
+              "char": "屣",
               "pinyin": "xǐ",
               "index": 215
             },
             {
-              "char": "屣",
+              "char": "行",
               "pinyin": "xíng",
               "index": 216
             },
             {
-              "char": "行",
+              "char": "深",
               "pinyin": "shēn",
               "index": 217
             },
             {
-              "char": "深",
+              "char": "山",
               "pinyin": "shān",
               "index": 218
             },
             {
-              "char": "山",
+              "char": "巨",
               "pinyin": "jù",
               "index": 219
             },
             {
-              "char": "巨",
+              "char": "谷",
               "pinyin": "gǔ",
               "index": 220
             },
             {
-              "char": "谷",
+              "char": "中",
               "pinyin": "zhōng",
               "index": 221
             },
             {
-              "char": "中",
-              "pinyin": "qióng",
-              "index": 222
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 223
+              "index": 222
             }
           ],
-          "translation": "隆冬时节，刮着猛烈的寒风，雪有好几尺深，脚上的皮肤因寒冷干燥裂开都不知道。"
+          "translation": "隆冬时节，刮着猛烈的寒风，雪有好几尺深，脚上的皮肤因寒冷干燥裂开都不知道。",
+          "notes": [
+            {
+              "start": 7,
+              "end": 10,
+              "content": "背着书箱，拖着鞋子。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "穷",
+              "pinyin": "qióng",
+              "index": 223
+            },
+            {
+              "char": "冬",
               "pinyin": "dōng",
               "index": 224
             },
             {
-              "char": "冬",
+              "char": "烈",
               "pinyin": "liè",
               "index": 225
             },
             {
-              "char": "烈",
+              "char": "风",
               "pinyin": "fēng",
               "index": 226
             },
             {
-              "char": "风",
-              "pinyin": "dà",
+              "char": "，",
+              "pinyin": "",
               "index": 227
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "大",
+              "pinyin": "dà",
               "index": 228
             },
             {
-              "char": "大",
+              "char": "雪",
               "pinyin": "xuě",
               "index": 229
             },
             {
-              "char": "雪",
+              "char": "深",
               "pinyin": "shēn",
               "index": 230
             },
             {
-              "char": "深",
+              "char": "数",
               "pinyin": "shù",
               "index": 231
             },
             {
-              "char": "数",
+              "char": "尺",
               "pinyin": "chǐ",
               "index": 232
             },
             {
-              "char": "尺",
-              "pinyin": "zú",
+              "char": "，",
+              "pinyin": "",
               "index": 233
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "足",
+              "pinyin": "zú",
               "index": 234
             },
             {
-              "char": "足",
+              "char": "肤",
               "pinyin": "fū",
               "index": 235
             },
             {
-              "char": "肤",
+              "char": "皲",
               "pinyin": "jūn",
               "index": 236
             },
             {
-              "char": "皲",
+              "char": "裂",
               "pinyin": "liè",
               "index": 237
             },
             {
-              "char": "裂",
+              "char": "而",
               "pinyin": "ér",
               "index": 238
             },
             {
-              "char": "而",
+              "char": "不",
               "pinyin": "bù",
               "index": 239
             },
             {
-              "char": "不",
+              "char": "知",
               "pinyin": "zhī",
               "index": 240
             },
             {
-              "char": "知",
-              "pinyin": "zhì",
-              "index": 241
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 242
+              "index": 241
             }
           ],
-          "translation": "回到客舍，四肢僵硬不能动。"
+          "translation": "回到客舍，四肢僵硬不能动。",
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "content": "深冬，隆冬。穷，极。"
+            },
+            {
+              "start": 13,
+              "end": 14,
+              "content": "皮肤因寒冷干燥而开裂。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "至",
+              "pinyin": "zhì",
+              "index": 242
+            },
+            {
+              "char": "舍",
               "pinyin": "shè",
               "index": 243
             },
             {
-              "char": "舍",
-              "pinyin": "sì",
+              "char": "，",
+              "pinyin": "",
               "index": 244
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "四",
+              "pinyin": "sì",
               "index": 245
             },
             {
-              "char": "四",
+              "char": "支",
               "pinyin": "zhī",
               "index": 246
             },
             {
-              "char": "支",
+              "char": "僵",
               "pinyin": "jiāng",
               "index": 247
             },
             {
-              "char": "僵",
+              "char": "劲",
               "pinyin": "jìng",
               "index": 248
             },
             {
-              "char": "劲",
+              "char": "不",
               "pinyin": "bù",
               "index": 249
             },
             {
-              "char": "不",
+              "char": "能",
               "pinyin": "néng",
               "index": 250
             },
             {
-              "char": "能",
+              "char": "动",
               "pinyin": "dòng",
               "index": 251
             },
             {
-              "char": "动",
-              "pinyin": "yìng",
+              "char": "，",
+              "pinyin": "",
               "index": 252
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "媵",
+              "pinyin": "yìng",
               "index": 253
             },
             {
-              "char": "媵",
+              "char": "人",
               "pinyin": "rén",
               "index": 254
             },
             {
-              "char": "人",
+              "char": "持",
               "pinyin": "chí",
               "index": 255
             },
             {
-              "char": "持",
+              "char": "汤",
               "pinyin": "tāng",
               "index": 256
             },
             {
-              "char": "汤",
+              "char": "沃",
               "pinyin": "wò",
               "index": 257
             },
             {
-              "char": "沃",
+              "char": "灌",
               "pinyin": "guàn",
               "index": 258
             },
             {
-              "char": "灌",
-              "pinyin": "yǐ",
+              "char": "，",
+              "pinyin": "",
               "index": 259
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "以",
+              "pinyin": "yǐ",
               "index": 260
             },
             {
-              "char": "以",
+              "char": "衾",
               "pinyin": "qīn",
               "index": 261
             },
             {
-              "char": "衾",
+              "char": "拥",
               "pinyin": "yōng",
               "index": 262
             },
             {
-              "char": "拥",
+              "char": "覆",
               "pinyin": "fù",
               "index": 263
             },
             {
-              "char": "覆",
-              "pinyin": "jiǔ",
+              "char": "，",
+              "pinyin": "",
               "index": 264
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "久",
+              "pinyin": "jiǔ",
               "index": 265
             },
             {
-              "char": "久",
+              "char": "而",
               "pinyin": "ér",
               "index": 266
             },
             {
-              "char": "而",
+              "char": "乃",
               "pinyin": "nǎi",
               "index": 267
             },
             {
-              "char": "乃",
+              "char": "和",
               "pinyin": "hé",
               "index": 268
             },
             {
-              "char": "和",
-              "pinyin": "yù",
-              "index": 269
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 270
+              "index": 269
             }
           ],
-          "translation": "服侍的人拿着热水为我洗浴，用被子裹着我，很久才暖和起来。"
+          "translation": "服侍的人拿着热水为我洗浴，用被子裹着我，很久才暖和起来。",
+          "notes": [
+            {
+              "start": 1,
+              "end": 1,
+              "content": "这里指客舍。"
+            },
+            {
+              "start": 3,
+              "end": 6,
+              "content": "四肢僵硬。支，同“肢”。"
+            },
+            {
+              "start": 11,
+              "end": 12,
+              "content": "侍婢。这里指旅舍中的仆役。"
+            },
+            {
+              "start": 13,
+              "end": 16,
+              "content": "拿了热水来洗濯。汤，热水。沃，浇。"
+            },
+            {
+              "start": 26,
+              "end": 26,
+              "content": "暖。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "寓",
+              "pinyin": "yù",
+              "index": 270
+            },
+            {
+              "char": "逆",
               "pinyin": "nì",
               "index": 271
             },
             {
-              "char": "逆",
+              "char": "旅",
               "pinyin": "lǚ",
               "index": 272
             },
             {
-              "char": "旅",
-              "pinyin": "zhǔ",
+              "char": "，",
+              "pinyin": "",
               "index": 273
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "主",
+              "pinyin": "zhǔ",
               "index": 274
             },
             {
-              "char": "主",
+              "char": "人",
               "pinyin": "rén",
               "index": 275
             },
             {
-              "char": "人",
+              "char": "日",
               "pinyin": "rì",
               "index": 276
             },
             {
-              "char": "日",
+              "char": "再",
               "pinyin": "zài",
               "index": 277
             },
             {
-              "char": "再",
+              "char": "食",
               "pinyin": "sì",
               "index": 278
             },
             {
-              "char": "食",
-              "pinyin": "wú",
+              "char": "，",
+              "pinyin": "",
               "index": 279
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "无",
+              "pinyin": "wú",
               "index": 280
             },
             {
-              "char": "无",
+              "char": "鲜",
               "pinyin": "xiān",
               "index": 281
             },
             {
-              "char": "鲜",
+              "char": "肥",
               "pinyin": "féi",
               "index": 282
             },
             {
-              "char": "肥",
+              "char": "滋",
               "pinyin": "zī",
               "index": 283
             },
             {
-              "char": "滋",
+              "char": "味",
               "pinyin": "wèi",
               "index": 284
             },
             {
-              "char": "味",
+              "char": "之",
               "pinyin": "zhī",
               "index": 285
             },
             {
-              "char": "之",
+              "char": "享",
               "pinyin": "xiǎng",
               "index": 286
             },
             {
-              "char": "享",
-              "pinyin": "tóng",
-              "index": 287
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 288
+              "index": 287
             }
           ],
-          "translation": "寄居在旅店里，旅店老板每天供应两顿饭食，没有鱼肉类美味佳肴的享受。"
+          "translation": "寄居在旅店里，旅店老板每天供应两顿饭食，没有鱼肉类美味佳肴的享受。",
+          "notes": [
+            {
+              "start": 0,
+              "end": 8,
+              "content": "寄居在旅店，店主人每天供给两顿饭。逆旅，旅店。食，供养，给……吃。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "同",
+              "pinyin": "tóng",
+              "index": 288
+            },
+            {
+              "char": "舍",
               "pinyin": "shè",
               "index": 289
             },
             {
-              "char": "舍",
+              "char": "生",
               "pinyin": "shēng",
               "index": 290
             },
             {
-              "char": "生",
+              "char": "皆",
               "pinyin": "jiē",
               "index": 291
             },
             {
-              "char": "皆",
+              "char": "被",
               "pinyin": "pī",
               "index": 292
             },
             {
-              "char": "被",
+              "char": "绮",
               "pinyin": "qǐ",
               "index": 293
             },
             {
-              "char": "绮",
+              "char": "绣",
               "pinyin": "xiù",
               "index": 294
             },
             {
-              "char": "绣",
-              "pinyin": "dài",
+              "char": "，",
+              "pinyin": "",
               "index": 295
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "戴",
+              "pinyin": "dài",
               "index": 296
             },
             {
-              "char": "戴",
+              "char": "朱",
               "pinyin": "zhū",
               "index": 297
             },
             {
-              "char": "朱",
+              "char": "缨",
               "pinyin": "yīng",
               "index": 298
             },
             {
-              "char": "缨",
+              "char": "宝",
               "pinyin": "bǎo",
               "index": 299
             },
             {
-              "char": "宝",
+              "char": "饰",
               "pinyin": "shì",
               "index": 300
             },
             {
-              "char": "饰",
+              "char": "之",
               "pinyin": "zhī",
               "index": 301
             },
             {
-              "char": "之",
+              "char": "帽",
               "pinyin": "mào",
               "index": 302
             },
             {
-              "char": "帽",
-              "pinyin": "yāo",
+              "char": "，",
+              "pinyin": "",
               "index": 303
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "腰",
+              "pinyin": "yāo",
               "index": 304
             },
             {
-              "char": "腰",
+              "char": "白",
               "pinyin": "bái",
               "index": 305
             },
             {
-              "char": "白",
+              "char": "玉",
               "pinyin": "yù",
               "index": 306
             },
             {
-              "char": "玉",
+              "char": "之",
               "pinyin": "zhī",
               "index": 307
             },
             {
-              "char": "之",
+              "char": "环",
               "pinyin": "huán",
               "index": 308
             },
             {
-              "char": "环",
-              "pinyin": "zuǒ",
+              "char": "，",
+              "pinyin": "",
               "index": 309
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "左",
+              "pinyin": "zuǒ",
               "index": 310
             },
             {
-              "char": "左",
+              "char": "佩",
               "pinyin": "pèi",
               "index": 311
             },
             {
-              "char": "佩",
+              "char": "刀",
               "pinyin": "dāo",
               "index": 312
             },
             {
-              "char": "刀",
-              "pinyin": "yòu",
+              "char": "，",
+              "pinyin": "",
               "index": 313
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "右",
+              "pinyin": "yòu",
               "index": 314
             },
             {
-              "char": "右",
+              "char": "备",
               "pinyin": "bèi",
               "index": 315
             },
             {
-              "char": "备",
+              "char": "容",
               "pinyin": "róng",
               "index": 316
             },
             {
-              "char": "容",
+              "char": "臭",
               "pinyin": "xiù",
               "index": 317
             },
             {
-              "char": "臭",
-              "pinyin": "yè",
+              "char": "，",
+              "pinyin": "",
               "index": 318
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "烨",
+              "pinyin": "yè",
               "index": 319
             },
             {
-              "char": "烨",
+              "char": "然",
               "pinyin": "rán",
               "index": 320
             },
             {
-              "char": "然",
+              "char": "若",
               "pinyin": "ruò",
               "index": 321
             },
             {
-              "char": "若",
+              "char": "神",
               "pinyin": "shén",
               "index": 322
             },
             {
-              "char": "神",
+              "char": "人",
               "pinyin": "rén",
               "index": 323
             },
             {
-              "char": "人",
-              "pinyin": "yú",
-              "index": 324
-            },
-            {
               "char": "；",
               "pinyin": "",
-              "index": 325
+              "index": 324
             }
           ],
-          "translation": "同客舍的人都穿着华丽的绸缎衣服，戴着用红色帽带和珠宝装饰的帽子，腰间悬挂着白玉环，左边佩戴宝刀，右边挂着香囊，光彩照人，像神仙一样；"
+          "translation": "同客舍的人都穿着华丽的绸缎衣服，戴着用红色帽带和珠宝装饰的帽子，腰间悬挂着白玉环，左边佩戴宝刀，右边挂着香囊，光彩照人，像神仙一样；",
+          "notes": [
+            {
+              "start": 4,
+              "end": 6,
+              "content": "穿着华丽的丝绸衣服。被，同“披”。绮，有花纹或图案的丝织品。绣，绣花的衣服。"
+            },
+            {
+              "start": 10,
+              "end": 10,
+              "content": "系帽的带子。"
+            },
+            {
+              "start": 16,
+              "end": 16,
+              "content": "用作动词，在腰间佩戴。"
+            },
+            {
+              "start": 28,
+              "end": 29,
+              "content": "香袋。臭，香气。"
+            },
+            {
+              "start": 31,
+              "end": 32,
+              "content": "光彩鲜明的样子。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "余",
+              "pinyin": "yú",
+              "index": 325
+            },
+            {
+              "char": "则",
               "pinyin": "zé",
               "index": 326
             },
             {
-              "char": "则",
+              "char": "缊",
               "pinyin": "yùn",
               "index": 327
             },
             {
-              "char": "缊",
+              "char": "袍",
               "pinyin": "páo",
               "index": 328
             },
             {
-              "char": "袍",
+              "char": "敝",
               "pinyin": "bì",
               "index": 329
             },
             {
-              "char": "敝",
+              "char": "衣",
               "pinyin": "yī",
               "index": 330
             },
             {
-              "char": "衣",
+              "char": "处",
               "pinyin": "chǔ",
               "index": 331
             },
             {
-              "char": "处",
+              "char": "其",
               "pinyin": "qí",
               "index": 332
             },
             {
-              "char": "其",
+              "char": "间",
               "pinyin": "jiān",
               "index": 333
             },
             {
-              "char": "间",
-              "pinyin": "lüè",
+              "char": "，",
+              "pinyin": "",
               "index": 334
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "略",
+              "pinyin": "lüè",
               "index": 335
             },
             {
-              "char": "略",
+              "char": "无",
               "pinyin": "wú",
               "index": 336
             },
             {
-              "char": "无",
+              "char": "慕",
               "pinyin": "mù",
               "index": 337
             },
             {
-              "char": "慕",
+              "char": "艳",
               "pinyin": "yàn",
               "index": 338
             },
             {
-              "char": "艳",
+              "char": "意",
               "pinyin": "yì",
               "index": 339
             },
             {
-              "char": "意",
-              "pinyin": "yǐ",
+              "char": "，",
+              "pinyin": "",
               "index": 340
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "以",
+              "pinyin": "yǐ",
               "index": 341
             },
             {
-              "char": "以",
+              "char": "中",
               "pinyin": "zhōng",
               "index": 342
             },
             {
-              "char": "中",
+              "char": "有",
               "pinyin": "yǒu",
               "index": 343
             },
             {
-              "char": "有",
+              "char": "足",
               "pinyin": "zú",
               "index": 344
             },
             {
-              "char": "足",
+              "char": "乐",
               "pinyin": "lè",
               "index": 345
             },
             {
-              "char": "乐",
+              "char": "者",
               "pinyin": "zhě",
               "index": 346
             },
             {
-              "char": "者",
-              "pinyin": "bù",
+              "char": "，",
+              "pinyin": "",
               "index": 347
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "不",
+              "pinyin": "bù",
               "index": 348
             },
             {
-              "char": "不",
+              "char": "知",
               "pinyin": "zhī",
               "index": 349
             },
             {
-              "char": "知",
+              "char": "口",
               "pinyin": "kǒu",
               "index": 350
             },
             {
-              "char": "口",
+              "char": "体",
               "pinyin": "tǐ",
               "index": 351
             },
             {
-              "char": "体",
+              "char": "之",
               "pinyin": "zhī",
               "index": 352
             },
             {
-              "char": "之",
+              "char": "奉",
               "pinyin": "fèng",
               "index": 353
             },
             {
-              "char": "奉",
+              "char": "不",
               "pinyin": "bù",
               "index": 354
             },
             {
-              "char": "不",
+              "char": "若",
               "pinyin": "ruò",
               "index": 355
             },
             {
-              "char": "若",
+              "char": "人",
               "pinyin": "rén",
               "index": 356
             },
             {
-              "char": "人",
+              "char": "也",
               "pinyin": "yě",
               "index": 357
             },
             {
-              "char": "也",
-              "pinyin": "gài",
-              "index": 358
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 359
+              "index": 358
             }
           ],
-          "translation": "我却穿着破旧的衣服处于他们之间，但我毫无羡慕之心。"
+          "translation": "我却穿着破旧的衣服处于他们之间，但我毫无羡慕之心。",
+          "notes": [
+            {
+              "start": 2,
+              "end": 5,
+              "content": "破旧的衣服。缊，乱絮。敝，破。"
+            },
+            {
+              "start": 12,
+              "end": 13,
+              "content": "羡慕。"
+            },
+            {
+              "start": 16,
+              "end": 32,
+              "content": "因为内心有值得快乐的事，不觉得吃的穿的不如人。口体之奉，指吃穿的供给。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "盖",
+              "pinyin": "gài",
+              "index": 359
+            },
+            {
+              "char": "余",
               "pinyin": "yú",
               "index": 360
             },
             {
-              "char": "余",
+              "char": "之",
               "pinyin": "zhī",
               "index": 361
             },
             {
-              "char": "之",
+              "char": "勤",
               "pinyin": "qín",
               "index": 362
             },
             {
-              "char": "勤",
+              "char": "且",
               "pinyin": "qiě",
               "index": 363
             },
             {
-              "char": "且",
+              "char": "艰",
               "pinyin": "jiān",
               "index": 364
             },
             {
-              "char": "艰",
+              "char": "若",
               "pinyin": "ruò",
               "index": 365
             },
             {
-              "char": "若",
+              "char": "此",
               "pinyin": "cǐ",
               "index": 366
             },
             {
-              "char": "此",
-              "pinyin": "jīn",
-              "index": 367
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 368
+              "index": 367
             }
           ],
-          "translation": "因为心中有足以快乐的事情，所以不觉得吃的、穿的享受不如别人。"
+          "translation": "因为心中有足以快乐的事情，所以不觉得吃的、穿的享受不如别人。",
+          "notes": []
         },
         {
           "content": [
             {
               "char": "今",
+              "pinyin": "jīn",
+              "index": 368
+            },
+            {
+              "char": "虽",
               "pinyin": "suī",
               "index": 369
             },
             {
-              "char": "虽",
+              "char": "耄",
               "pinyin": "mào",
               "index": 370
             },
             {
-              "char": "耄",
+              "char": "老",
               "pinyin": "lǎo",
               "index": 371
             },
             {
-              "char": "老",
-              "pinyin": "wèi",
+              "char": "，",
+              "pinyin": "",
               "index": 372
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "未",
+              "pinyin": "wèi",
               "index": 373
             },
             {
-              "char": "未",
+              "char": "有",
               "pinyin": "yǒu",
               "index": 374
             },
             {
-              "char": "有",
+              "char": "所",
               "pinyin": "suǒ",
               "index": 375
             },
             {
-              "char": "所",
+              "char": "成",
               "pinyin": "chéng",
               "index": 376
             },
             {
-              "char": "成",
-              "pinyin": "yóu",
+              "char": "，",
+              "pinyin": "",
               "index": 377
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "犹",
+              "pinyin": "yóu",
               "index": 378
             },
             {
-              "char": "犹",
+              "char": "幸",
               "pinyin": "xìng",
               "index": 379
             },
             {
-              "char": "幸",
+              "char": "预",
               "pinyin": "yù",
               "index": 380
             },
             {
-              "char": "预",
+              "char": "君",
               "pinyin": "jūn",
               "index": 381
             },
             {
-              "char": "君",
+              "char": "子",
               "pinyin": "zi",
               "index": 382
             },
             {
-              "char": "子",
+              "char": "之",
               "pinyin": "zhī",
               "index": 383
             },
             {
-              "char": "之",
+              "char": "列",
               "pinyin": "liè",
               "index": 384
             },
             {
-              "char": "列",
-              "pinyin": "ér",
+              "char": "，",
+              "pinyin": "",
               "index": 385
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "而",
+              "pinyin": "ér",
               "index": 386
             },
             {
-              "char": "而",
+              "char": "承",
               "pinyin": "chéng",
               "index": 387
             },
             {
-              "char": "承",
+              "char": "天",
               "pinyin": "tiān",
               "index": 388
             },
             {
-              "char": "天",
+              "char": "子",
               "pinyin": "zǐ",
               "index": 389
             },
             {
-              "char": "子",
+              "char": "之",
               "pinyin": "zhī",
               "index": 390
             },
             {
-              "char": "之",
+              "char": "宠",
               "pinyin": "chǒng",
               "index": 391
             },
             {
-              "char": "宠",
+              "char": "光",
               "pinyin": "guāng",
               "index": 392
             },
             {
-              "char": "光",
-              "pinyin": "zhuì",
+              "char": "，",
+              "pinyin": "",
               "index": 393
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "缀",
+              "pinyin": "zhuì",
               "index": 394
             },
             {
-              "char": "缀",
+              "char": "公",
               "pinyin": "gōng",
               "index": 395
             },
             {
-              "char": "公",
+              "char": "卿",
               "pinyin": "qīng",
               "index": 396
             },
             {
-              "char": "卿",
+              "char": "之",
               "pinyin": "zhī",
               "index": 397
             },
             {
-              "char": "之",
+              "char": "后",
               "pinyin": "hòu",
               "index": 398
             },
             {
-              "char": "后",
-              "pinyin": "rì",
+              "char": "，",
+              "pinyin": "",
               "index": 399
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "日",
+              "pinyin": "rì",
               "index": 400
             },
             {
-              "char": "日",
+              "char": "侍",
               "pinyin": "shì",
               "index": 401
             },
             {
-              "char": "侍",
+              "char": "坐",
               "pinyin": "zuò",
               "index": 402
             },
             {
-              "char": "坐",
+              "char": "备",
               "pinyin": "bèi",
               "index": 403
             },
             {
-              "char": "备",
+              "char": "顾",
               "pinyin": "gù",
               "index": 404
             },
             {
-              "char": "顾",
+              "char": "问",
               "pinyin": "wèn",
               "index": 405
             },
             {
-              "char": "问",
-              "pinyin": "sì",
+              "char": "，",
+              "pinyin": "",
               "index": 406
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "四",
+              "pinyin": "sì",
               "index": 407
             },
             {
-              "char": "四",
+              "char": "海",
               "pinyin": "hǎi",
               "index": 408
             },
             {
-              "char": "海",
+              "char": "亦",
               "pinyin": "yì",
               "index": 409
             },
             {
-              "char": "亦",
+              "char": "谬",
               "pinyin": "miù",
               "index": 410
             },
             {
-              "char": "谬",
+              "char": "称",
               "pinyin": "chēng",
               "index": 411
             },
             {
-              "char": "称",
+              "char": "其",
               "pinyin": "qí",
               "index": 412
             },
             {
-              "char": "其",
+              "char": "氏",
               "pinyin": "shì",
               "index": 413
             },
             {
-              "char": "氏",
+              "char": "名",
               "pinyin": "míng",
               "index": 414
             },
             {
-              "char": "名",
-              "pinyin": "kuàng",
+              "char": "，",
+              "pinyin": "",
               "index": 415
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "况",
+              "pinyin": "kuàng",
               "index": 416
             },
             {
-              "char": "况",
+              "char": "才",
               "pinyin": "cái",
               "index": 417
             },
             {
-              "char": "才",
+              "char": "之",
               "pinyin": "zhī",
               "index": 418
             },
             {
-              "char": "之",
+              "char": "过",
               "pinyin": "guò",
               "index": 419
             },
             {
-              "char": "过",
+              "char": "于",
               "pinyin": "yú",
               "index": 420
             },
             {
-              "char": "于",
+              "char": "余",
               "pinyin": "yú",
               "index": 421
             },
             {
-              "char": "余",
+              "char": "者",
               "pinyin": "zhě",
               "index": 422
             },
             {
-              "char": "者",
+              "char": "乎",
               "pinyin": "hū",
               "index": 423
             },
             {
-              "char": "乎",
-              "pinyin": "jīn",
-              "index": 424
-            },
-            {
               "char": "？",
               "pinyin": "",
-              "index": 425
+              "index": 424
             }
           ],
-          "translation": "我求学的辛勤和艰苦大概就是像这个样子。"
+          "translation": "我求学的辛勤和艰苦大概就是像这个样子。",
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "content": "年老。语出《礼记·曲礼上》：“八十九十曰耄。”"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "content": "意思是做了官。预，参与。君子，这里指有官位的人。"
+            },
+            {
+              "start": 23,
+              "end": 24,
+              "content": "恩宠光耀。"
+            },
+            {
+              "start": 26,
+              "end": 26,
+              "content": "跟随。"
+            },
+            {
+              "start": 32,
+              "end": 37,
+              "content": "每天在皇帝座位旁边侍奉，准备接受询问。"
+            },
+            {
+              "start": 42,
+              "end": 46,
+              "content": "错误地称说我的姓名。这是自谦的说法。"
+            }
+          ]
         }
       ]
     },
@@ -2248,706 +2496,754 @@
           "content": [
             {
               "char": "今",
+              "pinyin": "jīn",
+              "index": 425
+            },
+            {
+              "char": "诸",
               "pinyin": "zhū",
               "index": 426
             },
             {
-              "char": "诸",
+              "char": "生",
               "pinyin": "shēng",
               "index": 427
             },
             {
-              "char": "生",
+              "char": "学",
               "pinyin": "xué",
               "index": 428
             },
             {
-              "char": "学",
+              "char": "于",
               "pinyin": "yú",
               "index": 429
             },
             {
-              "char": "于",
+              "char": "太",
               "pinyin": "tài",
               "index": 430
             },
             {
-              "char": "太",
+              "char": "学",
               "pinyin": "xué",
               "index": 431
             },
             {
-              "char": "学",
-              "pinyin": "xiàn",
+              "char": "，",
+              "pinyin": "",
               "index": 432
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "县",
+              "pinyin": "xiàn",
               "index": 433
             },
             {
-              "char": "县",
+              "char": "官",
               "pinyin": "guān",
               "index": 434
             },
             {
-              "char": "官",
+              "char": "日",
               "pinyin": "rì",
               "index": 435
             },
             {
-              "char": "日",
+              "char": "有",
               "pinyin": "yǒu",
               "index": 436
             },
             {
-              "char": "有",
+              "char": "廪",
               "pinyin": "lǐn",
               "index": 437
             },
             {
-              "char": "廪",
+              "char": "稍",
               "pinyin": "shāo",
               "index": 438
             },
             {
-              "char": "稍",
+              "char": "之",
               "pinyin": "zhī",
               "index": 439
             },
             {
-              "char": "之",
+              "char": "供",
               "pinyin": "gōng",
               "index": 440
             },
             {
-              "char": "供",
-              "pinyin": "fù",
+              "char": "，",
+              "pinyin": "",
               "index": 441
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "父",
+              "pinyin": "fù",
               "index": 442
             },
             {
-              "char": "父",
+              "char": "母",
               "pinyin": "mǔ",
               "index": 443
             },
             {
-              "char": "母",
+              "char": "岁",
               "pinyin": "suì",
               "index": 444
             },
             {
-              "char": "岁",
+              "char": "有",
               "pinyin": "yǒu",
               "index": 445
             },
             {
-              "char": "有",
+              "char": "裘",
               "pinyin": "qiú",
               "index": 446
             },
             {
-              "char": "裘",
+              "char": "葛",
               "pinyin": "gé",
               "index": 447
             },
             {
-              "char": "葛",
+              "char": "之",
               "pinyin": "zhī",
               "index": 448
             },
             {
-              "char": "之",
+              "char": "遗",
               "pinyin": "wèi",
               "index": 449
             },
             {
-              "char": "遗",
-              "pinyin": "wú",
+              "char": "，",
+              "pinyin": "",
               "index": 450
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "无",
+              "pinyin": "wú",
               "index": 451
             },
             {
-              "char": "无",
+              "char": "冻",
               "pinyin": "dòng",
               "index": 452
             },
             {
-              "char": "冻",
+              "char": "馁",
               "pinyin": "něi",
               "index": 453
             },
             {
-              "char": "馁",
+              "char": "之",
               "pinyin": "zhī",
               "index": 454
             },
             {
-              "char": "之",
+              "char": "患",
               "pinyin": "huàn",
               "index": 455
             },
             {
-              "char": "患",
+              "char": "矣",
               "pinyin": "yǐ",
               "index": 456
             },
             {
-              "char": "矣",
-              "pinyin": "zuò",
-              "index": 457
-            },
-            {
               "char": "；",
               "pinyin": "",
-              "index": 458
+              "index": 457
             }
           ],
-          "translation": "如今我虽已年老，没有什么成就，但所幸还得以置身于君子的行列中，承受着天子的恩宠荣耀，跟随在公卿之后，每天陪侍着皇上，听候询问，天底下也不适当地称颂自己的姓名，更何况才能超过我的人呢？"
+          "translation": "如今我虽已年老，没有什么成就，但所幸还得以置身于君子的行列中，承受着天子的恩宠荣耀，跟随在公卿之后，每天陪侍着皇上，听候询问，天底下也不适当地称颂自己的姓名，更何况才能超过我的人呢？",
+          "notes": [
+            {
+              "start": 5,
+              "end": 6,
+              "content": "我国古代设在京城的最高学府。元、明、清时期不设太学，设国子学或国子监。"
+            },
+            {
+              "start": 8,
+              "end": 9,
+              "content": "这里指朝廷。"
+            },
+            {
+              "start": 12,
+              "end": 13,
+              "content": "公家按时供给的粮食。"
+            },
+            {
+              "start": 21,
+              "end": 22,
+              "content": "冬天的皮衣和夏天的葛衣。泛指四时衣服。葛，多年生草本植物，茎皮可制葛布。这里指葛衣，即用葛布制成的夏衣。"
+            },
+            {
+              "start": 24,
+              "end": 24,
+              "content": "给予，赠送。"
+            },
+            {
+              "start": 28,
+              "end": 28,
+              "content": "饥饿。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "坐",
+              "pinyin": "zuò",
+              "index": 458
+            },
+            {
+              "char": "大",
               "pinyin": "dà",
               "index": 459
             },
             {
-              "char": "大",
+              "char": "厦",
               "pinyin": "shà",
               "index": 460
             },
             {
-              "char": "厦",
+              "char": "之",
               "pinyin": "zhī",
               "index": 461
             },
             {
-              "char": "之",
+              "char": "下",
               "pinyin": "xià",
               "index": 462
             },
             {
-              "char": "下",
+              "char": "而",
               "pinyin": "ér",
               "index": 463
             },
             {
-              "char": "而",
+              "char": "诵",
               "pinyin": "sòng",
               "index": 464
             },
             {
-              "char": "诵",
+              "char": "诗",
               "pinyin": "shī",
               "index": 465
             },
             {
-              "char": "诗",
+              "char": "书",
               "pinyin": "shū",
               "index": 466
             },
             {
-              "char": "书",
-              "pinyin": "wú",
+              "char": "，",
+              "pinyin": "",
               "index": 467
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "无",
+              "pinyin": "wú",
               "index": 468
             },
             {
-              "char": "无",
+              "char": "奔",
               "pinyin": "bēn",
               "index": 469
             },
             {
-              "char": "奔",
+              "char": "走",
               "pinyin": "zǒu",
               "index": 470
             },
             {
-              "char": "走",
+              "char": "之",
               "pinyin": "zhī",
               "index": 471
             },
             {
-              "char": "之",
+              "char": "劳",
               "pinyin": "láo",
               "index": 472
             },
             {
-              "char": "劳",
+              "char": "矣",
               "pinyin": "yǐ",
               "index": 473
             },
             {
-              "char": "矣",
-              "pinyin": "yǒu",
-              "index": 474
-            },
-            {
               "char": "；",
               "pinyin": "",
-              "index": 475
+              "index": 474
             }
           ],
-          "translation": "如今的学生们在太学中学习，朝廷每天供给膳食，父母每年都赠送冬天的皮衣和夏天的葛衣，没有冻饿的忧虑了；"
+          "translation": "如今的学生们在太学中学习，朝廷每天供给膳食，父母每年都赠送冬天的皮衣和夏天的葛衣，没有冻饿的忧虑了；",
+          "notes": []
         },
         {
           "content": [
             {
               "char": "有",
+              "pinyin": "yǒu",
+              "index": 475
+            },
+            {
+              "char": "司",
               "pinyin": "sī",
               "index": 476
             },
             {
-              "char": "司",
+              "char": "业",
               "pinyin": "yè",
               "index": 477
             },
             {
-              "char": "业",
-              "pinyin": "bó",
+              "char": "、",
+              "pinyin": "",
               "index": 478
             },
             {
-              "char": "、",
-              "pinyin": "",
+              "char": "博",
+              "pinyin": "bó",
               "index": 479
             },
             {
-              "char": "博",
+              "char": "士",
               "pinyin": "shì",
               "index": 480
             },
             {
-              "char": "士",
+              "char": "为",
               "pinyin": "wéi",
               "index": 481
             },
             {
-              "char": "为",
+              "char": "之",
               "pinyin": "zhī",
               "index": 482
             },
             {
-              "char": "之",
+              "char": "师",
               "pinyin": "shī",
               "index": 483
             },
             {
-              "char": "师",
-              "pinyin": "wèi",
+              "char": "，",
+              "pinyin": "",
               "index": 484
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "未",
+              "pinyin": "wèi",
               "index": 485
             },
             {
-              "char": "未",
+              "char": "有",
               "pinyin": "yǒu",
               "index": 486
             },
             {
-              "char": "有",
+              "char": "问",
               "pinyin": "wèn",
               "index": 487
             },
             {
-              "char": "问",
+              "char": "而",
               "pinyin": "ér",
               "index": 488
             },
             {
-              "char": "而",
+              "char": "不",
               "pinyin": "bù",
               "index": 489
             },
             {
-              "char": "不",
+              "char": "告",
               "pinyin": "gào",
               "index": 490
             },
             {
-              "char": "告",
-              "pinyin": "qiú",
+              "char": "、",
+              "pinyin": "",
               "index": 491
             },
             {
-              "char": "、",
-              "pinyin": "",
+              "char": "求",
+              "pinyin": "qiú",
               "index": 492
             },
             {
-              "char": "求",
+              "char": "而",
               "pinyin": "ér",
               "index": 493
             },
             {
-              "char": "而",
+              "char": "不",
               "pinyin": "bù",
               "index": 494
             },
             {
-              "char": "不",
+              "char": "得",
               "pinyin": "dé",
               "index": 495
             },
             {
-              "char": "得",
+              "char": "者",
               "pinyin": "zhě",
               "index": 496
             },
             {
-              "char": "者",
+              "char": "也",
               "pinyin": "yě",
               "index": 497
             },
             {
-              "char": "也",
-              "pinyin": "fán",
-              "index": 498
-            },
-            {
               "char": "；",
               "pinyin": "",
-              "index": 499
+              "index": 498
             }
           ],
-          "translation": "坐在大厦之下诵读诗书，没有奔走的劳苦了；"
+          "translation": "坐在大厦之下诵读诗书，没有奔走的劳苦了；",
+          "notes": [
+            {
+              "start": 1,
+              "end": 5,
+              "content": "都是古代学官名。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "凡",
+              "pinyin": "fán",
+              "index": 499
+            },
+            {
+              "char": "所",
               "pinyin": "suǒ",
               "index": 500
             },
             {
-              "char": "所",
+              "char": "宜",
               "pinyin": "yí",
               "index": 501
             },
             {
-              "char": "宜",
+              "char": "有",
               "pinyin": "yǒu",
               "index": 502
             },
             {
-              "char": "有",
+              "char": "之",
               "pinyin": "zhī",
               "index": 503
             },
             {
-              "char": "之",
+              "char": "书",
               "pinyin": "shū",
               "index": 504
             },
             {
-              "char": "书",
-              "pinyin": "jiē",
+              "char": "，",
+              "pinyin": "",
               "index": 505
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "皆",
+              "pinyin": "jiē",
               "index": 506
             },
             {
-              "char": "皆",
+              "char": "集",
               "pinyin": "jí",
               "index": 507
             },
             {
-              "char": "集",
+              "char": "于",
               "pinyin": "yú",
               "index": 508
             },
             {
-              "char": "于",
+              "char": "此",
               "pinyin": "cǐ",
               "index": 509
             },
             {
-              "char": "此",
-              "pinyin": "bù",
+              "char": "，",
+              "pinyin": "",
               "index": 510
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "不",
+              "pinyin": "bù",
               "index": 511
             },
             {
-              "char": "不",
+              "char": "必",
               "pinyin": "bì",
               "index": 512
             },
             {
-              "char": "必",
+              "char": "若",
               "pinyin": "ruò",
               "index": 513
             },
             {
-              "char": "若",
+              "char": "余",
               "pinyin": "yú",
               "index": 514
             },
             {
-              "char": "余",
+              "char": "之",
               "pinyin": "zhī",
               "index": 515
             },
             {
-              "char": "之",
+              "char": "手",
               "pinyin": "shǒu",
               "index": 516
             },
             {
-              "char": "手",
+              "char": "录",
               "pinyin": "lù",
               "index": 517
             },
             {
-              "char": "录",
-              "pinyin": "jiǎ",
+              "char": "，",
+              "pinyin": "",
               "index": 518
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "假",
+              "pinyin": "jiǎ",
               "index": 519
             },
             {
-              "char": "假",
+              "char": "诸",
               "pinyin": "zhū",
               "index": 520
             },
             {
-              "char": "诸",
+              "char": "人",
               "pinyin": "rén",
               "index": 521
             },
             {
-              "char": "人",
+              "char": "而",
               "pinyin": "ér",
               "index": 522
             },
             {
-              "char": "而",
+              "char": "后",
               "pinyin": "hòu",
               "index": 523
             },
             {
-              "char": "后",
+              "char": "见",
               "pinyin": "jiàn",
               "index": 524
             },
             {
-              "char": "见",
+              "char": "也",
               "pinyin": "yě",
               "index": 525
             },
             {
-              "char": "也",
-              "pinyin": "qí",
-              "index": 526
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 527
+              "index": 526
             }
           ],
-          "translation": "有司业和博士当他们的老师，没有询问而不告诉，求教而无所收获的了；"
+          "translation": "有司业和博士当他们的老师，没有询问而不告诉，求教而无所收获的了；",
+          "notes": [
+            {
+              "start": 20,
+              "end": 22,
+              "content": "即“假之于人”，向别人借。诸，相当于“之于”。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "其",
+              "pinyin": "qí",
+              "index": 527
+            },
+            {
+              "char": "业",
               "pinyin": "yè",
               "index": 528
             },
             {
-              "char": "业",
+              "char": "有",
               "pinyin": "yǒu",
               "index": 529
             },
             {
-              "char": "有",
+              "char": "不",
               "pinyin": "bù",
               "index": 530
             },
             {
-              "char": "不",
+              "char": "精",
               "pinyin": "jīng",
               "index": 531
             },
             {
-              "char": "精",
-              "pinyin": "dé",
+              "char": "、",
+              "pinyin": "",
               "index": 532
             },
             {
-              "char": "、",
-              "pinyin": "",
+              "char": "德",
+              "pinyin": "dé",
               "index": 533
             },
             {
-              "char": "德",
+              "char": "有",
               "pinyin": "yǒu",
               "index": 534
             },
             {
-              "char": "有",
+              "char": "不",
               "pinyin": "bù",
               "index": 535
             },
             {
-              "char": "不",
+              "char": "成",
               "pinyin": "chéng",
               "index": 536
             },
             {
-              "char": "成",
+              "char": "者",
               "pinyin": "zhě",
               "index": 537
             },
             {
-              "char": "者",
-              "pinyin": "fēi",
+              "char": "，",
+              "pinyin": "",
               "index": 538
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "非",
+              "pinyin": "fēi",
               "index": 539
             },
             {
-              "char": "非",
+              "char": "天",
               "pinyin": "tiān",
               "index": 540
             },
             {
-              "char": "天",
+              "char": "质",
               "pinyin": "zhì",
               "index": 541
             },
             {
-              "char": "质",
+              "char": "之",
               "pinyin": "zhī",
               "index": 542
             },
             {
-              "char": "之",
+              "char": "卑",
               "pinyin": "bēi",
               "index": 543
             },
             {
-              "char": "卑",
-              "pinyin": "zé",
+              "char": "，",
+              "pinyin": "",
               "index": 544
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "则",
+              "pinyin": "zé",
               "index": 545
             },
             {
-              "char": "则",
+              "char": "心",
               "pinyin": "xīn",
               "index": 546
             },
             {
-              "char": "心",
+              "char": "不",
               "pinyin": "bù",
               "index": 547
             },
             {
-              "char": "不",
+              "char": "若",
               "pinyin": "ruò",
               "index": 548
             },
             {
-              "char": "若",
+              "char": "余",
               "pinyin": "yú",
               "index": 549
             },
             {
-              "char": "余",
+              "char": "之",
               "pinyin": "zhī",
               "index": 550
             },
             {
-              "char": "之",
+              "char": "专",
               "pinyin": "zhuān",
               "index": 551
             },
             {
-              "char": "专",
+              "char": "耳",
               "pinyin": "ěr",
               "index": 552
             },
             {
-              "char": "耳",
-              "pinyin": "qǐ",
+              "char": "，",
+              "pinyin": "",
               "index": 553
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "岂",
+              "pinyin": "qǐ",
               "index": 554
             },
             {
-              "char": "岂",
+              "char": "他",
               "pinyin": "tā",
               "index": 555
             },
             {
-              "char": "他",
+              "char": "人",
               "pinyin": "rén",
               "index": 556
             },
             {
-              "char": "人",
+              "char": "之",
               "pinyin": "zhī",
               "index": 557
             },
             {
-              "char": "之",
+              "char": "过",
               "pinyin": "guò",
               "index": 558
             },
             {
-              "char": "过",
+              "char": "哉",
               "pinyin": "zāi",
               "index": 559
             },
             {
-              "char": "哉",
-              "pinyin": "dōng",
-              "index": 560
-            },
-            {
               "char": "！",
               "pinyin": "",
-              "index": 561
+              "index": 560
             }
           ],
-          "translation": "凡是所应该具备的书籍，都集中在这里，不必再像我这样用手抄录，从别人处借来然后才能看到了。"
+          "translation": "凡是所应该具备的书籍，都集中在这里，不必再像我这样用手抄录，从别人处借来然后才能看到了。",
+          "notes": []
         }
       ]
     },
@@ -2957,687 +3253,739 @@
           "content": [
             {
               "char": "东",
+              "pinyin": "dōng",
+              "index": 561
+            },
+            {
+              "char": "阳",
               "pinyin": "yáng",
               "index": 562
             },
             {
-              "char": "阳",
+              "char": "马",
               "pinyin": "mǎ",
               "index": 563
             },
             {
-              "char": "马",
+              "char": "生",
               "pinyin": "shēng",
               "index": 564
             },
             {
-              "char": "生",
+              "char": "君",
               "pinyin": "jūn",
               "index": 565
             },
             {
-              "char": "君",
+              "char": "则",
               "pinyin": "zé",
               "index": 566
             },
             {
-              "char": "则",
-              "pinyin": "zài",
+              "char": "，",
+              "pinyin": "",
               "index": 567
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "在",
+              "pinyin": "zài",
               "index": 568
             },
             {
-              "char": "在",
+              "char": "太",
               "pinyin": "tài",
               "index": 569
             },
             {
-              "char": "太",
+              "char": "学",
               "pinyin": "xué",
               "index": 570
             },
             {
-              "char": "学",
+              "char": "已",
               "pinyin": "yǐ",
               "index": 571
             },
             {
-              "char": "已",
+              "char": "二",
               "pinyin": "èr",
               "index": 572
             },
             {
-              "char": "二",
+              "char": "年",
               "pinyin": "nián",
               "index": 573
             },
             {
-              "char": "年",
-              "pinyin": "liú",
+              "char": "，",
+              "pinyin": "",
               "index": 574
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "流",
+              "pinyin": "liú",
               "index": 575
             },
             {
-              "char": "流",
+              "char": "辈",
               "pinyin": "bèi",
               "index": 576
             },
             {
-              "char": "辈",
+              "char": "甚",
               "pinyin": "shèn",
               "index": 577
             },
             {
-              "char": "甚",
+              "char": "称",
               "pinyin": "chēng",
               "index": 578
             },
             {
-              "char": "称",
+              "char": "其",
               "pinyin": "qí",
               "index": 579
             },
             {
-              "char": "其",
+              "char": "贤",
               "pinyin": "xián",
               "index": 580
             },
             {
-              "char": "贤",
-              "pinyin": "yú",
-              "index": 581
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 582
+              "index": 581
             }
           ],
-          "translation": "他们中如果学业有所不精通，品德有所未养成的，不是天资太低下，而是用心不如我这样专一罢了，难道可以说是别人的过错吗？"
+          "translation": "他们中如果学业有所不精通，品德有所未养成的，不是天资太低下，而是用心不如我这样专一罢了，难道可以说是别人的过错吗？",
+          "notes": [
+            {
+              "start": 14,
+              "end": 15,
+              "content": "同辈。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "余",
+              "pinyin": "yú",
+              "index": 582
+            },
+            {
+              "char": "朝",
               "pinyin": "cháo",
               "index": 583
             },
             {
-              "char": "朝",
+              "char": "京",
               "pinyin": "jīng",
               "index": 584
             },
             {
-              "char": "京",
+              "char": "师",
               "pinyin": "shī",
               "index": 585
             },
             {
-              "char": "师",
-              "pinyin": "shēng",
+              "char": "，",
+              "pinyin": "",
               "index": 586
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "生",
+              "pinyin": "shēng",
               "index": 587
             },
             {
-              "char": "生",
+              "char": "以",
               "pinyin": "yǐ",
               "index": 588
             },
             {
-              "char": "以",
+              "char": "乡",
               "pinyin": "xiāng",
               "index": 589
             },
             {
-              "char": "乡",
+              "char": "人",
               "pinyin": "rén",
               "index": 590
             },
             {
-              "char": "人",
+              "char": "子",
               "pinyin": "zǐ",
               "index": 591
             },
             {
-              "char": "子",
+              "char": "谒",
               "pinyin": "yè",
               "index": 592
             },
             {
-              "char": "谒",
+              "char": "余",
               "pinyin": "yú",
               "index": 593
             },
             {
-              "char": "余",
-              "pinyin": "zhuàn",
+              "char": "，",
+              "pinyin": "",
               "index": 594
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "撰",
+              "pinyin": "zhuàn",
               "index": 595
             },
             {
-              "char": "撰",
+              "char": "长",
               "pinyin": "cháng",
               "index": 596
             },
             {
-              "char": "长",
+              "char": "书",
               "pinyin": "shū",
               "index": 597
             },
             {
-              "char": "书",
+              "char": "以",
               "pinyin": "yǐ",
               "index": 598
             },
             {
-              "char": "以",
+              "char": "为",
               "pinyin": "wéi",
               "index": 599
             },
             {
-              "char": "为",
+              "char": "贽",
               "pinyin": "zhì",
               "index": 600
             },
             {
-              "char": "贽",
-              "pinyin": "cí",
+              "char": "，",
+              "pinyin": "",
               "index": 601
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "辞",
+              "pinyin": "cí",
               "index": 602
             },
             {
-              "char": "辞",
+              "char": "甚",
               "pinyin": "shèn",
               "index": 603
             },
             {
-              "char": "甚",
+              "char": "畅",
               "pinyin": "chàng",
               "index": 604
             },
             {
-              "char": "畅",
+              "char": "达",
               "pinyin": "dá",
               "index": 605
             },
             {
-              "char": "达",
-              "pinyin": "yǔ",
-              "index": 606
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 607
+              "index": 606
             }
           ],
-          "translation": "东阳的马君则，在太学中已学习二年了，同辈的人都称赞他的贤能。"
+          "translation": "东阳的马君则，在太学中已学习二年了，同辈的人都称赞他的贤能。",
+          "notes": [
+            {
+              "start": 1,
+              "end": 3,
+              "content": "这里指退休后进京朝见皇帝。"
+            },
+            {
+              "start": 10,
+              "end": 10,
+              "content": "拜见。"
+            },
+            {
+              "start": 13,
+              "end": 18,
+              "content": "写了一封长信作为礼物。贽，初次进见尊者时所持的礼物。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "与",
+              "pinyin": "yǔ",
+              "index": 607
+            },
+            {
+              "char": "之",
               "pinyin": "zhī",
               "index": 608
             },
             {
-              "char": "之",
+              "char": "论",
               "pinyin": "lùn",
               "index": 609
             },
             {
-              "char": "论",
+              "char": "辨",
               "pinyin": "biàn",
               "index": 610
             },
             {
-              "char": "辨",
-              "pinyin": "yán",
+              "char": "，",
+              "pinyin": "",
               "index": 611
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "言",
+              "pinyin": "yán",
               "index": 612
             },
             {
-              "char": "言",
+              "char": "和",
               "pinyin": "hé",
               "index": 613
             },
             {
-              "char": "和",
+              "char": "而",
               "pinyin": "ér",
               "index": 614
             },
             {
-              "char": "而",
+              "char": "色",
               "pinyin": "sè",
               "index": 615
             },
             {
-              "char": "色",
+              "char": "夷",
               "pinyin": "yí",
               "index": 616
             },
             {
-              "char": "夷",
-              "pinyin": "zì",
-              "index": 617
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 618
+              "index": 617
             }
           ],
-          "translation": "我到京师朝见皇上时，马生以同乡晚辈的身份拜见我，写了一封长信作为礼物，文辞很顺畅通达，同他论辩，言语温和而态度谦恭。"
+          "translation": "我到京师朝见皇上时，马生以同乡晚辈的身份拜见我，写了一封长信作为礼物，文辞很顺畅通达，同他论辩，言语温和而态度谦恭。",
+          "notes": [
+            {
+              "start": 2,
+              "end": 3,
+              "content": "议论辩驳。辨，同“辩”。"
+            },
+            {
+              "start": 5,
+              "end": 9,
+              "content": "言辞谦和，脸色平易。"
+            }
+          ]
         },
         {
           "content": [
             {
               "char": "自",
+              "pinyin": "zì",
+              "index": 618
+            },
+            {
+              "char": "谓",
               "pinyin": "wèi",
               "index": 619
             },
             {
-              "char": "谓",
+              "char": "少",
               "pinyin": "shào",
               "index": 620
             },
             {
-              "char": "少",
+              "char": "时",
               "pinyin": "shí",
               "index": 621
             },
             {
-              "char": "时",
+              "char": "用",
               "pinyin": "yòng",
               "index": 622
             },
             {
-              "char": "用",
+              "char": "心",
               "pinyin": "xīn",
               "index": 623
             },
             {
-              "char": "心",
+              "char": "于",
               "pinyin": "yú",
               "index": 624
             },
             {
-              "char": "于",
+              "char": "学",
               "pinyin": "xué",
               "index": 625
             },
             {
-              "char": "学",
+              "char": "甚",
               "pinyin": "shèn",
               "index": 626
             },
             {
-              "char": "甚",
+              "char": "劳",
               "pinyin": "láo",
               "index": 627
             },
             {
-              "char": "劳",
-              "pinyin": "shì",
+              "char": "，",
+              "pinyin": "",
               "index": 628
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "是",
+              "pinyin": "shì",
               "index": 629
             },
             {
-              "char": "是",
+              "char": "可",
               "pinyin": "kě",
               "index": 630
             },
             {
-              "char": "可",
+              "char": "谓",
               "pinyin": "wèi",
               "index": 631
             },
             {
-              "char": "谓",
+              "char": "善",
               "pinyin": "shàn",
               "index": 632
             },
             {
-              "char": "善",
+              "char": "学",
               "pinyin": "xué",
               "index": 633
             },
             {
-              "char": "学",
+              "char": "者",
               "pinyin": "zhě",
               "index": 634
             },
             {
-              "char": "者",
+              "char": "矣",
               "pinyin": "yǐ",
               "index": 635
             },
             {
-              "char": "矣",
-              "pinyin": "qí",
-              "index": 636
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 637
+              "index": 636
             }
           ],
-          "translation": "他自己说少年时对于学习很用心、刻苦，这可以称作善于学习者吧！"
+          "translation": "他自己说少年时对于学习很用心、刻苦，这可以称作善于学习者吧！",
+          "notes": []
         },
         {
           "content": [
             {
               "char": "其",
+              "pinyin": "qí",
+              "index": 637
+            },
+            {
+              "char": "将",
               "pinyin": "jiāng",
               "index": 638
             },
             {
-              "char": "将",
+              "char": "归",
               "pinyin": "guī",
               "index": 639
             },
             {
-              "char": "归",
+              "char": "见",
               "pinyin": "jiàn",
               "index": 640
             },
             {
-              "char": "见",
+              "char": "其",
               "pinyin": "qí",
               "index": 641
             },
             {
-              "char": "其",
+              "char": "亲",
               "pinyin": "qīn",
               "index": 642
             },
             {
-              "char": "亲",
+              "char": "也",
               "pinyin": "yě",
               "index": 643
             },
             {
-              "char": "也",
-              "pinyin": "yú",
+              "char": "，",
+              "pinyin": "",
               "index": 644
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "余",
+              "pinyin": "yú",
               "index": 645
             },
             {
-              "char": "余",
+              "char": "故",
               "pinyin": "gù",
               "index": 646
             },
             {
-              "char": "故",
+              "char": "道",
               "pinyin": "dào",
               "index": 647
             },
             {
-              "char": "道",
+              "char": "为",
               "pinyin": "wéi",
               "index": 648
             },
             {
-              "char": "为",
+              "char": "学",
               "pinyin": "xué",
               "index": 649
             },
             {
-              "char": "学",
+              "char": "之",
               "pinyin": "zhī",
               "index": 650
             },
             {
-              "char": "之",
+              "char": "难",
               "pinyin": "nán",
               "index": 651
             },
             {
-              "char": "难",
+              "char": "以",
               "pinyin": "yǐ",
               "index": 652
             },
             {
-              "char": "以",
+              "char": "告",
               "pinyin": "gào",
               "index": 653
             },
             {
-              "char": "告",
+              "char": "之",
               "pinyin": "zhī",
               "index": 654
             },
             {
-              "char": "之",
-              "pinyin": "wèi",
-              "index": 655
-            },
-            {
               "char": "。",
               "pinyin": "",
-              "index": 656
+              "index": 655
             }
           ],
-          "translation": "他将要回家拜见父母双亲，我特地将自己求学的艰辛告诉他。"
+          "translation": "他将要回家拜见父母双亲，我特地将自己求学的艰辛告诉他。",
+          "notes": []
         },
         {
           "content": [
             {
               "char": "谓",
+              "pinyin": "wèi",
+              "index": 656
+            },
+            {
+              "char": "余",
               "pinyin": "yú",
               "index": 657
             },
             {
-              "char": "余",
+              "char": "勉",
               "pinyin": "miǎn",
               "index": 658
             },
             {
-              "char": "勉",
+              "char": "乡",
               "pinyin": "xiāng",
               "index": 659
             },
             {
-              "char": "乡",
+              "char": "人",
               "pinyin": "rén",
               "index": 660
             },
             {
-              "char": "人",
+              "char": "以",
               "pinyin": "yǐ",
               "index": 661
             },
             {
-              "char": "以",
+              "char": "学",
               "pinyin": "xué",
               "index": 662
             },
             {
-              "char": "学",
+              "char": "者",
               "pinyin": "zhě",
               "index": 663
             },
             {
-              "char": "者",
-              "pinyin": "yú",
+              "char": "，",
+              "pinyin": "",
               "index": 664
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "余",
+              "pinyin": "yú",
               "index": 665
             },
             {
-              "char": "余",
+              "char": "之",
               "pinyin": "zhī",
               "index": 666
             },
             {
-              "char": "之",
+              "char": "志",
               "pinyin": "zhì",
               "index": 667
             },
             {
-              "char": "志",
+              "char": "也",
               "pinyin": "yě",
               "index": 668
             },
             {
-              "char": "也",
-              "pinyin": "dǐ",
-              "index": 669
-            },
-            {
               "char": "；",
               "pinyin": "",
-              "index": 670
+              "index": 669
             }
           ],
-          "translation": "如果说我勉励同乡努力学习，是我的本意啊；"
+          "translation": "如果说我勉励同乡努力学习，是我的本意啊；",
+          "notes": []
         },
         {
           "content": [
             {
               "char": "诋",
+              "pinyin": "dǐ",
+              "index": 670
+            },
+            {
+              "char": "我",
               "pinyin": "wǒ",
               "index": 671
             },
             {
-              "char": "我",
+              "char": "夸",
               "pinyin": "kuā",
               "index": 672
             },
             {
-              "char": "夸",
+              "char": "际",
               "pinyin": "jì",
               "index": 673
             },
             {
-              "char": "际",
+              "char": "遇",
               "pinyin": "yù",
               "index": 674
             },
             {
-              "char": "遇",
+              "char": "之",
               "pinyin": "zhī",
               "index": 675
             },
             {
-              "char": "之",
+              "char": "盛",
               "pinyin": "shèng",
               "index": 676
             },
             {
-              "char": "盛",
+              "char": "而",
               "pinyin": "ér",
               "index": 677
             },
             {
-              "char": "而",
+              "char": "骄",
               "pinyin": "jiāo",
               "index": 678
             },
             {
-              "char": "骄",
+              "char": "乡",
               "pinyin": "xiāng",
               "index": 679
             },
             {
-              "char": "乡",
+              "char": "人",
               "pinyin": "rén",
               "index": 680
             },
             {
-              "char": "人",
+              "char": "者",
               "pinyin": "zhě",
               "index": 681
             },
             {
-              "char": "者",
-              "pinyin": "qǐ",
+              "char": "，",
+              "pinyin": "",
               "index": 682
             },
             {
-              "char": "，",
-              "pinyin": "",
+              "char": "岂",
+              "pinyin": "qǐ",
               "index": 683
             },
             {
-              "char": "岂",
+              "char": "知",
               "pinyin": "zhī",
               "index": 684
             },
             {
-              "char": "知",
+              "char": "予",
               "pinyin": "yú",
               "index": 685
             },
             {
-              "char": "予",
+              "char": "者",
               "pinyin": "zhě",
               "index": 686
             },
             {
-              "char": "者",
+              "char": "哉",
               "pinyin": "zāi",
               "index": 687
             },
             {
-              "char": "哉",
-              "pinyin": "",
-              "index": 688
-            },
-            {
               "char": "！",
               "pinyin": "",
-              "index": 689
+              "index": 688
             }
           ],
-          "translation": "如果诋毁我夸耀自己际遇之好而在同乡前骄傲，哪里是理解我的人呢？"
+          "translation": "如果诋毁我夸耀自己际遇之好而在同乡前骄傲，哪里是理解我的人呢？",
+          "notes": [
+            {
+              "start": 0,
+              "end": 0,
+              "content": "诋毁，毁谤。"
+            },
+            {
+              "start": 2,
+              "end": 10,
+              "content": "夸耀自己的际遇好（指得到皇帝的赏识重用）而在同乡面前表示骄傲。"
+            }
+          ]
         }
       ]
     }
   ],
   "tags": [
     "九下",
-    "序文"
+    "文言文"
   ],
-  "background": "公元1378年（明洪武十一年），宋濂告老还乡的第二年，应诏从家乡浦江（浙江省浦江县）到应天（今江苏南京）去朝见，同乡晚辈马君则前来拜访，宋濂写下了此篇赠序。",
-  "appreciation": "这篇赠序意在勉励作者同乡晚生马生勤奋学习，但意思却不直接说出，而是从他的亲身经历和体会中引申而出，婉转含蓄，平易亲切，字里行间充满了一个硕德长者对晚生后辈的殷切期望，读来令人感动。文中叙述作者早年虚心求教和勤苦学习的经历，生动具体地描述了其借书求师之难，饥寒奔走之苦，并与太学生优越的条件加以对比，有力地说明学业能否有所成就，主要在于主观努力，不在天资的高下和条件的优劣，以勉励青年人珍惜良好的读书环境，专心治学。全文结构严谨，详略有致，用对比说理，同时将概括的述说与典型的细节描绘有机结合，情感真切，意蕴深广。",
-  "annotation": "东阳：今浙江东阳市，当时与潜溪同属金华府。马生：姓马的太学生，即文中的马君则。序：文体名，有书序、赠序二种，本篇为赠序。余：我。嗜（shì）学：爱好读书。致：得到。假借：借。弗之怠：即“弗怠之”，不懈怠，不放松读书。弗，不。之，指代抄书。走：跑，这里意为“赶快”。逾约：超过约定的期限。既：已经，到了。加冠：古代男子到二十岁时，举行加冠（束发戴帽）仪式，表示已成年。圣贤之道：指孔孟儒家的道统。宋濂是一个主张仁义道德的理学家，所以十分推崇它。硕（shuò）师：学问渊博的老师。游：交游。尝：曾。趋：快步走。乡之先达：当地在道德学问上有名望的前辈。这里指浦江的柳贯、义乌的黄溍等古文家。执经叩问：携带经书去请教。稍降辞色：把言辞放委婉些，把脸色放温和些。辞色，言辞和脸色。援疑质理：提出疑难，询问道理。叱（chì）（咄duō）：训斥，呵责。俟（sì）：等待。欣（xīn）：同“忻”。卒：终于。箧（qiè）：箱子。曳屣（yèxǐ）：拖着鞋子。穷冬：隆冬。皲（jūn）裂：皮肤因寒冷干燥而开裂。僵劲：僵硬。媵人：陪嫁的女子。这里指女仆。持汤沃灌：指拿热水喝或拿热水浸洗。汤：热水。沃灌：浇水洗。衾（qīn）：被子。逆旅：旅店。日再食：每日两餐。食：供养，给……吃。被（pī）绮绣：穿着华丽的绸缎衣服。被，同“披”。绮，有花纹的丝织品。朱缨宝饰：红穗子上穿有珠子等装饰品。腰白玉之环：腰间悬着白玉圈。容臭：香袋子。臭（xiù）：气味，这里指香气。烨（yè页）然：光采照人的样子。缊（yùn）袍：粗麻絮制作的袍子。敝衣：破衣。耄（mào）老：年老。八九十岁的人称耄。宋濂此时已六十九岁。幸预：有幸参与。君子指有道德学问的读书人，另译指有官位的人。缀：这里意为“跟随”。谬称：不恰当地赞许。这是作者的谦词。诸生：指太学生。太学：明代中央政府设立的教育士人的学校，称作太学或国子监。县官：这里指朝廷。廪（lǐn）稍：当时政府免费供给的俸粮称“廪”或“稍”。裘（qiú）：皮衣。葛：夏布衣服。遗（wèi）：给予，赠送。司业、博士：分别为太学的次长官和教授。非天质之卑：不是由于天资太低下。流辈：同辈。朝：旧时臣下朝见君主。宋濂写此文时，正值他从家乡到京城应天（南京）见朱元璋。以乡人子：以同乡之子的身份。谒（yè）：拜见。撰（zhuàn）：写。长书：长信。贽（zhì）：古时晚辈初次拜长辈时所赠的礼物。夷：平易。归见：回家探望。“谓余”二句：认为我是在勉励同乡人努力学习，这是说到了我的本意。诋（dǐ）：毁谤。际遇之盛：际遇的得意，指得到皇帝的赏识重用。骄乡人：对同乡骄傲。",
+  "annotation": "",
   "comprehensive_appreciation": "赏析：在这篇赠序里，作者叙述个人经年虚心求教和勤苦学习的经历，生动而具体地描述了自苦借书求师之难，饥寒奔走之苦，并与太学生优越的条件加以对比，有力地说明学业能的有所成就，主要在于主观努力，不在天资的高下和条件的优劣，以勉励青年人珍惜良好的读书环境，专心治学。全文结构严谨，详略有致，用对比说理，在叙事中穿插细节描绘，读来生动感人。全文分三大段。第一段写自苦青少年时代求学的情形，着意突出其“勤且艰”的好学精神。内中又分四个层次。第一层从借书之难写自苦学习条件的艰苦。因家贫无书，只好借书、抄书，尽管天大寒，砚结冰，于指冻僵，也不敢稍有懈怠。第二层从求师之难，写虚心好学的必要。百里求师，恭谨小心。虽遇叱咄，终有所获。第三层从生活条件之难，写自苦安于清贫，不慕富贵，因学有所得，故只觉其乐而不觉其苦，强调只要精神充实，生活条件的艰苦是微不足道的。第四层是这一段的总结。由于自苦不怕各种艰难，勤苦学习，所以终于学有所成。虽然作者谦虚地说自苦“未有所成”，但一代大儒的事实，是不待自言而人都明白的。最后“况才之过于余者乎”的反诘句承前启后，内容十分丰富。首先作者用反诘的语气强调了天分稍高的人若能像自苦这样勤奋，必能取得越自苦的卓绝成就。同时言外之意是说自苦并不是天才，所以能取得现在的成绩，都是勤奋苦学的结果。推而言之，人若不是天资过分低下，学无所成，就只怪自苦刻苦努力不够了。从下文知道，马生是一个勤奋好学的青年，他只要坚持下去，其前途也是不可限量的。所以这一句对虽寥寥数字，但含义深厚，作用大，既照应了上文，又关联了下文，扣紧了赠序的主题，把自苦对马生的劝诫、勉励和期望，诚恳而又不失含蓄地从容道出，表现出“雍容浑穆”的大家风度。第二段紧承第一段，写当代太学生学习条件的优越，与作者青年时代求学的艰难形成鲜明的对照，从反面强调了勤苦学习的必要性。“日有廪稍之供”云云是与上文生活条件之苦对比，“有司业、博士为之师”云云是与上文求师之难对比，“凡所宜有之书，皆集于此”云云，与上文借书之难对比。通过对比，人们很清楚地看出当今太学生在读书、求师、生活等几个方面，都比作者当年的求学条件优越得多，但却业有未精，德有未成。最后用一个选择句式又加一个反诘句式，强调指出：关键就在于这些太学生既不勤奋又不刻苦。这又是对上段第四层的照应。以上两段从正反两个方面强调了勤苦学习的重要性，虽未明言是对马生的劝励，而劝励之意自明。然而文章毕竟是为马生而作的，所以至第三段便明确地写到马生，点明写序的目的，这就是“道为学之难”，“勉乡人以学者”。因为劝励的内容在上两段中已经写足，所以这里便只讲些推奖褒美的对，但是殷切款诚之意，马生是不难心领神会的。宋濂为人宽厚诚谨，谦恭下人。此文也是一如其人，写得情辞婉转，平易亲切。其实按他的声望、地位，他完全可以摆出长者的架子，正面说理大发议论，把这个青年教训一通的。然而他却不这样做。他绝口不说你们青年应当怎样怎样，而只是说“我”曾经怎样怎样，自苦放在与对方平等的地位上，用自苦亲身的经历和切身的体会去和人谈心。不仅从道理上，而且从形象上、情感上去启发影响读者，使人感到在文章深处有一种崇高的人格感召力量，在阅读过程中，读者会在不知不觉中缩短了与作者思想上的距离，赞同他的意见，并乐于照着他的意见去做。写文章要能达到这一步，决非只是一个文章技巧问题，这是需要有深厚的思想修养作基础的。其次，作者在说理上，也不是凭空论道，而是善于让思想、道理从事实的叙述中自然地流露出来。而在事实的叙述中，又善于将概括的述说与典型的细节描绘有机地结合起来，这就使文章具体实在，仅在行文上简练生动，而且还具有很强的说服力和感染力。例如在说到读书之难时，作者在概括地叙述了自苦因家贫无书，不得不借书、抄书，计日以还的情形后说:“天大寒，砚冰坚，于指不可屈伸，弗之怠。”通过这样一个典型的细节描写，就使人对作者当初读书的勤奋及学习条件的艰苦，有了一个生动形象的具体感受。理在事中，而事颇感人。这也是此文使人乐于赞同并接受作者意见的又一个内在的原因。而且，文章浑然天成，内在结构却十分严密而紧凑。本来文章所赠送的对象是一篇之主体。然而文章却偏把主体抛在一边，先从自苦谈起，从容道来，由苦及人，至最后才谈及赠送的对象。看似漫不经心，实则匠心独运。在文章的深层结构中，主宾之间有一种紧密的内在联系，时时针对着主，处处照应到主，而却避免了一般赠序文章直露生硬的缺点，使文章委婉含蓄，意味深长。在写作中又成功地运用了对比映衬的于法，使左右有对比，前后有照应，文章于宽闲中显示严整，“鱼鱼雅雅，自中节度”。这一点给人的印象也是十分深刻的。本文在写法方面，下述三者都值得学习：一、紧扣中心，从不同角度加以阐述。本文的中心是个“学”字。作者记自苦幼时如何“嗜学”，成年以后如何“慕道”，说太学诸生应专心学习，嘉许马生“善学”，及“道为学之难”以送马生等，由苦及人，自始至终，无一不从“学”字着笔。写自苦过去生活的清苦，今日太学条件的优越，仍然围绕着“学”字来写，只是角度不同。作者自述学习勤奋，勇于克服困难，是为现身说法，阐明主观努力的重要性，使马生从作者的经历中懂得学习必须“勤且艰”的道理。列举太学的生活、师资、设备等方面的情况，是为了说明客观条件的优越有利于主观能动性的发挥，让马生认识到应该珍惜已有的条件，像作者那样专心求学，做到业精德成。这样将与学习有关的道理，通过具体事例与实际情况的叙述，从不同角度加以说明，使马生和读者都能从作者娓娓动听的叙述中受到启发，悟出怎样为学的道理。二、概叙与细叙相结合。本文以记叙为主，记叙有概叙与细叙之分。作者通过概叙，对自苦幼年以至成年刻苦学习的过程与全貌，做了粗线条的叙述；通过细叙，对典型材料、具体环境加以生动、细致的展开。两者结合，使叙述有点有面，既能使读者对作者艰苦学习的情况有整体的认识，又能对其中重点“细节”获得深刻的印象。如细叙“天大寒，砚冰坚，于指不能屈伸，弗之怠”这一“细节”，将作者长期“于自笔录，计日以还”的辛勤具体地反映出来。又如“负箧曳屣，行深山巨谷中，穷冬烈风，大雪深数尺，足肤皲裂而不知。至舍，四支僵劲不能动，……久而乃和”这段细叙，将“尝趋百里外”从师途中的环境与艰辛反映得很为生动。再如“先达……未尝稍降辞色。余立侍左右，援疑质理，俯身倾耳以听；或遇其叱咄，色愈恭，礼愈至，不敢出一言以复；俟其欣悦，则又请焉”这段细叙，将“从乡之先达执经叩问”时的尊师的神态和顽强学习的心理，真实地表现出来。此外，如同写衣着，对同舍生细加叙述，与肖像描写几乎没有区别，对自苦则只用“缊袍敝衣”四字加以概叙，而对自苦当时的心理状态却又用了细叙的于法。两者相辅相成，既表现了作者家境的贫寒，生活的俭朴，也反映出他的志趣的高尚。三、对比方法的运用，是本文写法最明显的特点。主要将太学诸生学习条件的优越与作者自苦过去学习时的艰苦进行对比；将自苦从师时生活的俭朴与同舍生的奢华进行对比。注评时已分别说明，这里不重述。",
-  "knowledge": "### 通假字\n\n1\\. 四支僵劲不能动（支：通“肢”，肢体）\n\n2\\. 同舍生皆被绮绣（被：通“披”，穿）\n\n3\\. 与之论辨（辨：通“辩”，议论辩驳。）\n\n\n\n### 词类活用\n\n1\\. 腰白玉之环。（腰：名词作动词，这里指挂在腰间，佩戴。）\n\n2\\. 手自笔录。 （笔：名词作状语，用笔。 手：名词作动词，动手。）\n\n3\\. 戴朱缨宝饰之帽。（宝：名词作状语，用珠宝；朱缨，名词作状语，用红缨）\n\n4\\. 主人日再食。（日：名词作状语，每天。再：这里作数词，两次）\n\n5\\. 不必若余之手录。（手：名词作状语，用手）\n\n6\\. 寓逆旅。（寓：名词作动词，寄住）\n\n7\\. 无鲜肥滋味之享。（鲜肥：形容词作名词，鲜鱼和肥肉）\n\n\n\n### 古今异义\n\n1\\. 余幼时即嗜学\n\n古义：我。\n\n今义：剩下，余下。\n\n\n\n2\\. 走送之。\n\n古义：跑。\n\n今义：行走，走路。\n\n\n\n3\\. 以是人多以书假余\n\n是：古义：因此；今义：判断动词是；\n\n假：古义借；今义与真相对）\n\n\n\n4\\. 益慕圣贤之道\n\n古义：更加。\n\n今义：好处。\n\n\n\n5\\. 尝趋百里外\n\n古义：奔赴。\n\n今义：趋势\n\n\n\n6\\. 门人弟子填其室\n\n古义：挤满。\n\n今义：填满 填充。\n\n\n\n7\\. 未尝稍降辞色\n\n古义：脸色。\n\n今义：颜色。\n\n\n\n8\\. 余立侍左右\n\n古义： 身边。\n\n今义：大约。\n\n\n\n9\\. 或遇其叱咄\n\n古义：有时。\n\n今义：或者。\n\n\n\n10\\. 卒获有所闻\n\n古义：终于。\n\n今义：小兵。\n\n\n\n11\\. 穷冬烈风\n\n古义：深。\n\n今义：贫穷，穷尽。\n\n\n\n12\\. 寓逆旅\n\n古义：迎。\n\n今义：逆向，相反方向\n\n\n\n13\\. 媵人持汤沃灌\n\n古义：热水。\n\n今义：指汤水\n\n\n\n14\\. 日再食\n\n古义：两次。\n\n今义：又。\n\n\n\n15\\. 右备容臭（xiù）\n\n古义：香气。\n\n今义：（chòu）臭气，气味难闻。\n\n\n\n16\\. 以中有足乐者\n\n古义：心中。\n\n今义：表界限\n\n\n\n17\\. 有司业、博士为之师\n\n古义：大儒，博学之士。\n\n今义：硕士后的学位。\n\n\n\n### 同义复词\n\n1\\. 假借 ：借。\n\n2\\. 叩问 ：请教。\n\n3\\. 沃灌：浇洗。\n\n4\\. 叱咄：训斥，呵责。\n\n5\\. 欣悦 ：高兴，快乐。\n\n\n\n### 一词多义\n\n1\\. 以：\n\n（1）连词：相当于“而”，译为而，来（俯身倾耳以请；无从致书以观）\n\n（2）介词：把，用 （以衾拥覆；生以乡人子谒余；以书假余；撰长书以为贽）\n\n（3）连词：因为（以中有足乐者）\n\n（4）表修饰，不译（计日以还）\n\n（5）介词，前者译为因为，后者译为把（以是人多以书假余）\n\n\n\n2\\. 之：\n\n（1）结构助词：的 （每假借于藏书之家）\n\n（2）代词，指书 （走送之）\n\n（3）结构助词，用在主谓之间取消句子独立性（当余之从师也）\n\n（4）无实义 （无鲜肥滋味之享）\n\n（5）代词，抄书，宾语前置（弗之怠）\n\n（6）结构助词，的（益慕圣贤之道；盖余之勤且艰若此）\n\n\n\n3\\. 患：\n\n（1）担忧，忧虑，动词 （又患无硕师名人与游）\n\n（2）忧患，名词（无冻馁之患矣）\n\n\n\n4\\. 故：\n\n（1）因此，连词（故余虽愚）\n\n（2）特意，故意，副词（余故道为学之难以告之）\n\n\n\n5\\. 道：\n\n（1）学说，名词（益慕圣贤之道）\n\n（2）说，动词（余故道为学之难以告之）\n\n\n\n6\\. 至：\n\n（1）周到，形容词（色愈恭，礼愈至）\n\n（2）到，动词（至舍，四支僵劲不能动）\n\n\n\n7\\. 质：\n\n（1）询问，动词（援疑质理）\n\n（2）本质，资质，名词（非天质之卑）\n\n\n\n8\\. 色：\n\n（1）脸色（未尝稍降辞色）\n\n（2）表情（或遇其叱咄，色愈恭）\n\n（3）颜色（课外）\n\n\n\n9\\. 而：\n\n（1）表转折：但，却（足肤皲裂而不知）\n\n（2）时间副词后缀，无实意：（久而乃和）\n\n\n\n10\\. 卒\n\n（1）同“猝”。仓促，急速 （行西逾陇卒）\n\n（2）突然 （则亡以应卒）\n\n（3）死\n\n（4）完毕\n\n（5）终于\n\n\n\n11\\. 慕\n\n（1）仰慕（益慕圣贤之道）\n\n（2）羡慕（略无慕艳意）\n\n\n\n12\\. 益\n\n（1）更加，越发（益慕圣贤之道）\n\n（2）增加 （增益其所不能）\n\n（3）好处，益处\n\n\n\n### 特殊句式\n\n（一）倒装句\n\n1\\. 弗之怠（否定句，代词“之”作宾语，动词后置。“之”代笔录的事。“弗怠之”就是“不懈怠抄书这件事”。）\n\n2\\. 每假借于藏书之家（介词（于）\\+名词（家）=介宾作状语是状语后置原来应是每于藏书之家假借）\n\n（二）省略句\n\n1\\. 以是人多以书假（于）余。\n\n2\\. 余则缊袍敝衣处（于）其间。\n\n3\\. 撰长书以（之）为贽。"
+  "appreciation": "这篇赠序意在勉励作者同乡晚生马生勤奋学习，但意思却不直接说出，而是从他的亲身经历和体会中引申而出，婉转含蓄，平易亲切，字里行间充满了一个硕德长者对晚生后辈的殷切期望，读来令人感动。文中叙述作者早年虚心求教和勤苦学习的经历，生动具体地描述了其借书求师之难，饥寒奔走之苦，并与太学生优越的条件加以对比，有力地说明学业能否有所成就，主要在于主观努力，不在天资的高下和条件的优劣，以勉励青年人珍惜良好的读书环境，专心治学。全文结构严谨，详略有致，用对比说理，同时将概括的述说与典型的细节描绘有机结合，情感真切，意蕴深广。",
+  "background": "公元1378年（明洪武十一年），宋濂告老还乡的第二年，应诏从家乡浦江（浙江省浦江县）到应天（今江苏南京）去朝见，同乡晚辈马君则前来拜访，宋濂写下了此篇赠序。",
+  "knowledge": "### 通假字\n\n1\\. 四支僵劲不能动（支：通“肢”，肢体）\n\n2\\. 同舍生皆被绮绣（被：通“披”，穿）\n\n3\\. 与之论辨（辨：通“辩”，议论辩驳。）\n\n\n\n### 词类活用\n\n1\\. 腰白玉之环。（腰：名词作动词，这里指挂在腰间，佩戴。）\n\n2\\. 手自笔录。 （笔：名词作状语，用笔。 手：名词作动词，动手。）\n\n3\\. 戴朱缨宝饰之帽。（宝：名词作状语，用珠宝；朱缨，名词作状语，用红缨）\n\n4\\. 主人日再食。（日：名词作状语，每天。再：这里作数词，两次）\n\n5\\. 不必若余之手录。（手：名词作状语，用手）\n\n6\\. 寓逆旅。（寓：名词作动词，寄住）\n\n7\\. 无鲜肥滋味之享。（鲜肥：形容词作名词，鲜鱼和肥肉）\n\n\n\n### 古今异义\n\n1\\. 余幼时即嗜学\n\n古义：我。\n\n今义：剩下，余下。\n\n\n\n2\\. 走送之。\n\n古义：跑。\n\n今义：行走，走路。\n\n\n\n3\\. 以是人多以书假余\n\n是：古义：因此；今义：判断动词是；\n\n假：古义借；今义与真相对）\n\n\n\n4\\. 益慕圣贤之道\n\n古义：更加。\n\n今义：好处。\n\n\n\n5\\. 尝趋百里外\n\n古义：奔赴。\n\n今义：趋势\n\n\n\n6\\. 门人弟子填其室\n\n古义：挤满。\n\n今义：填满 填充。\n\n\n\n7\\. 未尝稍降辞色\n\n古义：脸色。\n\n今义：颜色。\n\n\n\n8\\. 余立侍左右\n\n古义： 身边。\n\n今义：大约。\n\n\n\n9\\. 或遇其叱咄\n\n古义：有时。\n\n今义：或者。\n\n\n\n10\\. 卒获有所闻\n\n古义：终于。\n\n今义：小兵。\n\n\n\n11\\. 穷冬烈风\n\n古义：深。\n\n今义：贫穷，穷尽。\n\n\n\n12\\. 寓逆旅\n\n古义：迎。\n\n今义：逆向，相反方向\n\n\n\n13\\. 媵人持汤沃灌\n\n古义：热水。\n\n今义：指汤水\n\n\n\n14\\. 日再食\n\n古义：两次。\n\n今义：又。\n\n\n\n15\\. 右备容臭（xiù）\n\n古义：香气。\n\n今义：（chòu）臭气，气味难闻。\n\n\n\n16\\. 以中有足乐者\n\n古义：心中。\n\n今义：表界限\n\n\n\n17\\. 有司业、博士为之师\n\n古义：大儒，博学之士。\n\n今义：硕士后的学位。\n\n\n\n### 同义复词\n\n1\\. 假借 ：借。\n\n2\\. 叩问 ：请教。\n\n3\\. 沃灌：浇洗。\n\n4\\. 叱咄：训斥，呵责。\n\n5\\. 欣悦 ：高兴，快乐。\n\n\n\n### 一词多义\n\n1\\. 以：\n\n（1）连词：相当于“而”，译为而，来（俯身倾耳以请；无从致书以观）\n\n（2）介词：把，用 （以衾拥覆；生以乡人子谒余；以书假余；撰长书以为贽）\n\n（3）连词：因为（以中有足乐者）\n\n（4）表修饰，不译（计日以还）\n\n（5）介词，前者译为因为，后者译为把（以是人多以书假余）\n\n\n\n2\\. 之：\n\n（1）结构助词：的 （每假借于藏书之家）\n\n（2）代词，指书 （走送之）\n\n（3）结构助词，用在主谓之间取消句子独立性（当余之从师也）\n\n（4）无实义 （无鲜肥滋味之享）\n\n（5）代词，抄书，宾语前置（弗之怠）\n\n（6）结构助词，的（益慕圣贤之道；盖余之勤且艰若此）\n\n\n\n3\\. 患：\n\n（1）担忧，忧虑，动词 （又患无硕师名人与游）\n\n（2）忧患，名词（无冻馁之患矣）\n\n\n\n4\\. 故：\n\n（1）因此，连词（故余虽愚）\n\n（2）特意，故意，副词（余故道为学之难以告之）\n\n\n\n5\\. 道：\n\n（1）学说，名词（益慕圣贤之道）\n\n（2）说，动词（余故道为学之难以告之）\n\n\n\n6\\. 至：\n\n（1）周到，形容词（色愈恭，礼愈至）\n\n（2）到，动词（至舍，四支僵劲不能动）\n\n\n\n7\\. 质：\n\n（1）询问，动词（援疑质理）\n\n（2）本质，资质，名词（非天质之卑）\n\n\n\n8\\. 色：\n\n（1）脸色（未尝稍降辞色）\n\n（2）表情（或遇其叱咄，色愈恭）\n\n（3）颜色（课外）\n\n\n\n9\\. 而：\n\n（1）表转折：但，却（足肤皲裂而不知）\n\n（2）时间副词后缀，无实意：（久而乃和）\n\n\n\n10\\. 卒\n\n（1）同“猝”。仓促，急速 （行西逾陇卒）\n\n（2）突然 （则亡以应卒）\n\n（3）死\n\n（4）完毕\n\n（5）终于\n\n\n\n11\\. 慕\n\n（1）仰慕（益慕圣贤之道）\n\n（2）羡慕（略无慕艳意）\n\n\n\n12\\. 益\n\n（1）更加，越发（益慕圣贤之道）\n\n（2）增加 （增益其所不能）\n\n（3）好处，益处\n\n\n\n### 特殊句式\n\n（一）倒装句\n\n1\\. 弗之怠（否定句，代词“之”作宾语，动词后置。“之”代笔录的事。“弗怠之”就是“不懈怠抄书这件事”。）\n\n2\\. 每假借于藏书之家（介词（于）\\+名词（家）=介宾作状语是状语后置原来应是每于藏书之家假借）\n\n（二）省略句\n\n1\\. 以是人多以书假（于）余。\n\n2\\. 余则缊袍敝衣处（于）其间。\n\n3\\. 撰长书以（之）为贽。",
+  "study_tip": "序是一种文体，有书序和赠序之分。赠序，即临别赠言。本文是作者写给同乡后学马生的临别赠言。想一想，作为前辈学人，作者会对后学说些什么？诵读课文，借助注释理解文意，体会作者的良苦用心，从中获得有益的启示。"
 }

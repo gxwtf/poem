@@ -72,7 +72,13 @@
           "translation": {
             "translation": "登上高楼，万里乡愁油然而生，眼前芦苇杨柳丛生，好似江南汀洲。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 13,
+              "end": 14,
+              "note": "水中的小洲。"
+            }
+          ]
         }
       ]
     },
@@ -82,7 +88,13 @@
           "sentence": [
             {
               "char": "溪",
-              "pinyin": "xī"
+              "pinyin": "xī",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "这里指咸阳城南的磻溪。下文的“阁”指城西的慈福寺。"
+                }
+              ]
             },
             {
               "char": "云",
@@ -170,7 +182,13 @@
             },
             {
               "char": "芜",
-              "pinyin": "wú"
+              "pinyin": "wú",
+              "note": [
+                {
+                  "title": "注释",
+                  "content": "丛生的杂草。"
+                }
+              ]
             },
             {
               "char": "秦",
@@ -222,7 +240,7 @@
             }
           ],
           "translation": {
-            "translation": "秦汉宫苑，一片荒凉。"
+            "translation": "秦汉宫苑，一片荒凉.鸟儿落入乱草之中，秋蝉鸣叫枯黄叶间。"
           },
           "notes": []
         }
@@ -298,9 +316,20 @@
             }
           ],
           "translation": {
-            "translation": "鸟儿落入乱草之中，秋蝉鸣叫枯黄叶间。"
+            "translation": "来往的过客不要问从前之事，只有渭水一如既往地向东流。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 1,
+              "note": "这里指作者自己。"
+            },
+            {
+              "start": 4,
+              "end": 6,
+              "note": "指秦、汉灭亡的往事。"
+            }
+          ]
         }
       ]
     }

@@ -1,0 +1,34 @@
+import { Meta } from '@/components/poem-meta';
+import { PoemPreview } from '@/components/poem-preview/poem-preview';
+import previewData from './preview.json';
+import indexData from './index.json';
+import { MemorizeContextProvider } from "@/components/poem-preview/memorize-context";
+import { Tags } from "@/components/tag"
+import { BilibiliVideos } from "@/components/video"
+import { PoemQuoteCard, PoemQuoteCards } from "@/components/poem-quote-card"
+
+<Meta 
+  title="相见欢（金陵城上西楼）"
+  author="朱敦儒"
+  dynasty="宋代"
+/>
+
+<MemorizeContextProvider>
+  <PoemPreview data={{ mode: "paragraph", preview: previewData.preview }} />
+</MemorizeContextProvider>
+
+## 标签
+
+<Tags tags={indexData.tags} type="poem" />
+
+## 学习提示
+
+　　北宋灭亡，改变了许多文人的命运，转变了他们的生活，转换了他们的情思，也使爱国成为南宋时代诗词创作的主旋律。朱敦儒早年过着锦衣玉食的生活，词作柔美婉约。国破家亡的残酷现实警醒了他，加深了他忧国忧民的情怀。这首词上片写景，写夕阳、大地、长江，视野宽广，气魄宏大，苍凉沉郁。残阳仿佛在抗议，长江好像在诉说，大地似乎在哭泣。下片转为抒情，格调也由舒缓变为高亢激越。一个“乱”字，概括了中原沦丧的现实；一个“散”字，描绘了达官显贵狼狈逃散的状态。“几时收”的发问，既是痛切的质疑，也是无望的感叹。最后一句是点睛之笔，词人乞求西风把自己的泪水吹过大江，吹到已成为战争前线的扬州，充满无限悲慨。
+
+## 写作背景
+
+　　靖康之难，汴京沦陷，二帝被俘。朱敦儒仓猝南逃金陵，总算暂时获得了喘息机会。这首词就是他客居金陵，登上金陵城西门城楼所写的。
+
+## 作品赏析
+
+　　这首词上片即写登楼所见，在词人眼前展开的是无边秋色，万里夕阳，悲秋和夕阳迟暮之伤感不免油然而生；下片由写景转到直言国事，表现渴望早日恢复中原的强烈愿望，同时也是对朝廷苟安旦夕、不图恢复的愤慨和抗议。全词由登楼入题，从写景到抒情，表现了词人强烈的亡国之痛和深厚的爱国精神，感人至深。

@@ -1,0 +1,34 @@
+import { Meta } from '@/components/poem-meta';
+import { PoemPreview } from '@/components/poem-preview/poem-preview';
+import previewData from './preview.json';
+import indexData from './index.json';
+import { MemorizeContextProvider } from "@/components/poem-preview/memorize-context";
+import { Tags } from "@/components/tag"
+import { BilibiliVideos } from "@/components/video"
+import { PoemQuoteCard, PoemQuoteCards } from "@/components/poem-quote-card"
+
+<Meta 
+  title="声声慢（寻寻觅觅）"
+  author="李清照"
+  dynasty="宋代"
+/>
+
+<MemorizeContextProvider>
+  <PoemPreview data={{ mode: "paragraph", preview: previewData.preview }} />
+</MemorizeContextProvider>
+
+## 标签
+
+<Tags tags={indexData.tags} type="poem" />
+
+## 学习提示
+
+　　一般认为，豪放和婉约是词的两种典型风格。品读本课的三首宋词，感受其不同的风格特点，体会这些词作是如何表现词人不同的思想情感的。《念奴娇·赤壁怀古》咏古抒怀，雄浑苍凉，境界宏阔，历来被视为豪放词的代表作品。学习时，要仔细体会词作将写景、咏史、抒情融为一体的写法，品味词的声韵美，思考词中寄托的生命感悟与人生态度。《永遇乐·京口北固亭怀古》为词人登高凭眺、怀古伤今之作，豪迈悲壮。词作多用典，学习时要注意理解典故的内涵；结句“凭谁问：廉颇老矣，尚能饭否？”是这首词的主旨，应注意领悟。可以拓展阅读辛弃疾的《菩萨蛮·书江西造口壁》，通过对比理解词人的不同情感。《声声慢》（寻寻觅觅）以朴素清新的口语入词，抒写词人在国破家亡遭受劫难后的忧愁苦闷，通篇写“愁”，徘徊低迷，婉转凄楚。要注意揣摩词人因外物触发的内心波澜，体会词作是如何渲染这种愁绪的。这首词手法独到，起句便用十四个叠字，反复诵读，体会叠字中包孕的情感及其递进层次。与律诗相比，词的声韵、句式、节奏等有着更多的变化，显得更为自由灵活，诵读时注意体会这一点。背诵《念奴娇·赤壁怀古》。
+
+## 写作背景
+
+　　此词是李清照后期的作品，具体写作时间待考。有人认为作于南渡以后，正值金兵入侵，北宋灭亡，丈夫去世，一连串的打击使她尝尽了国破家亡、颠沛流离的苦痛，亡国之恨，丧夫之哀，孀居之苦，凝集心头，无法排遣，于是写下了这首《声声慢》。有人则认为是中年时期所作。
+
+## 作品赏析
+
+　　这首词通过描写残秋所见、所闻、所感，抒发词人因国破家亡、天涯沦落而产生的孤寂落寞、悲凉愁苦的心绪。此词在结构上打破上下片的局限，一气贯注，着意渲染愁情；如泣如诉，感人至深。开头连下十四个叠字，形象地抒写了词人孤独的心情；下文“点点滴滴”又前后照应，表现了她寂寞忧郁的情绪和动荡不安的心境。全词一字一泪，风格深沉凝重、哀婉凄苦，极富艺术感染力；它既是词人内心深处万千愁苦的反映，亦是时代与个人命运交织的悲歌。

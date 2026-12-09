@@ -1,0 +1,34 @@
+import { Meta } from '@/components/poem-meta';
+import { PoemPreview } from '@/components/poem-preview/poem-preview';
+import previewData from './preview.json';
+import indexData from './index.json';
+import { MemorizeContextProvider } from "@/components/poem-preview/memorize-context";
+import { Tags } from "@/components/tag"
+import { BilibiliVideos } from "@/components/video"
+import { PoemQuoteCard, PoemQuoteCards } from "@/components/poem-quote-card"
+
+<Meta 
+  title="秋词（其一）"
+  author="刘禹锡"
+  dynasty="唐代"
+/>
+
+<MemorizeContextProvider>
+  <PoemPreview data={{ mode: "poem", preview: previewData.preview }} />
+</MemorizeContextProvider>
+
+## 标签
+
+<Tags tags={indexData.tags} type="poem" />
+
+## 学习提示
+
+　　悲秋是古诗的常见主题。这首诗一反常态，不写悲秋，而写爱秋，如此明朗刚健的“秋词”，在古典诗歌中是不多见的。诗的前两句，先弃“逢秋悲寂寥”的常情，后立“秋日胜春朝”的新见，气势不凡；后两句直接推出“证据”——“晴空一鹤排云上”的明丽秋景，引出豪迈的诗情。谁能说这不是最完美的“论证”呢？仔细品读，约略能感觉到诗中隐含着诗人因支持变法屡遭贬谪、愈挫愈奋的豪壮情怀。
+
+## 写作背景
+
+　　公元805年（永贞元年），顺宗即位，任用王叔文改革朝政，刘禹锡也参加了这场革新运动。失败被贬。但他这个人求异心理很强，做事都想与众不同，不肯人云亦云。《秋词二首》就是被贬朗州司马时所作。
+
+## 作品赏析
+
+　　《秋词（其一）》是一首七言绝句。这首诗的可贵之处在于诗人对秋天和秋色的感受与众不同，他一反过去文人悲秋的传统，赞颂了秋天的美好与清新舒朗。全诗气势雄浑，意境壮丽，融情、景、理为一体，不仅描写出秋天的生机和素色，也显露出一种奋发高昂的豪情和豁达开阔的胸襟。

@@ -56,7 +56,13 @@
           "translation": {
             "translation": "由南往北走过大庾岭口，一路风雨打湿衣裳。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 0,
+              "end": 4,
+              "note": "指经过梅岭。"
+            }
+          ]
         }
       ]
     },
@@ -90,7 +96,7 @@
             }
           ],
           "translation": {
-            "translation": "想到去南岭时有哪些同伴，回到家乡却身为俘囚。"
+            "translation": "想到去南岭时有哪些同伴？"
           },
           "notes": []
         },
@@ -122,7 +128,7 @@
             }
           ],
           "translation": {
-            "translation": "祖国的河山千年万世永存，城郭只是暂时落入敌手。"
+            "translation": "回到家乡却身为俘囚。"
           },
           "notes": []
         }
@@ -133,12 +139,12 @@
         {
           "sentence": [
             {
-              "char": "山",
-              "pinyin": "shān"
-            },
-            {
               "char": "河",
               "pinyin": "hé"
+            },
+            {
+              "char": "山",
+              "pinyin": "shān"
             },
             {
               "char": "千",
@@ -182,7 +188,7 @@
             }
           ],
           "translation": {
-            "translation": "绝食而死是我真正的意愿，梦中也学伯夷叔齐，吃野菜充饥等死。"
+            "translation": "祖国的河山千年万世永存，城郭只是暂时落入敌手。"
           },
           "notes": []
         }
@@ -193,8 +199,8 @@
         {
           "sentence": [
             {
-              "char": "饿",
-              "pinyin": "è"
+              "char": "饥",
+              "pinyin": "jī"
             },
             {
               "char": "死",
@@ -242,9 +248,15 @@
             }
           ],
           "translation": {
-            "translation": ""
+            "translation": "绝食而死是我真正的意愿，梦中也学伯夷叔齐，吃野菜充饥等死。"
           },
-          "notes": []
+          "notes": [
+            {
+              "start": 9,
+              "end": 10,
+              "note": "周武王伐纣灭商，伯夷、叔齐（商末孤竹国君的两个儿子）不食周粟，逃到首阳山，采薇而食，后来饿死。薇，一种野菜。文天祥到了南安军曾绝食八天。"
+            }
+          ]
         }
       ]
     }
