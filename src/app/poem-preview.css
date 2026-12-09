@@ -93,6 +93,11 @@
     white-space: nowrap;
     user-select: none;
     -webkit-user-select: none;
+    /*
+     * 不用正文字体（宋体/SimSun）：12px 下宋体会把阳平调号（ó）栅格化成
+     * 向下的一撇，看起来像去声（ò）。无衬线字体的拉丁字形更清晰稳定。
+     */
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
 }
 
 /* 禁则单元：字与其后的标点（或开标号与其后的字）不得被拆到两行 */
