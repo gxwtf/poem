@@ -3,78 +3,23 @@ import { PrismaClient } from "@prisma/client";
 import { cookies } from 'next/headers'
 import { getIronSession } from 'iron-session'
 import { SessionData, sessionOptions } from '@/lib/iron'
+import { currentSemester, defaultBooksFor } from '@/lib/perfect-dictation'
 
 const prisma = new PrismaClient();
-
-// 判断当前是上学期还是下学期的函数
-function getCurrentSemester() {
-	const now = new Date();
-	const currentMonth = now.getMonth() + 1; // JavaScript月份从0开始
-	const currentDay = now.getDate();
-
-	// 判断是否在9月1日及以后，或者在次年春节之前
-	if ((currentMonth > 9) || (currentMonth === 9 && currentDay >= 1)) {
-		// 9月1日及以后，是上学期
-		return 'first';
-	} else if (currentMonth <= 2) {
-		// 1-2月，通常在春节前后，视为上学期
-		return 'first';
-	} else {
-		// 3-8月，是下学期
-		return 'second';
-	}
-}
-
-// 根据年级和学期获取对应的tag
-function getGradeTag(grade: number): string | null {
-	// 检查年级是否在有效范围内
-	if (grade < 7 || grade > 12) {
-		return null;
-	}
-
-	const semester = getCurrentSemester();
-
-	switch (grade) {
-		case 7:
-			return semester === 'first' ? '七上' : '七下';
-		case 8:
-			return semester === 'first' ? '八上' : '八下';
-		case 9:
-			return semester === 'first' ? '九上' : '九下';
-		case 10:
-			return semester === 'first' ? '必修上' : '必修下';
-		case 11:
-			return semester === 'first' ? '选必上' : '选必中';
-		case 12:
-			return semester === 'first' ? '选必下' : 'senior'; // 特殊处理：12年级下学期返回全部senior
-		default:
-			return null;
-	}
-}
 
 // 基于年级的推荐算法
 export async function GET(request: NextRequest) {
 	try {
 		const session = await getIronSession<SessionData>(await cookies(), sessionOptions);
-        const { searchParams } = new URL(request.url);
 		const grade = session.grade || 0;
-		let tagFilter: string | null = null;
-		let isSeniorAll = false;
-
-		// 判断年级是否在[7,12]区间内
-		if (typeof grade === 'number' && grade >= 7 && grade <= 12) {
-			tagFilter = getGradeTag(grade);
-			// 特殊处理：12年级下学期
-			if (tagFilter === 'senior') {
-				isSeniorAll = true;
-				tagFilter = null;
-			}
-		}
+		const version = grade >= 7 && grade <= 9 ? 'junior' : 'senior';
+		const defaultBooks = defaultBooksFor(grade, currentSemester(), version);
 
 		// 构建查询条件
-		const poemWhereClause = isSeniorAll
+		// 高三上下学期都覆盖整个高中范围；其余年级按已学册次推荐
+		const poemWhereClause = grade === 12
 			? { version: 'senior' }
-			: (tagFilter ? { tags: { has: tagFilter } } : {});
+			: (defaultBooks ? { tags: { hasSome: defaultBooks } } : {});
 
 		// 首先获取所有符合条件的古诗文
 		const allPoems = await prisma.poem.findMany({
