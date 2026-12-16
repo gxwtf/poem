@@ -1,0 +1,8 @@
+export const metadata = {
+  title: '小游戏 - 广学古诗文',
+  description: '古诗文字词小游戏：消消乐、百词斩与诗词九宫格。',
+}
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>
+}

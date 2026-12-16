@@ -130,9 +130,21 @@ const data = {
         },
         {
             title: "游戏",
-            url: "/gridgame",
+            url: "/games",
             icon: Gamepad2,
             items: [
+                {
+                    title: "游戏大厅",
+                    url: "/games",
+                },
+                {
+                    title: "消消乐",
+                    url: "/games/match",
+                },
+                {
+                    title: "百词斩",
+                    url: "/games/flash",
+                },
                 {
                     title: "诗词九宫格",
                     url: "/gridgame",

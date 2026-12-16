@@ -1,0 +1,344 @@
+// 生成小游戏词卡数据：src/data/games/cards.json
+// 主要来源：本站每篇诗文的 full.json（逐句注释锚点，含拼音）
+// 补充来源：scripts/game-data/example-cards.json（已获授权的示例数据）
+import fs from 'node:fs'
+import path from 'node:path'
+import crypto from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
+const pinyinPkg = require('pinyin')
+const toPinyin = pinyinPkg.default || pinyinPkg.pinyin
+
+// 把拼音变调符号/大小写归一化，只用于校验
+const normalizePinyin = (s) =>
+  String(s || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/ü/g, 'v')
+    .replace(/u:/g, 'v')
+const readingCache = new Map()
+function readingsOf(char) {
+  if (!readingCache.has(char)) {
+    const result = toPinyin(char, { heteronym: true, style: 'normal' })
+    readingCache.set(char, new Set((result[0] || []).map(normalizePinyin)))
+  }
+  return readingCache.get(char)
+}
+function pinyinIsValid(char, py) {
+  return Boolean(py) && readingsOf(char).has(normalizePinyin(py))
+}
+// 诗句里的拼音是否与逐字读音基本吻合（源数据存在少量整段错位）
+function sentencePinyinQuality(sentence) {
+  let total = 0
+  let ok = 0
+  for (const c of sentence.chars || []) {
+    if (HAN_RE.test(c.char) && c.pinyin) {
+      total++
+      if (pinyinIsValid(c.char, c.pinyin)) ok++
+    }
+  }
+  return total === 0 ? 0 : ok / total
+}
+function pinyinForRange(chars, start, end, sentence) {
+  if (!sentence || sentencePinyinQuality(sentence) < 0.8) return ''
+  const py = chars.slice(start, end + 1).map((c) => c.pinyin || '')
+  if (!py.length) return ''
+  for (let i = 0; i < py.length; i++) {
+    const c = chars[start + i]
+    if (!c || !HAN_RE.test(c.char)) continue
+    if (py[i] && !pinyinIsValid(c.char, py[i])) return ''
+  }
+  return py.join(' ').trim()
+}
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const POEM_ROOT = path.join(ROOT, 'src/data/poem')
+const EXAMPLE_FILE = path.join(ROOT, 'scripts/game-data/example-cards.json')
+const OUT_FILE = path.join(ROOT, 'src/data/games/cards.json')
+
+const VERSIONS = ['junior', 'senior']
+const GRADE_ORDER = ['七上', '七下', '八上', '八下', '九上', '九下', '必修上', '必修下', '选必上', '选必中', '选必下']
+const JUNIOR_GRADES = new Set(['七上', '七下', '八上', '八下', '九上', '九下'])
+const GRADE_ALIAS = { 必上: '必修上', 必下: '必修下' }
+const TITLE_ALIAS = {
+  论语: '论语十二章',
+  望洞庭湖赠张丞相: '望洞庭湖上张丞相',
+  归园田居其一: '归园田居',
+}
+const HAN_RE = /^[\p{Script=Han}]+$/u
+const stripHan = (s) => s.replace(/[^\p{Script=Han}]/gu, '')
+const charLen = (s) => [...s].length
+
+// 标题归一：去掉括注和标点，只保留汉字
+function normTitle(title) {
+  return stripHan(
+    String(title || '')
+      .replace(/（[^）]*）/g, '')
+      .replace(/\([^)]*\)/g, '')
+      .replace(/其[一二三四五六七八九十]+$/u, ''),
+  )
+}
+function normGrade(g) {
+  const grade = String(g || '').trim()
+  return GRADE_ALIAS[grade] || grade
+}
+function formatTitle(title) {
+  const t = String(title || '').trim()
+  if (!t) return ''
+  return /^[《〈]/.test(t) ? t : `《${t}》`
+}
+function hashId(prefix, value) {
+  const digest = crypto.createHash('sha1').update(value).digest('hex').slice(0, 12)
+  return `${prefix}-${digest}`
+}
+const dedupeKey = (word, clue, meaning) => `${word}|${stripHan(clue)}|${stripHan(meaning)}`
+
+// ---------- 读取本站诗文 ----------
+const poems = []
+for (const version of VERSIONS) {
+  const dir = path.join(POEM_ROOT, version)
+  for (const title of fs.readdirSync(dir)) {
+    const poemDir = path.join(dir, title)
+    if (!fs.statSync(poemDir).isDirectory()) continue
+    const indexPath = path.join(poemDir, 'index.json')
+    const fullPath = path.join(poemDir, 'full.json')
+    if (!fs.existsSync(indexPath) || !fs.existsSync(fullPath)) continue
+    const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'))
+    const full = JSON.parse(fs.readFileSync(fullPath, 'utf8'))
+    const tags = index.tags || []
+    const grade = normGrade(tags.find((t) => GRADE_ORDER.includes(normGrade(t))))
+    const sentences = []
+    for (const para of full.paragraphs || []) {
+      for (const sen of para.sentences || []) {
+        const chars = sen.content || []
+        sentences.push({
+          text: chars.map((c) => c.char).join(''),
+          chars,
+          notes: sen.notes || [],
+        })
+      }
+    }
+    poems.push({
+      version,
+      title,
+      author: index.author || full.author || '',
+      grade,
+      sentences,
+      index,
+    })
+  }
+}
+const poemByKey = new Map()
+for (const poem of poems) {
+  if (!poem.grade) continue
+  const key = `${poem.version}|${poem.grade}|${normTitle(poem.title)}`
+  if (!poemByKey.has(key)) poemByKey.set(key, poem)
+}
+function findPoem(version, grade, title) {
+  const t = normTitle(title)
+  const aliased = TITLE_ALIAS[t] || t
+  return poemByKey.get(`${version}|${grade}|${t}`) || poemByKey.get(`${version}|${grade}|${aliased}`)
+}
+
+// 从某句的逐字拼音里取某个词的拼音（仅当该句拼音通过校验时）
+function pinyinFor(poem, word, clue) {
+  if (!poem) return ''
+  const w = stripHan(word)
+  const c = stripHan(clue)
+  if (!w) return ''
+  const candidates = []
+  if (c) {
+    for (const sen of poem.sentences) {
+      if (stripHan(sen.text).includes(c)) candidates.push({ sen, offset: stripHan(sen.text).indexOf(c) })
+    }
+  }
+  for (const sen of poem.sentences) candidates.push({ sen, offset: 0 })
+  for (const item of candidates) {
+    const chars = item.sen.chars
+    const plain = []
+    const charIndexes = []
+    chars.forEach((ch, idx) => {
+      if (HAN_RE.test(ch.char)) {
+        plain.push(ch.char)
+        charIndexes.push(idx)
+      }
+    })
+    const joined = plain.join('')
+    const pos = c ? joined.indexOf(c) : -1
+    const startAt = pos >= 0 ? joined.indexOf(w, pos) : joined.indexOf(w)
+    if (startAt < 0) continue
+    const length = [...w].length
+    const startIndex = charIndexes[startAt]
+    const endIndex = charIndexes[startAt + length - 1]
+    return pinyinForRange(chars, startIndex, endIndex, item.sen)
+  }
+  return ''
+}
+
+// 找包含第 start..end 个字符的短句（按标点切分）
+function clauseFor(sentence, start, end) {
+  const chars = sentence.chars
+  const text = sentence.text
+  // 计算字符在原文中的位置
+  const punctSet = new Set("，。！？；：、,.!?;:…—“”‘’《》〈〉（）()【】 \t\n".split(''))
+  let left = start
+  while (left > 0 && !punctSet.has(chars[left - 1].char)) left--
+  let right = end
+  while (right < chars.length - 1 && !punctSet.has(chars[right + 1].char)) right++
+  let clause = chars.slice(left, right + 1).map((c) => c.char).join('')
+  clause = stripHan(clause)
+  if (!clause) clause = stripHan(text)
+  return clause
+}
+
+// ---------- 从本站 full.json 注释生成词卡 ----------
+const ourCards = []
+for (const poem of poems) {
+  if (!poem.grade) continue
+  const version = JUNIOR_GRADES.has(poem.grade) ? 'junior' : 'senior'
+  for (const sen of poem.sentences) {
+    for (const note of sen.notes) {
+      const chars = sen.chars
+      if (!note || typeof note.start !== 'number' || typeof note.end !== 'number') continue
+      let word = chars.slice(note.start, note.end + 1).map((c) => c.char).join('')
+      word = word.trim()
+      const meaning = String(note.content || '').trim()
+      if (!word || !meaning) continue
+      if (!HAN_RE.test(word)) continue
+      if (charLen(word) > 4) continue
+      if (charLen(meaning) < 2 || charLen(meaning) > 45) continue
+      // 筛掉人物生卒年、地名沿革等常识性注释
+      if (/（前?\d{2,4}[—－-]/.test(meaning)) continue
+      if (/^[（(]?前?\d{3,4}/.test(meaning)) continue
+      if (/（\d{3,4}[—－-]/.test(meaning)) continue
+      if (/(古地名|古城名|故址|在今[^，。]{0,8}(省|市|县)|春秋末期|战国时期).*/.test(meaning) && charLen(meaning) > 25) continue
+      if (/^即[^，。]{1,8}[，,].*(字|国人|人，|时期)/.test(meaning)) continue
+      if (/^姓[^，。]+[，,].*(国人|人，|时期)/.test(meaning) && charLen(meaning) > 20) continue
+      if (/^[（(]约?\d{3,4}/.test(meaning)) continue
+      if (/^本名/.test(meaning)) continue
+      if (/^汉武帝|^晋国大夫|^苏轼的弟弟|^名[^，。]{1,4}[，,].*字/.test(meaning)) continue
+      if (/在位|国君/.test(meaning) && charLen(meaning) < 40) continue
+      if (/^公元前\d+/.test(meaning)) continue
+      const clue = clauseFor(sen, note.start, note.end)
+      if (charLen(clue) < 2) continue
+      const py = pinyinForRange(chars, note.start, note.end, sen)
+      ourCards.push({
+        id: hashId('note', `${poem.version}|${poem.grade}|${poem.title}|${word}|${clue}|${meaning}`),
+        word,
+        pinyin: py,
+        clue,
+        meaning,
+        grade: poem.grade,
+        title: poem.title,
+        version,
+      })
+    }
+  }
+}
+
+// ---------- 读取示例数据 ----------
+const exampleRaw = JSON.parse(fs.readFileSync(EXAMPLE_FILE, 'utf8'))
+const exampleCards = []
+const exampleWordKeys = new Set()
+let unmatchedExample = 0
+const unmatchedTitles = new Map()
+for (const raw of exampleRaw) {
+  const source = String(raw.source || '')
+  const m = source.match(/^([^《]+)《(.+)》$/)
+  if (!m) continue
+  const grade = normGrade(m[1].trim())
+  const title = m[2].trim()
+  const version = JUNIOR_GRADES.has(grade) ? 'junior' : 'senior'
+  const poem = findPoem(version, grade, title)
+  let displayTitle = title
+  if (poem) displayTitle = poem.title
+  else {
+    unmatchedExample++
+    unmatchedTitles.set(title, (unmatchedTitles.get(title) || 0) + 1)
+  }
+  const word = String(raw.word || '').trim()
+  const clue = stripHan(String(raw.clue || ''))
+  const meaning = String(raw.meaning || '').trim()
+  if (!word || charLen(clue) < 2 || !meaning) continue
+  const type = String(raw.type || '').trim()
+  const card = {
+    id: hashId('example', `${version}|${grade}|${title}|${word}|${clue}|${meaning}`),
+    word,
+    pinyin: poem ? pinyinFor(poem, word, clue) : '',
+    clue,
+    meaning,
+    type: ['实', '虚', '通', '古', '活', '多'].includes(type) ? type : undefined,
+    grade,
+    title: displayTitle,
+    version,
+  }
+  if (raw.group) card.group = String(raw.group)
+  if (!card.type) delete card.type
+  exampleCards.push(card)
+  exampleWordKeys.add(`${version}|${grade}|${normTitle(title)}|${word}`)
+}
+
+// 示例里同篇同词已有，就不重复添加本站注释卡
+const filteredOurCards = ourCards.filter(
+  (c) => !exampleWordKeys.has(`${c.version}|${c.grade}|${normTitle(c.title)}|${c.word}`),
+)
+
+// ---------- 合并、去重、排序 ----------
+const seen = new Set()
+const cards = []
+for (const card of [...exampleCards, ...filteredOurCards]) {
+  const key = `${card.version}|${card.grade}|${normTitle(card.title)}|${dedupeKey(card.word, card.clue, card.meaning)}`
+  if (seen.has(key)) continue
+  seen.add(key)
+  // 保持字段顺序稳定，去掉空值
+  const clean = {
+    id: card.id,
+    word: card.word,
+    pinyin: card.pinyin || '',
+    clue: card.clue,
+    meaning: card.meaning,
+    type: card.type || '',
+    group: card.group || '',
+    grade: card.grade,
+    title: card.title,
+    version: card.version,
+  }
+  cards.push(clean)
+}
+cards.sort((a, b) => {
+  const va = a.version === 'junior' ? 0 : 1
+  const vb = b.version === 'junior' ? 0 : 1
+  if (va !== vb) return va - vb
+  const ga = GRADE_ORDER.indexOf(a.grade)
+  const gb = GRADE_ORDER.indexOf(b.grade)
+  if (ga !== gb) return ga - gb
+  if (a.title !== b.title) return a.title.localeCompare(b.title, 'zh-Hans-CN')
+  if (a.word !== b.word) return a.word.localeCompare(b.word, 'zh-Hans-CN')
+  return a.id.localeCompare(b.id)
+})
+
+fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true })
+fs.writeFileSync(OUT_FILE, JSON.stringify(cards) + '\n')
+
+const stat = (list) => ({
+  total: list.length,
+  junior: list.filter((c) => c.version === 'junior').length,
+  senior: list.filter((c) => c.version === 'senior').length,
+  withPinyin: list.filter((c) => c.pinyin).length,
+  fromExample: list.filter((c) => c.id.startsWith('example-')).length,
+  fromNotes: list.filter((c) => c.id.startsWith('note-')).length,
+})
+console.log('cards written:', OUT_FILE)
+console.log(stat(cards))
+console.log('example unmatched titles:', [...unmatchedTitles.entries()].sort((a, b) => b[1] - a[1]).slice(0, 20))
+console.log('example unmatched cards:', unmatchedExample)
+const byGrade = {}
+for (const c of cards) byGrade[c.grade] = (byGrade[c.grade] || 0) + 1
+console.log('by grade:', byGrade)
+console.log('sample note cards:')
+for (const c of cards.filter((c) => c.id.startsWith('note-')).slice(0, 18)) {
+  console.log(' ', c.grade, c.title, c.word, c.pinyin, '|', c.clue, '|', c.meaning)
+}

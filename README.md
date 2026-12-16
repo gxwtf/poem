@@ -34,6 +34,7 @@
 - **原始数据**：json 格式的原始数据存储在 scripts/poem-content 文件夹中
 - **数据处理**：使用 ori2full.mjs 脚本将原始数据更新至 src/data 目录中的 full.json
 - **完整更新**：运行 ./run.sh 脚本执行多个数据处理步骤，实现前端渲染数据的完整更新
+- **小游戏词卡**：`scripts/generate-games.mjs` 从 `src/data/poem/**/full.json` 与 `scripts/game-data` 生成 `src/data/games/cards.json`，运行 `pnpm run generate:games`
 
 ## 文档与发布
 
