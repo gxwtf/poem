@@ -63,12 +63,15 @@ export function GradeSelect({
   onChange,
   id = 'game-grade',
   disabled,
+  counts,
 }: {
   version: GameVersion
   value: string
   onChange: (value: string) => void
   id?: string
   disabled?: boolean
+  /** 可选：每个册次的题量，用于在选项里展示并禁用空册次 */
+  counts?: Record<string, number>
 }) {
   return (
     <div className="space-y-2">
@@ -78,10 +81,17 @@ export function GradeSelect({
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">全部册次</SelectItem>
+          <SelectItem value="all">
+            全部册次{counts ? `（${counts.all ?? 0} 题）` : ''}
+          </SelectItem>
           {GRADES[version].map((grade) => (
-            <SelectItem key={grade} value={grade}>
+            <SelectItem
+              key={grade}
+              value={grade}
+              disabled={counts ? (counts[grade] ?? 0) === 0 : undefined}
+            >
               {grade} · {GRADE_NAMES[grade]}
+              {counts ? `（${counts[grade] ?? 0} 题）` : ''}
             </SelectItem>
           ))}
         </SelectContent>

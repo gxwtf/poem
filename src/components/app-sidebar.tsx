@@ -146,6 +146,10 @@ const data = {
                     url: "/games/flash",
                 },
                 {
+                    title: "一词多义",
+                    url: "/games/poly",
+                },
+                {
                     title: "诗词九宫格",
                     url: "/gridgame",
                 },

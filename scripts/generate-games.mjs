@@ -342,3 +342,148 @@ console.log('sample note cards:')
 for (const c of cards.filter((c) => c.id.startsWith('note-')).slice(0, 18)) {
   console.log(' ', c.grade, c.title, c.word, c.pinyin, '|', c.clue, '|', c.meaning)
 }
+
+// ---------- 一词多义：从授权示例的一词多义库生成选择题 ----------
+const POLY_INPUT = path.join(ROOT, 'scripts/game-data/example-poly.json')
+const POLY_OVERRIDES = path.join(ROOT, 'scripts/game-data/example-poly-overrides.json')
+const POLY_OUTPUT = path.join(ROOT, 'src/data/games/poly.json')
+const polyRaw = JSON.parse(fs.readFileSync(POLY_INPUT, 'utf8'))
+const polyOverrides = fs.existsSync(POLY_OVERRIDES)
+  ? JSON.parse(fs.readFileSync(POLY_OVERRIDES, 'utf8')).overrides || {}
+  : {}
+const normalizeSource = (source) =>
+  String(source || '')
+    .trim()
+    .replace(/^必上/, '必修上')
+    .replace(/^必下/, '必修下')
+// 成语释义里的括注比 m 字段更可靠：如“知难而进（知：知道）”
+function explicitIdiomMeaning(ch, definition) {
+  const re = /（([^（）]*?)[：:]([^（）]*?)）/g
+  let match
+  while ((match = re.exec(String(definition || '')))) {
+    if (match[1].includes(ch)) return match[2].trim()
+  }
+  return ''
+}
+const polyQuestions = []
+const polySeen = new Set()
+for (const entry of polyRaw) {
+  const ch = String(entry.ch || '').trim()
+  if (!ch) continue
+  const senses = entry.senses || []
+  const senseIndexByMeaning = new Map(
+    senses.map((sense, index) => [String(sense.meaning || '').trim(), index]),
+  )
+  // 先把成语按“目标字的真实义项”归组，套用人工审核过的 overrides
+  const idiomMap = new Map()
+  senses.forEach((sense, originalIndex) => {
+    for (const idiom of sense.idioms || []) {
+      const w = String(idiom.w || '').trim()
+      if (!w || !w.includes(ch)) continue
+      const override = polyOverrides[`${ch}|${w}`]
+      let senseIndex = originalIndex
+      if (override?.orphan) {
+        senseIndex = -1
+      } else if (override?.moveTo) {
+        const target = senseIndexByMeaning.get(String(override.moveTo).trim())
+        if (target === undefined) {
+          console.warn(`poly override moveTo 未匹配到义项：${ch}|${w} -> ${override.moveTo}`)
+          senseIndex = -1
+        } else {
+          senseIndex = target
+        }
+      }
+      const targetSense = senseIndex >= 0 ? senses[senseIndex] : null
+      const meaning = targetSense
+        ? String(targetSense.meaning || '').trim()
+        : explicitIdiomMeaning(ch, idiom.d) || String(idiom.m || '').trim()
+      const item = {
+        w,
+        d: String(idiom.d || '').trim(),
+        m: meaning,
+        si: senseIndex,
+      }
+      const existing = idiomMap.get(w)
+      if (existing) {
+        if (existing.si !== item.si && existing.si < 0 && item.si >= 0) idiomMap.set(w, item)
+        continue
+      }
+      idiomMap.set(w, item)
+    }
+  })
+  const pool = [...idiomMap.values()]
+  senses.forEach((sense, si) => {
+    for (const context of sense.contexts || []) {
+      const clue = String(context.clue || '').trim()
+      const grade = normGrade(context.grade)
+      if (!clue || !GRADE_ORDER.includes(grade)) continue
+      const version = JUNIOR_GRADES.has(grade) ? 'junior' : 'senior'
+      const overlaps = (w) => w === clue || clue.includes(w) || w.includes(clue)
+      const correctIdioms = pool.filter(
+        (idiom) => idiom.si === si && idiom.w.includes(ch) && !overlaps(idiom.w),
+      )
+      for (const correct of correctIdioms) {
+        const wrongs = pool.filter(
+          (item) =>
+            item.si !== si &&
+            item.w !== correct.w &&
+            !overlaps(item.w) &&
+            stripHan(item.m) !== stripHan(correct.m),
+        )
+        const distractors = []
+        const seenDistractor = new Set()
+        for (const item of wrongs) {
+          if (seenDistractor.has(item.w)) continue
+          seenDistractor.add(item.w)
+          distractors.push({ w: item.w, d: item.d, m: item.m })
+        }
+        const optionCount = distractors.length >= 3 ? 4 : distractors.length >= 2 ? 3 : 0
+        if (!optionCount) continue
+        const options = [
+          { w: correct.w, d: correct.d, m: correct.m },
+          ...distractors.slice(0, optionCount - 1),
+        ]
+        const key = `${ch}|${clue}|${correct.w}`
+        if (polySeen.has(key)) continue
+        polySeen.add(key)
+        polyQuestions.push({
+          id: hashId('poly', key),
+          ch,
+          clue,
+          source: normalizeSource(context.source),
+          grade,
+          version,
+          note: String(context.note || sense.meaning || '').trim(),
+          senseMeaning: String(sense.meaning || '').trim(),
+          answer: { w: correct.w, d: correct.d, m: correct.m },
+          options,
+        })
+      }
+    }
+  })
+}
+polyQuestions.sort((a, b) => {
+  const va = a.version === 'junior' ? 0 : 1
+  const vb = b.version === 'junior' ? 0 : 1
+  if (va !== vb) return va - vb
+  const ga = GRADE_ORDER.indexOf(a.grade)
+  const gb = GRADE_ORDER.indexOf(b.grade)
+  if (ga !== gb) return ga - gb
+  return a.id.localeCompare(b.id)
+})
+fs.writeFileSync(POLY_OUTPUT, JSON.stringify(polyQuestions) + '\n')
+const polyByVersion = { junior: 0, senior: 0 }
+const polyByGrade = {}
+const polyByOptions = {}
+for (const q of polyQuestions) {
+  polyByVersion[q.version]++
+  polyByGrade[q.grade] = (polyByGrade[q.grade] || 0) + 1
+  polyByOptions[q.options.length] = (polyByOptions[q.options.length] || 0) + 1
+}
+console.log('poly written:', POLY_OUTPUT, {
+  total: polyQuestions.length,
+  overrides: Object.keys(polyOverrides).length,
+  byVersion: polyByVersion,
+  byGrade: polyByGrade,
+  byOptions: polyByOptions,
+})
