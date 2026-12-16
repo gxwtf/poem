@@ -398,30 +398,91 @@ function pickContext(
 ): ContextPick | null {
     const forbidden = avoidContext ? [...avoidContext] : []
     const answerParagraph = sentences[index].paragraph
-    const prev = sentences[index - 1]
-    const next = sentences[index + 1]
 
-    const collect = (maxChars: number): ContextPick[] => {
+    const isUsable = (
+        sentence: SentenceInfo | undefined,
+        maxChars: number,
+        respectAvoid: boolean
+    ): sentence is SentenceInfo =>
+        !!sentence &&
+        sentence.body &&
+        sentence.text.length <= maxChars &&
+        !sentence.normalized.includes(targetNormalized) &&
+        (!respectAvoid ||
+            !forbidden.some(
+                (normalized) => normalized.length > 0 && sentence.normalized.includes(normalized)
+            )) &&
+        (!sameParagraphOnly || sentence.paragraph === answerParagraph)
+
+    const collect = (
+        indices: number[],
+        maxChars: number,
+        respectAvoid: boolean
+    ): ContextPick[] => {
         const options: ContextPick[] = []
-        const usable = (sentence: SentenceInfo | undefined): sentence is SentenceInfo =>
-            !!sentence &&
-            sentence.body &&
-            sentence.text.length <= maxChars &&
-            !sentence.normalized.includes(targetNormalized) &&
-            !forbidden.some((normalized) => sentence.normalized.includes(normalized)) &&
-            (!sameParagraphOnly || sentence.paragraph === answerParagraph)
-        if (usable(prev)) options.push({ sentence: prev, position: "before" })
-        if (usable(next)) options.push({ sentence: next, position: "after" })
+        for (const sentenceIndex of indices) {
+            const sentence = sentences[sentenceIndex]
+            if (!isUsable(sentence, maxChars, respectAvoid)) continue
+            options.push({
+                sentence,
+                position: sentenceIndex < index ? "before" : "after",
+            })
+        }
         return options
     }
 
-    let options = collect(CONTEXT_MAX_CHARS)
+    const choose = (options: ContextPick[]): ContextPick | null =>
+        options.length === 0 ? null : options[Math.floor(Math.random() * options.length)]
+
+    const immediate = [index - 1, index + 1].filter(
+        (sentenceIndex) => sentenceIndex >= 0 && sentenceIndex < sentences.length
+    )
+    const others = sentences
+        .map((_, sentenceIndex) => sentenceIndex)
+        .filter((sentenceIndex) => sentenceIndex !== index)
+        .sort((a, b) => Math.abs(a - index) - Math.abs(b - index))
+
+    // 1) 相邻句优先，并尽量避开同组其他题目的答案/原句
+    let options = collect(immediate, CONTEXT_MAX_CHARS, true)
     // 同段相邻句偏长（古文长句常见）时宁可给一句略长的提示，也不跨自然段去借句子
     if (options.length === 0 && sameParagraphOnly) {
-        options = collect(CONTEXT_MAX_CHARS_RELAXED)
+        options = collect(immediate, CONTEXT_MAX_CHARS_RELAXED, true)
+    }
+    if (options.length > 0) return choose(options)
+
+    // 2) 相邻句被同组题目占用（或段落模式下不相邻）时，在可用范围内按距离找下一句
+    options = collect(others, CONTEXT_MAX_CHARS, true)
+    if (options.length === 0 && sameParagraphOnly) {
+        options = collect(others, CONTEXT_MAX_CHARS_RELAXED, true)
+    }
+    if (options.length > 0) {
+        const nearestDistance = Math.abs(sentences.indexOf(options[0].sentence) - index)
+        return choose(
+            options.filter(
+                (option) => Math.abs(sentences.indexOf(option.sentence) - index) === nearestDistance
+            )
+        )
+    }
+
+    // 3) 实在避不开时才允许把同组题目的句子当提示，保证不出现空提示（仍遵守段落限制）
+    options = collect(immediate, CONTEXT_MAX_CHARS, false)
+    if (options.length === 0 && sameParagraphOnly) {
+        options = collect(immediate, CONTEXT_MAX_CHARS_RELAXED, false)
+    }
+    if (options.length === 0) {
+        options = collect(others, CONTEXT_MAX_CHARS, false)
+    }
+    if (options.length === 0 && sameParagraphOnly) {
+        options = collect(others, CONTEXT_MAX_CHARS_RELAXED, false)
     }
     if (options.length === 0) return null
-    return options[Math.floor(Math.random() * options.length)]
+
+    const nearestDistance = Math.abs(sentences.indexOf(options[0].sentence) - index)
+    return choose(
+        options.filter(
+            (option) => Math.abs(sentences.indexOf(option.sentence) - index) === nearestDistance
+        )
+    )
 }
 
 /**
