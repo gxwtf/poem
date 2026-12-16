@@ -21,12 +21,29 @@ import { useDebounce } from "@react-hook/debounce"
 import { useIsMac } from "@/hooks/use-is-mac"
 import Image from "next/image"
 
+interface HighlightRange {
+    start: number
+    end: number
+}
+
+interface ResultHighlights {
+    title?: HighlightRange
+    author?: HighlightRange
+    snippet?: HighlightRange
+}
+
+interface DisplayPart {
+    text: string
+    range?: HighlightRange
+}
+
 interface SearchResult {
     title: string
     version: string
     author: string
     snippet: string
     matchType: 'title' | 'author' | 'content' | 'tags'
+    highlights?: ResultHighlights
 }
 
 interface AuthorSearchResult {
@@ -36,6 +53,11 @@ interface AuthorSearchResult {
     tags: string[]
     matchType: 'name' | 'dynasty' | 'epithet' | 'tags'
     avatar?: string
+    highlights?: {
+        name?: HighlightRange
+        dynasty?: HighlightRange
+        epithet?: HighlightRange
+    }
 }
 
 interface ArticleSearchResult {
@@ -43,6 +65,64 @@ interface ArticleSearchResult {
     author: string
     snippet: string
     matchType: 'title' | 'author' | 'abstract' | 'content'
+    highlights?: ResultHighlights
+}
+
+function buildDisplay(parts: DisplayPart[]): { text: string; ranges: HighlightRange[] } {
+    let offset = 0
+    const ranges: HighlightRange[] = []
+    const textParts: string[] = []
+
+    for (const part of parts) {
+        if (part.range) {
+            ranges.push({
+                start: offset + part.range.start,
+                end: offset + part.range.end,
+            })
+        }
+        textParts.push(part.text)
+        offset += part.text.length
+    }
+
+    return { text: textParts.join(''), ranges }
+}
+
+function renderHighlightedRanges(text: string, ranges: HighlightRange[]): React.ReactNode[] {
+    const clamped = ranges
+        .map((range) => ({
+            start: Math.max(0, Math.min(range.start, text.length)),
+            end: Math.max(0, Math.min(range.end, text.length)),
+        }))
+        .filter((range) => range.end > range.start)
+        .sort((a, b) => a.start - b.start)
+
+    const merged: HighlightRange[] = []
+    for (const range of clamped) {
+        const last = merged[merged.length - 1]
+        if (last && range.start <= last.end) {
+            last.end = Math.max(last.end, range.end)
+        } else {
+            merged.push({ ...range })
+        }
+    }
+
+    const parts: React.ReactNode[] = []
+    let cursor = 0
+    merged.forEach((range, index) => {
+        if (range.start > cursor) {
+            parts.push(<span key={`text-${index}`}>{text.slice(cursor, range.start)}</span>)
+        }
+        parts.push(
+            <span key={`mark-${index}`} className="text-[var(--theme-color)]">
+                {text.slice(range.start, range.end)}
+            </span>
+        )
+        cursor = range.end
+    })
+    if (cursor < text.length) {
+        parts.push(<span key="text-end">{text.slice(cursor)}</span>)
+    }
+    return parts
 }
 
 export function CommandMenu() {
@@ -118,8 +198,19 @@ export function CommandMenu() {
         searchAll()
     }, [searchQuery])
 
-    // HTML 内联高亮函数
-    const HighlightedText = ({ text, query }: { text: string; query: string }) => {
+    // HTML 内联高亮函数：拼音查询用服务端返回的字符范围，中文查询继续按关键词匹配
+    const HighlightedText = ({
+        text,
+        query,
+        ranges,
+    }: {
+        text: string
+        query: string
+        ranges?: HighlightRange[]
+    }) => {
+        if (ranges && ranges.length > 0) {
+            return <span>{renderHighlightedRanges(text, ranges)}</span>
+        }
         if (!query) return <span>{text}</span>
 
         const regex = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')
@@ -145,7 +236,7 @@ export function CommandMenu() {
     return (
         <CommandDialog open={open} onOpenChange={setOpen}>
             <CommandInput
-                placeholder="搜索古诗文、作者、读书课、标签（支持拼音/首字母）..."
+                placeholder="搜索古诗文、作者、读书课、标签..."
                 value={searchValue}
                 onValueChange={setSearchValue}
             />
@@ -163,7 +254,13 @@ export function CommandMenu() {
                                         heading="作者搜索结果"
                                     >
                                         {authorResults.map((result, index) => {
-                                            const displayText = `${result.name}｜${result.dynasty}｜${result.epithet}`
+                                            const display = buildDisplay([
+                                                { text: result.name, range: result.highlights?.name },
+                                                { text: '｜' },
+                                                { text: result.dynasty, range: result.highlights?.dynasty },
+                                                { text: '｜' },
+                                                { text: result.epithet, range: result.highlights?.epithet },
+                                            ])
                                             return (
                                                 <CommandItem
                                                     key={index}
@@ -186,8 +283,9 @@ export function CommandMenu() {
                                                     )}
                                                     <span className="truncate">
                                                         <HighlightedText
-                                                            text={displayText}
+                                                            text={display.text}
                                                             query={searchQuery}
+                                                            ranges={display.ranges}
                                                         />
                                                     </span>
                                                 </CommandItem>
@@ -203,7 +301,18 @@ export function CommandMenu() {
                                         heading="古诗文搜索结果"
                                     >
                                         {searchResults.map((result, index) => {
-                                            const displayText = `${result.title}｜${result.author}` + (result.snippet ? `｜${result.snippet}` : '')
+                                            const parts: DisplayPart[] = [
+                                                { text: result.title, range: result.highlights?.title },
+                                                { text: '｜' },
+                                                { text: result.author, range: result.highlights?.author },
+                                            ]
+                                            if (result.snippet) {
+                                                parts.push(
+                                                    { text: '｜' },
+                                                    { text: result.snippet, range: result.highlights?.snippet }
+                                                )
+                                            }
+                                            const display = buildDisplay(parts)
                                             return (
                                                 <CommandItem
                                                     key={index}
@@ -216,8 +325,9 @@ export function CommandMenu() {
                                                     <Search className="text-[var(--theme-color)] mr-2 h-4 w-4" />
                                                     <span className="truncate">
                                                         <HighlightedText
-                                                            text={displayText}
+                                                            text={display.text}
                                                             query={searchQuery}
+                                                            ranges={display.ranges}
                                                         />
                                                     </span>
                                                 </CommandItem>
@@ -233,7 +343,18 @@ export function CommandMenu() {
                                         heading="读书课搜索结果"
                                     >
                                         {articleResults.map((result, index) => {
-                                            const displayText = `${result.title}｜${result.author}` + (result.snippet ? `｜${result.snippet}` : '')
+                                            const parts: DisplayPart[] = [
+                                                { text: result.title, range: result.highlights?.title },
+                                                { text: '｜' },
+                                                { text: result.author, range: result.highlights?.author },
+                                            ]
+                                            if (result.snippet) {
+                                                parts.push(
+                                                    { text: '｜' },
+                                                    { text: result.snippet, range: result.highlights?.snippet }
+                                                )
+                                            }
+                                            const display = buildDisplay(parts)
                                             return (
                                                 <CommandItem
                                                     key={index}
@@ -246,8 +367,9 @@ export function CommandMenu() {
                                                     <Search className="text-[var(--theme-color)] mr-2 h-4 w-4" />
                                                     <span className="truncate">
                                                         <HighlightedText
-                                                            text={displayText}
+                                                            text={display.text}
                                                             query={searchQuery}
+                                                            ranges={display.ranges}
                                                         />
                                                     </span>
                                                 </CommandItem>

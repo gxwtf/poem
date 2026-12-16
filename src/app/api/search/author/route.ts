@@ -1,9 +1,11 @@
 import { NextRequest } from "next/server"
 import { PrismaClient } from "@prisma/client"
 import {
+	findPinyinHighlight,
 	isPinyinQuery,
 	matchesPinyinText,
 	normalizePinyinText,
+	type TextRange,
 } from "@/lib/pinyin-search"
 
 const prisma = new PrismaClient()
@@ -18,6 +20,11 @@ interface AuthorSearchResult {
 	tags: string[]
 	matchType: MatchType
 	avatar?: string
+	highlights?: {
+		name?: TextRange
+		dynasty?: TextRange
+		epithet?: TextRange
+	}
 }
 
 interface SearchResult {
@@ -27,6 +34,11 @@ interface SearchResult {
 	tags: string[]
 	matchType: MatchType
 	avatar?: string
+	highlights?: {
+		name?: TextRange
+		dynasty?: TextRange
+		epithet?: TextRange
+	}
 }
 
 const MATCH_PRIORITY: Record<MatchType, number> = {
@@ -152,7 +164,8 @@ export async function GET(request: NextRequest) {
 			epithet: author.epithet,
 			tags: author.tags,
 			matchType: author.matchType,
-			avatar: author.avatar
+			avatar: author.avatar,
+			highlights: author.highlights,
 		}))
 
 		return Response.json({ results: formattedResults })
@@ -170,9 +183,12 @@ async function searchAuthorsByPinyin(query: string): Promise<AuthorSearchResult[
 	const results: AuthorSearchResult[] = []
 
 	for (const author of authors) {
-		const nameMatched = matchesPinyinText(author.name, normalizedQuery)
-		const dynastyMatched = matchesPinyinText(author.dynasty, normalizedQuery)
-		const epithetMatched = matchesPinyinText(author.epithet, normalizedQuery)
+		const nameHighlight = findPinyinHighlight(author.name, normalizedQuery) ?? undefined
+		const dynastyHighlight = findPinyinHighlight(author.dynasty, normalizedQuery) ?? undefined
+		const epithetHighlight = findPinyinHighlight(author.epithet, normalizedQuery) ?? undefined
+		const nameMatched = nameHighlight !== undefined
+		const dynastyMatched = dynastyHighlight !== undefined
+		const epithetMatched = epithetHighlight !== undefined
 		const tagsMatched = author.tags.some(tag => matchesPinyinText(tag, normalizedQuery))
 
 		let matchType: MatchType | null = null
@@ -191,6 +207,11 @@ async function searchAuthorsByPinyin(query: string): Promise<AuthorSearchResult[
 			tags: author.tags,
 			matchType,
 			avatar: author.avatar || undefined,
+			highlights: {
+				name: nameHighlight,
+				dynasty: dynastyHighlight,
+				epithet: epithetHighlight,
+			},
 		})
 	}
 

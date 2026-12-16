@@ -2,11 +2,13 @@ import { NextRequest } from "next/server"
 import { PrismaClient } from "@prisma/client"
 import {
     buildPinyinSentences,
-    findPinyinSentence,
+    findPinyinHighlight,
+    findPinyinSentenceMatch,
     isPinyinQuery,
     loadPoemPinyinIndex,
     matchesPinyinText,
     normalizePinyinText,
+    type TextRange,
 } from "@/lib/pinyin-search"
 
 const prisma = new PrismaClient()
@@ -20,6 +22,11 @@ interface PoemSearchResult {
     author: string
     snippet: string
     matchType: MatchType
+    highlights?: {
+        title?: TextRange
+        author?: TextRange
+        snippet?: TextRange
+    }
 }
 
 interface SearchResult {
@@ -28,6 +35,11 @@ interface SearchResult {
     author: string
     snippet: string
     matchType: MatchType
+    highlights?: {
+        title?: TextRange
+        author?: TextRange
+        snippet?: TextRange
+    }
 }
 
 const MATCH_PRIORITY: Record<MatchType, number> = {
@@ -153,7 +165,8 @@ export async function GET(request: NextRequest) {
             version: poem.version,
             author: poem.author,
             snippet: poem.snippet,
-            matchType: poem.matchType
+            matchType: poem.matchType,
+            highlights: poem.highlights,
         }))
 
         return Response.json({ results: formattedResults })
@@ -184,15 +197,20 @@ async function searchPoemsByPinyin(query: string): Promise<PoemSearchResult[]> {
     const results: PoemSearchResult[] = []
 
     for (const poem of poems) {
-        const titleMatched = matchesPinyinText(poem.title, normalizedQuery)
-        const authorMatched = matchesPinyinText(poem.author, normalizedQuery)
+        const titleHighlight = findPinyinHighlight(poem.title, normalizedQuery) ?? undefined
+        const authorHighlight = findPinyinHighlight(poem.author, normalizedQuery) ?? undefined
+        const titleMatched = titleHighlight !== undefined
+        const authorMatched = authorHighlight !== undefined
         const tagsMatched = poem.tags.some(tag => matchesPinyinText(tag, normalizedQuery))
 
         // 正文用 full.json 的逐字拼音；极少数缺 full.json 的篇目用 pinyin 库兜底
         const sentences = pinyinIndex.get(`${poem.version}/${poem.title}`)
             ?? buildPinyinSentences(poem.content)
-        const sentence = findPinyinSentence(sentences, normalizedQuery)
-        const contentMatched = sentence !== null
+        const sentenceMatch = findPinyinSentenceMatch(sentences, normalizedQuery)
+        const contentMatched = sentenceMatch !== null
+        const snippetHighlight = sentenceMatch
+            ? { start: sentenceMatch.start, end: sentenceMatch.end }
+            : undefined
 
         let matchType: MatchType | null = null
         if (titleMatched) matchType = 'title'
@@ -207,8 +225,13 @@ async function searchPoemsByPinyin(query: string): Promise<PoemSearchResult[]> {
             title: poem.title,
             version: poem.version || '',
             author: poem.author || '',
-            snippet: sentence?.text ?? '',
+            snippet: sentenceMatch?.sentence.text ?? '',
             matchType,
+            highlights: {
+                title: titleHighlight,
+                author: authorHighlight,
+                snippet: snippetHighlight,
+            },
         })
     }
 

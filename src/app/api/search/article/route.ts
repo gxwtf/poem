@@ -1,10 +1,11 @@
 import { NextRequest } from "next/server"
 import { PrismaClient } from "@prisma/client"
 import {
-    findPinyinSnippetInText,
+    findPinyinHighlight,
+    findPinyinSnippetMatchInText,
     isPinyinQuery,
-    matchesPinyinText,
     normalizePinyinText,
+    type TextRange,
 } from "@/lib/pinyin-search"
 
 const prisma = new PrismaClient()
@@ -16,6 +17,11 @@ interface SearchResult {
     author: string
     matchType: MatchType
     snippet: string
+    highlights?: {
+        title?: TextRange
+        author?: TextRange
+        snippet?: TextRange
+    }
 }
 
 const MATCH_PRIORITY: Record<MatchType, number> = {
@@ -173,10 +179,14 @@ async function searchArticlesByPinyin(query: string): Promise<SearchResult[]> {
     const results: SearchResult[] = []
 
     for (const article of articles) {
-        const titleMatched = matchesPinyinText(article.title, normalizedQuery)
-        const authorMatched = matchesPinyinText(article.author, normalizedQuery)
-        const contentMatched = matchesPinyinText(article.content, normalizedQuery)
-        const abstractMatched = matchesPinyinText(article.abstract, normalizedQuery)
+        const titleHighlight = findPinyinHighlight(article.title, normalizedQuery) ?? undefined
+        const authorHighlight = findPinyinHighlight(article.author, normalizedQuery) ?? undefined
+        const contentMatch = findPinyinSnippetMatchInText(article.content, normalizedQuery)
+        const abstractMatch = findPinyinSnippetMatchInText(article.abstract, normalizedQuery)
+        const titleMatched = titleHighlight !== undefined
+        const authorMatched = authorHighlight !== undefined
+        const contentMatched = contentMatch !== null
+        const abstractMatched = abstractMatch !== null
 
         let matchType: MatchType | null = null
         if (titleMatched) matchType = 'title'
@@ -187,16 +197,23 @@ async function searchArticlesByPinyin(query: string): Promise<SearchResult[]> {
         if (!matchType) continue
 
         let snippet = ''
+        let snippetHighlight: TextRange | undefined
         if (matchType === 'title') {
             snippet = article.title
+            snippetHighlight = titleHighlight
         } else if (matchType === 'author') {
             snippet = article.author || ''
+            snippetHighlight = authorHighlight
         } else if (matchType === 'content') {
-            snippet = findPinyinSnippetInText(article.content, normalizedQuery)
-                || (article.content || '').slice(0, 50)
+            snippet = contentMatch?.snippet ?? ''
+            snippetHighlight = contentMatch
+                ? { start: contentMatch.start, end: contentMatch.end }
+                : undefined
         } else {
-            snippet = findPinyinSnippetInText(article.abstract, normalizedQuery)
-                || (article.abstract || '').slice(0, 50)
+            snippet = abstractMatch?.snippet ?? ''
+            snippetHighlight = abstractMatch
+                ? { start: abstractMatch.start, end: abstractMatch.end }
+                : undefined
         }
 
         results.push({
@@ -204,6 +221,11 @@ async function searchArticlesByPinyin(query: string): Promise<SearchResult[]> {
             author: article.author || '',
             matchType,
             snippet,
+            highlights: {
+                title: titleHighlight,
+                author: authorHighlight,
+                snippet: snippetHighlight,
+            },
         })
     }
 

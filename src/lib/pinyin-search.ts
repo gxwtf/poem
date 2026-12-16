@@ -14,11 +14,26 @@ import { pinyin } from "pinyin"
 export interface PinyinToken {
     /** 同一个字可能有多读音（标题、作者等由 pinyin 库转换时） */
     syllables: string[]
+    /** 该字在原文中的起始下标（UTF-16），用于高亮 */
+    start: number
+    /** 该字在原文中的结束下标（不含），用于高亮 */
+    end: number
 }
 
 export interface PinyinSentence {
     text: string
     tokens: PinyinToken[]
+}
+
+export interface TextRange {
+    start: number
+    end: number
+}
+
+export interface PinyinSentenceMatch {
+    sentence: PinyinSentence
+    start: number
+    end: number
 }
 
 interface FullChar {
@@ -91,26 +106,55 @@ function uniqueStrings(values: string[]): string[] {
     return Array.from(new Set(values))
 }
 
+function readingsToSyllables(entry: unknown): string[] {
+    const rawReadings = Array.isArray(entry) ? entry : [entry]
+    return uniqueStrings(
+        rawReadings
+            .map((reading) => normalizePinyinText(String(reading)))
+            .filter((reading) => reading.length > 0)
+    )
+}
+
 /**
  * 用 pinyin 库把任意文本转成逐字 token。
  * heteronym 打开后多音字会把所有读音都带上，搜索任意一个读音都能命中。
  */
 export function tokenizePinyinText(text: string): PinyinToken[] {
     if (!text) return []
+    const codePoints = Array.from(text)
     const converted = pinyin(text, {
         style: "normal",
         heteronym: true,
     })
     const tokens: PinyinToken[] = []
-    for (const entry of converted) {
-        const rawReadings = Array.isArray(entry) ? entry : [entry]
-        const syllables = uniqueStrings(
-            rawReadings
-                .map((reading) => normalizePinyinText(String(reading)))
-                .filter((reading) => reading.length > 0)
-        )
+
+    // 正常情况下 pinyin 的输出逐字对应，直接带上字符偏移
+    if (converted.length === codePoints.length) {
+        let offset = 0
+        for (let i = 0; i < codePoints.length; i++) {
+            const char = codePoints[i]
+            const start = offset
+            offset += char.length
+            const syllables = readingsToSyllables(converted[i])
+            if (syllables.length > 0) {
+                tokens.push({ syllables, start, end: offset })
+            }
+        }
+        return tokens
+    }
+
+    // 连续拉丁字母会被合并成一项，长度对不上时逐字转换，保证偏移不串位
+    let offset = 0
+    for (const char of codePoints) {
+        const start = offset
+        offset += char.length
+        const single = pinyin(char, {
+            style: "normal",
+            heteronym: true,
+        })
+        const syllables = uniqueStrings(single.flatMap((entry) => readingsToSyllables(entry)))
         if (syllables.length > 0) {
-            tokens.push({ syllables })
+            tokens.push({ syllables, start, end: offset })
         }
     }
     return tokens
@@ -132,66 +176,74 @@ export function getPinyinTokens(text: string): PinyinToken[] {
 /**
  * 判断归一化后的拼音查询是否能匹配 token 序列。
  *
- * 允许：
+ * 返回匹配到的首尾 token 下标（闭区间），供高亮使用。允许：
  *   - 全拼：chuangqianmingyueguang
  *   - 首字母：cqmyg
  *   - 全拼与首字母混用：chuangqian
  *   - 查询末尾停在一个音节中间（逐字输入时也能出结果）：chuangq
  * 匹配可以从文本任意一个字开始，但不允许从音节中间开始。
  */
-export function matchesPinyinTokens(tokens: PinyinToken[], normalizedQuery: string): boolean {
+function findPinyinTokenMatch(
+    tokens: PinyinToken[],
+    normalizedQuery: string
+): { start: number; end: number } | null {
     const query = normalizedQuery
-    if (!query || tokens.length === 0) return false
+    if (!query || tokens.length === 0) return null
 
     const queryLength = query.length
-    const memo = new Map<number, boolean>()
+    const memo = new Map<number, number | null>()
 
-    const visit = (index: number, position: number): boolean => {
-        if (position === queryLength) return true
-        if (index >= tokens.length) return false
+    const visit = (index: number, position: number): number | null => {
+        if (position === queryLength) return index - 1
+        if (index >= tokens.length) return null
 
         const key = index * (queryLength + 1) + position
-        const cached = memo.get(key)
-        if (cached !== undefined) return cached
+        if (memo.has(key)) return memo.get(key) ?? null
 
         const token = tokens[index]
         const rest = query.slice(position)
-        let matched = false
 
         for (const syllable of token.syllables) {
             if (!syllable) continue
 
             // 完整音节
             if (rest.startsWith(syllable)) {
-                if (visit(index + 1, position + syllable.length)) {
-                    matched = true
-                    break
+                const end = visit(index + 1, position + syllable.length)
+                if (end !== null) {
+                    memo.set(key, end)
+                    return end
                 }
             }
 
             // 查询在音节中间结束（例如只输入了 chu）
             if (syllable.startsWith(rest)) {
-                matched = true
-                break
+                memo.set(key, index)
+                return index
             }
 
             // 首字母
             if (query[position] === syllable[0]) {
-                if (visit(index + 1, position + 1)) {
-                    matched = true
-                    break
+                const end = visit(index + 1, position + 1)
+                if (end !== null) {
+                    memo.set(key, end)
+                    return end
                 }
             }
         }
 
-        memo.set(key, matched)
-        return matched
+        memo.set(key, null)
+        return null
     }
 
     for (let start = 0; start < tokens.length; start++) {
-        if (visit(start, 0)) return true
+        const end = visit(start, 0)
+        if (end !== null) return { start, end }
     }
-    return false
+    return null
+}
+
+export function matchesPinyinTokens(tokens: PinyinToken[], normalizedQuery: string): boolean {
+    return findPinyinTokenMatch(tokens, normalizedQuery) !== null
 }
 
 /** 用 pinyin 库转换文本并判断是否匹配（归一化查询）。 */
@@ -200,17 +252,45 @@ export function matchesPinyinText(text: string | null | undefined, normalizedQue
     return matchesPinyinTokens(getPinyinTokens(text), normalizedQuery)
 }
 
+/** 用 pinyin 库转换文本并返回第一个匹配片段的字符范围。 */
+export function findPinyinHighlight(
+    text: string | null | undefined,
+    normalizedQuery: string
+): TextRange | null {
+    if (!text) return null
+    const tokens = getPinyinTokens(text)
+    const match = findPinyinTokenMatch(tokens, normalizedQuery)
+    if (!match) return null
+    return {
+        start: tokens[match.start].start,
+        end: tokens[match.end].end,
+    }
+}
+
+/** 在已经切好句子的 token 列表里找第一句匹配的，并返回句子和字符范围。 */
+export function findPinyinSentenceMatch(
+    sentences: PinyinSentence[],
+    normalizedQuery: string
+): PinyinSentenceMatch | null {
+    for (const sentence of sentences) {
+        const match = findPinyinTokenMatch(sentence.tokens, normalizedQuery)
+        if (match) {
+            return {
+                sentence,
+                start: sentence.tokens[match.start].start,
+                end: sentence.tokens[match.end].end,
+            }
+        }
+    }
+    return null
+}
+
 /** 在已经切好句子的 token 列表里找第一句匹配的，返回其中文原文。 */
 export function findPinyinSentence(
     sentences: PinyinSentence[],
     normalizedQuery: string
 ): PinyinSentence | null {
-    for (const sentence of sentences) {
-        if (matchesPinyinTokens(sentence.tokens, normalizedQuery)) {
-            return sentence
-        }
-    }
-    return null
+    return findPinyinSentenceMatch(sentences, normalizedQuery)?.sentence ?? null
 }
 
 /** 把正文按数据库里的分隔符（#、/、换行）切成句子并用 pinyin 库兜底转 token。 */
@@ -232,13 +312,26 @@ export function buildPinyinSentences(content: string | null | undefined): Pinyin
 }
 
 /** 通用文本里找第一句匹配拼音的句子（用于读书课摘要/正文兜底）。 */
+export function findPinyinSnippetMatchInText(
+    text: string | null | undefined,
+    normalizedQuery: string
+): { snippet: string; start: number; end: number } | null {
+    if (!text) return null
+    const match = findPinyinSentenceMatch(splitPinyinSentences(text), normalizedQuery)
+    if (!match) return null
+    return {
+        snippet: match.sentence.text,
+        start: match.start,
+        end: match.end,
+    }
+}
+
+/** 通用文本里找第一句匹配拼音的句子（用于读书课摘要/正文兜底）。 */
 export function findPinyinSnippetInText(
     text: string | null | undefined,
     normalizedQuery: string
 ): string {
-    if (!text) return ""
-    const sentence = findPinyinSentence(splitPinyinSentences(text), normalizedQuery)
-    return sentence ? sentence.text : ""
+    return findPinyinSnippetMatchInText(text, normalizedQuery)?.snippet ?? ""
 }
 
 type PoemPinyinIndex = Map<string, PinyinSentence[]>
@@ -247,12 +340,35 @@ let poemPinyinIndexPromise: Promise<PoemPinyinIndex> | null = null
 
 function fullSentenceToPinyinSentence(sentence: FullSentence): PinyinSentence {
     const chars = sentence.content ?? []
-    const text = chars.map((char) => char.char ?? "").join("").trim()
-    const tokens: PinyinToken[] = []
+    let rawText = ""
+    let offset = 0
+    const rawTokens: PinyinToken[] = []
+
     for (const char of chars) {
+        const charText = char.char ?? ""
+        const start = offset
+        offset += charText.length
+        rawText += charText
         const syllable = normalizePinyinText(char.pinyin ?? "")
-        if (syllable) tokens.push({ syllables: [syllable] })
+        if (syllable) {
+            rawTokens.push({ syllables: [syllable], start, end: offset })
+        }
     }
+
+    const text = rawText.trim()
+    if (text === rawText) {
+        return { text, tokens: rawTokens }
+    }
+
+    const leading = rawText.length - rawText.trimStart().length
+    const trimmedEnd = rawText.trimEnd().length
+    const tokens = rawTokens
+        .filter((token) => token.start >= leading && token.end <= trimmedEnd)
+        .map((token) => ({
+            ...token,
+            start: token.start - leading,
+            end: token.end - leading,
+        }))
     return { text, tokens }
 }
 
