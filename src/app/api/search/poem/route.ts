@@ -1,13 +1,40 @@
 import { NextRequest } from "next/server"
 import { PrismaClient } from "@prisma/client"
+import {
+    buildPinyinSentences,
+    findPinyinSentence,
+    isPinyinQuery,
+    loadPoemPinyinIndex,
+    matchesPinyinText,
+    normalizePinyinText,
+} from "@/lib/pinyin-search"
 
 const prisma = new PrismaClient()
 
-interface SearchResult {
+type MatchType = 'title' | 'author' | 'content' | 'tags'
+
+interface PoemSearchResult {
+    id: string
     title: string
+    version: string
     author: string
     snippet: string
-    matchType: 'title' | 'author' | 'content' | 'tags'
+    matchType: MatchType
+}
+
+interface SearchResult {
+    title: string
+    version: string
+    author: string
+    snippet: string
+    matchType: MatchType
+}
+
+const MATCH_PRIORITY: Record<MatchType, number> = {
+    title: 1,
+    author: 2,
+    content: 3,
+    tags: 4,
 }
 
 export async function GET(request: NextRequest) {
@@ -62,44 +89,70 @@ export async function GET(request: NextRequest) {
             take: 10
         })
 
-        // 合并结果并按优先级排序
-        const allResults = [
+        const normalResults: PoemSearchResult[] = [
             ...titleResults.map(poem => ({
-                ...poem,
+                id: poem.id,
+                title: poem.title,
+                version: poem.version || '',
+                author: poem.author || '',
+                snippet: findFirstMatchingSentence(poem.content, query),
                 matchType: 'title' as const,
-                snippet: findFirstMatchingSentence(poem.content, query)
             })),
             ...authorResults.map(poem => ({
-                ...poem,
+                id: poem.id,
+                title: poem.title,
+                version: poem.version || '',
+                author: poem.author || '',
+                snippet: findFirstMatchingSentence(poem.content, query),
                 matchType: 'author' as const,
-                snippet: findFirstMatchingSentence(poem.content, query)
             })),
             ...contentResults.map(poem => ({
-                ...poem,
+                id: poem.id,
+                title: poem.title,
+                version: poem.version || '',
+                author: poem.author || '',
+                snippet: findFirstMatchingSentence(poem.content, query),
                 matchType: 'content' as const,
-                snippet: findFirstMatchingSentence(poem.content, query)
             })),
             ...tagResults.map(poem => ({
-                ...poem,
+                id: poem.id,
+                title: poem.title,
+                version: poem.version || '',
+                author: poem.author || '',
+                snippet: findFirstMatchingSentence(poem.content, query),
                 matchType: 'tags' as const,
-                snippet: findFirstMatchingSentence(poem.content, query)
-            }))
+            })),
         ]
 
-        // 去重并排序（标题 > 作者 > 内容 > 标签）
-        const uniqueResults = Array.from(
-            new Map(allResults.map(item => [item.id, item])).values()
-        ).sort((a, b) => {
-            const priority = { title: 1, author: 2, content: 3, tags: 4 }
-            return priority[a.matchType] - priority[b.matchType]
+        // 纯拉丁字母输入同时按拼音搜索（正文优先使用 full.json 的逐字拼音）
+        const pinyinResults = isPinyinQuery(query)
+            ? await searchPoemsByPinyin(query)
+            : []
+
+        // 按 id 去重，同一首诗保留优先级更高的匹配方式
+        const bestById = new Map<string, PoemSearchResult>()
+        for (const result of [...normalResults, ...pinyinResults]) {
+            const existing = bestById.get(result.id)
+            if (
+                !existing ||
+                MATCH_PRIORITY[result.matchType] < MATCH_PRIORITY[existing.matchType] ||
+                (MATCH_PRIORITY[result.matchType] === MATCH_PRIORITY[existing.matchType] &&
+                    !existing.snippet && Boolean(result.snippet))
+            ) {
+                bestById.set(result.id, result)
+            }
+        }
+
+        const uniqueResults = Array.from(bestById.values()).sort((a, b) => {
+            return MATCH_PRIORITY[a.matchType] - MATCH_PRIORITY[b.matchType]
         })
 
         // 格式化结果
-        const formattedResults: SearchResult[] = uniqueResults.map(poem => ({
+        const formattedResults: SearchResult[] = uniqueResults.slice(0, 40).map(poem => ({
             title: poem.title,
-            version: poem.version || '',
-            author: poem.author || '',
-            snippet: poem.snippet || '',
+            version: poem.version,
+            author: poem.author,
+            snippet: poem.snippet,
             matchType: poem.matchType
         }))
 
@@ -108,6 +161,58 @@ export async function GET(request: NextRequest) {
         console.error('Search error:', error)
         return Response.json({ error: '搜索失败' }, { status: 500 })
     }
+}
+
+async function searchPoemsByPinyin(query: string): Promise<PoemSearchResult[]> {
+    const normalizedQuery = normalizePinyinText(query)
+    if (normalizedQuery.length < 2) return []
+
+    const [poems, pinyinIndex] = await Promise.all([
+        prisma.poem.findMany({
+            select: {
+                id: true,
+                title: true,
+                version: true,
+                author: true,
+                tags: true,
+                content: true,
+            }
+        }),
+        loadPoemPinyinIndex(),
+    ])
+
+    const results: PoemSearchResult[] = []
+
+    for (const poem of poems) {
+        const titleMatched = matchesPinyinText(poem.title, normalizedQuery)
+        const authorMatched = matchesPinyinText(poem.author, normalizedQuery)
+        const tagsMatched = poem.tags.some(tag => matchesPinyinText(tag, normalizedQuery))
+
+        // 正文用 full.json 的逐字拼音；极少数缺 full.json 的篇目用 pinyin 库兜底
+        const sentences = pinyinIndex.get(`${poem.version}/${poem.title}`)
+            ?? buildPinyinSentences(poem.content)
+        const sentence = findPinyinSentence(sentences, normalizedQuery)
+        const contentMatched = sentence !== null
+
+        let matchType: MatchType | null = null
+        if (titleMatched) matchType = 'title'
+        else if (authorMatched) matchType = 'author'
+        else if (contentMatched) matchType = 'content'
+        else if (tagsMatched) matchType = 'tags'
+
+        if (!matchType) continue
+
+        results.push({
+            id: poem.id,
+            title: poem.title,
+            version: poem.version || '',
+            author: poem.author || '',
+            snippet: sentence?.text ?? '',
+            matchType,
+        })
+    }
+
+    return results
 }
 
 // 查找第一个包含搜索词的句子

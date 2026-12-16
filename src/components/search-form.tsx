@@ -34,7 +34,7 @@ export function SearchForm({ ...props }: React.ComponentProps<"form">) {
 					</Label>
 					<SidebarInput
 						id="search"
-						placeholder="搜索古诗文、作者..."
+						placeholder="搜索古诗文、作者（支持拼音/首字母）..."
 						className="h-8 pl-7 lg:pr-20 cursor-pointer hover:bg-accent/100 focus:border-input focus:ring-0 focus-visible:border-input focus-visible:ring-0"
 						onClick={handleClick}
 						readOnly

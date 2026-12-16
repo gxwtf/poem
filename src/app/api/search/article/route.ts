@@ -1,13 +1,28 @@
 import { NextRequest } from "next/server"
 import { PrismaClient } from "@prisma/client"
+import {
+    findPinyinSnippetInText,
+    isPinyinQuery,
+    matchesPinyinText,
+    normalizePinyinText,
+} from "@/lib/pinyin-search"
 
 const prisma = new PrismaClient()
+
+type MatchType = 'title' | 'author' | 'abstract' | 'content'
 
 interface SearchResult {
     title: string
     author: string
-    matchType: 'title' | 'author' | 'abstract' | 'content'
+    matchType: MatchType
     snippet: string
+}
+
+const MATCH_PRIORITY: Record<MatchType, number> = {
+    title: 1,
+    author: 2,
+    content: 3,
+    abstract: 4,
 }
 
 // 智能片段提取函数 - 找到关键词第一个出现位置，从前面的标点符号开始截取指定长度的字符
@@ -66,7 +81,7 @@ export async function GET(request: NextRequest) {
 
         // 确定匹配类型并排序
         const formattedResults: SearchResult[] = results.map(article => {
-            let matchType: 'title' | 'author' | 'abstract' | 'content' = 'content'
+            let matchType: MatchType = 'content'
             let snippet = ''
 
             if (article.title.toLowerCase().includes(query.toLowerCase())) {
@@ -96,7 +111,7 @@ export async function GET(request: NextRequest) {
             // 内容匹配优先级处理：如果同时匹配到内容和摘要，优先返回内容snippet
             const contentMatch = article.content?.toLowerCase().includes(query.toLowerCase())
             const abstractMatch = article.abstract?.toLowerCase().includes(query.toLowerCase())
-            
+
             if (contentMatch && abstractMatch) {
                 // 同时匹配到内容和摘要，优先返回内容snippet
                 const contentSnippet = extractContextSnippet(article.content || '', query, 50)
@@ -116,15 +131,81 @@ export async function GET(request: NextRequest) {
 
         .filter((result): result is SearchResult => result !== null)
 
-        // 按优先级排序（标题 > 作者 > 内容 > 摘要）
-        formattedResults.sort((a, b) => {
-            const priority = { title: 1, author: 2, content: 3, abstract: 4 }
-            return priority[a.matchType] - priority[b.matchType]
+        const pinyinResults = isPinyinQuery(query)
+            ? await searchArticlesByPinyin(query)
+            : []
+
+        const bestByTitle = new Map<string, SearchResult>()
+        for (const result of [...formattedResults, ...pinyinResults]) {
+            const existing = bestByTitle.get(result.title)
+            if (
+                !existing ||
+                MATCH_PRIORITY[result.matchType] < MATCH_PRIORITY[existing.matchType]
+            ) {
+                bestByTitle.set(result.title, result)
+            }
+        }
+
+        const uniqueResults = Array.from(bestByTitle.values()).sort((a, b) => {
+            return MATCH_PRIORITY[a.matchType] - MATCH_PRIORITY[b.matchType]
         })
 
-        return Response.json({ results: formattedResults })
+        return Response.json({ results: uniqueResults.slice(0, 20) })
     } catch (error) {
         console.error('Article search error:', error)
         return Response.json({ error: '读书课搜索失败' }, { status: 500 })
     }
+}
+
+async function searchArticlesByPinyin(query: string): Promise<SearchResult[]> {
+    const normalizedQuery = normalizePinyinText(query)
+    if (normalizedQuery.length < 2) return []
+
+    const articles = await prisma.article.findMany({
+        select: {
+            title: true,
+            author: true,
+            abstract: true,
+            content: true,
+        }
+    })
+
+    const results: SearchResult[] = []
+
+    for (const article of articles) {
+        const titleMatched = matchesPinyinText(article.title, normalizedQuery)
+        const authorMatched = matchesPinyinText(article.author, normalizedQuery)
+        const contentMatched = matchesPinyinText(article.content, normalizedQuery)
+        const abstractMatched = matchesPinyinText(article.abstract, normalizedQuery)
+
+        let matchType: MatchType | null = null
+        if (titleMatched) matchType = 'title'
+        else if (authorMatched) matchType = 'author'
+        else if (contentMatched) matchType = 'content'
+        else if (abstractMatched) matchType = 'abstract'
+
+        if (!matchType) continue
+
+        let snippet = ''
+        if (matchType === 'title') {
+            snippet = article.title
+        } else if (matchType === 'author') {
+            snippet = article.author || ''
+        } else if (matchType === 'content') {
+            snippet = findPinyinSnippetInText(article.content, normalizedQuery)
+                || (article.content || '').slice(0, 50)
+        } else {
+            snippet = findPinyinSnippetInText(article.abstract, normalizedQuery)
+                || (article.abstract || '').slice(0, 50)
+        }
+
+        results.push({
+            title: article.title,
+            author: article.author || '',
+            matchType,
+            snippet,
+        })
+    }
+
+    return results
 }

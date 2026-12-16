@@ -145,7 +145,7 @@ export function CommandMenu() {
     return (
         <CommandDialog open={open} onOpenChange={setOpen}>
             <CommandInput
-                placeholder="搜索古诗文、作者、读书课、标签..."
+                placeholder="搜索古诗文、作者、读书课、标签（支持拼音/首字母）..."
                 value={searchValue}
                 onValueChange={setSearchValue}
             />

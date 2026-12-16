@@ -1,15 +1,39 @@
 import { NextRequest } from "next/server"
 import { PrismaClient } from "@prisma/client"
+import {
+	isPinyinQuery,
+	matchesPinyinText,
+	normalizePinyinText,
+} from "@/lib/pinyin-search"
 
 const prisma = new PrismaClient()
+
+type MatchType = 'name' | 'dynasty' | 'epithet' | 'tags'
+
+interface AuthorSearchResult {
+	id: string
+	name: string
+	dynasty: string
+	epithet: string
+	tags: string[]
+	matchType: MatchType
+	avatar?: string
+}
 
 interface SearchResult {
 	name: string
 	dynasty: string
 	epithet: string
 	tags: string[]
-	matchType: 'name' | 'dynasty' | 'epithet' | 'tags'
+	matchType: MatchType
 	avatar?: string
+}
+
+const MATCH_PRIORITY: Record<MatchType, number> = {
+	name: 1,
+	dynasty: 2,
+	epithet: 3,
+	tags: 4,
 }
 
 export async function GET(request: NextRequest) {
@@ -64,42 +88,71 @@ export async function GET(request: NextRequest) {
 			take: 10
 		})
 
-		// 合并结果并按优先级排序
-		const allResults = [
+		const normalResults: AuthorSearchResult[] = [
 			...nameResults.map(author => ({
-				...author,
-				matchType: 'name' as const
+				id: author.id,
+				name: author.name,
+				dynasty: author.dynasty || '',
+				epithet: author.epithet || '',
+				tags: author.tags,
+				matchType: 'name' as const,
+				avatar: author.avatar || undefined,
 			})),
 			...dynastyResults.map(author => ({
-				...author,
-				matchType: 'dynasty' as const
+				id: author.id,
+				name: author.name,
+				dynasty: author.dynasty || '',
+				epithet: author.epithet || '',
+				tags: author.tags,
+				matchType: 'dynasty' as const,
+				avatar: author.avatar || undefined,
 			})),
 			...epithetResults.map(author => ({
-				...author,
-				matchType: 'epithet' as const
+				id: author.id,
+				name: author.name,
+				dynasty: author.dynasty || '',
+				epithet: author.epithet || '',
+				tags: author.tags,
+				matchType: 'epithet' as const,
+				avatar: author.avatar || undefined,
 			})),
 			...tagResults.map(author => ({
-				...author,
-				matchType: 'tags' as const
-			}))
+				id: author.id,
+				name: author.name,
+				dynasty: author.dynasty || '',
+				epithet: author.epithet || '',
+				tags: author.tags,
+				matchType: 'tags' as const,
+				avatar: author.avatar || undefined,
+			})),
 		]
 
-		// 去重并排序（名称 > 朝代 > 称号 > 标签）
-		const uniqueResults = Array.from(
-			new Map(allResults.map(item => [item.id, item])).values()
-		).sort((a, b) => {
-			const priority = { name: 1, dynasty: 2, epithet: 3, tags: 4 }
-			return priority[a.matchType] - priority[b.matchType]
+		const pinyinResults = isPinyinQuery(query)
+			? await searchAuthorsByPinyin(query)
+			: []
+
+		const bestById = new Map<string, AuthorSearchResult>()
+		for (const result of [...normalResults, ...pinyinResults]) {
+			const existing = bestById.get(result.id)
+			if (
+				!existing ||
+				MATCH_PRIORITY[result.matchType] < MATCH_PRIORITY[existing.matchType]
+			) {
+				bestById.set(result.id, result)
+			}
+		}
+
+		const uniqueResults = Array.from(bestById.values()).sort((a, b) => {
+			return MATCH_PRIORITY[a.matchType] - MATCH_PRIORITY[b.matchType]
 		})
 
-		// 格式化结果
-		const formattedResults: SearchResult[] = uniqueResults.map(author => ({
+		const formattedResults: SearchResult[] = uniqueResults.slice(0, 40).map(author => ({
 			name: author.name,
-			dynasty: author.dynasty || '',
-			epithet: author.epithet || '',
+			dynasty: author.dynasty,
+			epithet: author.epithet,
 			tags: author.tags,
 			matchType: author.matchType,
-			avatar: author.avatar || undefined // 添加头像字段
+			avatar: author.avatar
 		}))
 
 		return Response.json({ results: formattedResults })
@@ -107,4 +160,39 @@ export async function GET(request: NextRequest) {
 		console.error('Author search error:', error)
 		return Response.json({ error: '作者搜索失败' }, { status: 500 })
 	}
+}
+
+async function searchAuthorsByPinyin(query: string): Promise<AuthorSearchResult[]> {
+	const normalizedQuery = normalizePinyinText(query)
+	if (normalizedQuery.length < 2) return []
+
+	const authors = await prisma.author.findMany()
+	const results: AuthorSearchResult[] = []
+
+	for (const author of authors) {
+		const nameMatched = matchesPinyinText(author.name, normalizedQuery)
+		const dynastyMatched = matchesPinyinText(author.dynasty, normalizedQuery)
+		const epithetMatched = matchesPinyinText(author.epithet, normalizedQuery)
+		const tagsMatched = author.tags.some(tag => matchesPinyinText(tag, normalizedQuery))
+
+		let matchType: MatchType | null = null
+		if (nameMatched) matchType = 'name'
+		else if (dynastyMatched) matchType = 'dynasty'
+		else if (epithetMatched) matchType = 'epithet'
+		else if (tagsMatched) matchType = 'tags'
+
+		if (!matchType) continue
+
+		results.push({
+			id: author.id,
+			name: author.name,
+			dynasty: author.dynasty || '',
+			epithet: author.epithet || '',
+			tags: author.tags,
+			matchType,
+			avatar: author.avatar || undefined,
+		})
+	}
+
+	return results
 }
