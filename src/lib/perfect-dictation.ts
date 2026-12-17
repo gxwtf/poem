@@ -89,6 +89,9 @@ export function clampDailyCount(value: number): number {
 }
 
 export function gradeLabel(grade: number | null | undefined): string | null {
+    if (grade === 7) return "初一"
+    if (grade === 8) return "初二"
+    if (grade === 9) return "初三"
     if (grade === 10) return "高一"
     if (grade === 11) return "高二"
     if (grade === 12) return "高三"

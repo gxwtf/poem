@@ -7,6 +7,7 @@ import {
     getHomeState,
     updateSettings,
 } from "@/lib/perfect-dictation-service"
+import { booksForVersion } from "@/lib/perfect-dictation"
 
 interface Auth {
     session: IronSession<SessionData>
@@ -62,7 +63,11 @@ export async function PATCH(request: NextRequest) {
         )
         // 设置变更 = 重新出题，清除未完成的草稿，避免在新设置下继续旧题目
         await deleteDraft(auth.userId)
-        return NextResponse.json({ settings })
+        // 共享数据里可能还存着另一个学段的册次，只返回当前学段的
+        const allowed = booksForVersion(auth.version)
+        return NextResponse.json({
+            settings: { ...settings, books: settings.books.filter((book) => allowed.includes(book)) },
+        })
     } catch (error) {
         console.error("Error updating perfect dictation settings:", error)
         return NextResponse.json({ error: "保存设置失败" }, { status: 500 })

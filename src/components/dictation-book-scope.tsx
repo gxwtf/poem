@@ -13,6 +13,8 @@ export interface BookScopePickerProps {
     value: string[]
     onChange: (next: string[]) => void
     disabled?: boolean
+    /** 游戏里的册次选择不显示篇数，默认仍显示 */
+    showCounts?: boolean
 }
 
 /** 按 scope.books 的顺序排列册次，scope 里没有的（理论上不会出现）排在最后 */
@@ -63,6 +65,7 @@ export function BookScopePicker({
     value,
     onChange,
     disabled = false,
+    showCounts = true,
 }: BookScopePickerProps) {
     const allKeys = scope.books.map((book) => book.key)
     const usingDefault = value.length === 0
@@ -142,7 +145,9 @@ export function BookScopePicker({
                         >
                             {selected && <Check className="size-3 shrink-0 text-[var(--theme-color)]" />}
                             <span>{book.key}</span>
-                            <span className="text-muted-foreground">· {book.count} 篇</span>
+                            {showCounts && (
+                                <span className="text-muted-foreground">· {book.count} 篇</span>
+                            )}
                         </button>
                     )
                 })}

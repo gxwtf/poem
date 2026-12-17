@@ -432,6 +432,9 @@ export function PerfectDictation() {
                                     onChange={setDraftBooks}
                                     disabled={savingSettings}
                                 />
+                                <p className="mt-2 text-xs text-muted-foreground">
+                                    册次与游戏中心、首页推荐共用。
+                                </p>
                             </div>
                         )}
 

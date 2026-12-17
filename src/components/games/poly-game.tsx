@@ -3,31 +3,23 @@
 import Link from 'next/link'
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Loader2,
   NotebookPen,
-  Play,
   RefreshCw,
   Sparkles,
   Timer,
   Trophy,
-  Users,
   XCircle,
 } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { useVersion } from '@/components/version-provider'
+import useSession from '@/lib/use-session'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import {
   Dialog,
   DialogContent,
@@ -36,17 +28,19 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 import { accuracy, formatDuration, shuffle } from '@/lib/games'
 import { preparePolyQuestion, type PolyQuestion } from '@/lib/poly'
-import { GradeSelect, Meter, PlayerTag, Segmented, StatChip } from './game-ui'
+import { buildGameBookScope, isBookInScope, loadGameSettings, type PolySettings } from '@/lib/game-settings'
+import { useBookScope } from './use-book-scope'
+import { GameScopeControl } from './game-scope-control'
+import { Meter, PlayerTag, StatChip } from './game-ui'
 import { PolyWrongBookDialog } from './poly-wrong-book-dialog'
 import { usePolyQuestions } from './use-poly-questions'
 import { usePolyWrongBook } from './use-poly-wrong-book'
 
 type Mode = 'solo' | 'duel'
-type Phase = 'setup' | 'playing' | 'finished'
+type Phase = 'loading' | 'playing' | 'finished'
 
 interface PolyPlayer {
   id: number
@@ -62,18 +56,6 @@ interface PolyPlayer {
   startedAt: number
   finishedAt: number | null
 }
-
-const MODE_OPTIONS: { value: Mode; label: string }[] = [
-  { value: 'solo', label: '单人练习' },
-  { value: 'duel', label: '双人同屏' },
-]
-
-const COUNT_OPTIONS = [
-  { value: '5', label: '5 题' },
-  { value: '10', label: '10 题' },
-  { value: '15', label: '15 题' },
-  { value: '20', label: '20 题' },
-]
 
 function createPlayer(
   id: number,
@@ -143,25 +125,25 @@ function HighlightChar({ text, char }: { text: string; char: string }) {
 
 export function PolyGame() {
   const { version } = useVersion()
+  const { session, isLoading: sessionLoading } = useSession()
+  const bookScope = useBookScope(version)
+  const sharedBooks = bookScope.books ?? []
+  const bookScopeLoading = bookScope.isLoading
   const { questions, error } = usePolyQuestions(version)
   const wrongBook = usePolyWrongBook()
   const addWrong = wrongBook.add
 
-  const [phase, setPhase] = useState<Phase>('setup')
+  const [phase, setPhase] = useState<Phase>('loading')
   const [resultOpen, setResultOpen] = useState(false)
   const [wrongOpen, setWrongOpen] = useState(false)
   const [mode, setMode] = useState<Mode>('solo')
-  const [grade, setGrade] = useState('all')
   const [questionCount, setQuestionCount] = useState('10')
   const [players, setPlayers] = useState<PolyPlayer[]>([])
   const [now, setNow] = useState(0)
   const [practiceQuestions, setPracticeQuestions] = useState<PolyQuestion[] | null>(null)
 
   const advanceTimers = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map())
-
-  useEffect(() => {
-    setGrade('all')
-  }, [version])
+  const autoStarted = useRef(false)
 
   useEffect(() => {
     return () => {
@@ -185,38 +167,21 @@ export function PolyGame() {
     }
   }, [phase, players])
 
-  const allQuestions = useMemo(() => questions ?? [], [questions])
-  const pool = useMemo(
-    () => allQuestions.filter((question) => grade === 'all' || question.grade === grade),
-    [allQuestions, grade],
-  )
-  const gradeCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: allQuestions.length }
-    for (const question of allQuestions) {
-      counts[question.grade] = (counts[question.grade] || 0) + 1
-    }
-    return counts
-  }, [allQuestions])
-
   function clearAdvanceTimers() {
     advanceTimers.current.forEach((timer) => clearTimeout(timer))
     advanceTimers.current.clear()
   }
 
-  function backToSetup() {
-    clearAdvanceTimers()
-    setPhase('setup')
-    setResultOpen(false)
-    setPlayers([])
-    setPracticeQuestions(null)
-  }
-
-  function startGame(override?: PolyQuestion[]) {
-    const count = Number(questionCount) || 10
-    const source = shuffle(override ?? pool).slice(0, count)
+  function beginGame(settings: PolySettings, override?: PolyQuestion[]) {
+    const scope = buildGameBookScope(version, session.grade, sharedBooks)
+    const sourcePool = (questions ?? []).filter(
+      (question) => question.version === version && isBookInScope(scope, question.grade),
+    )
+    const count = settings.count || 10
+    const source = shuffle(override ?? sourcePool).slice(0, count)
     if (source.length === 0) {
-      toast.error('当前范围没有题目，请换个册次试试')
-      return
+      toast.error('当前范围没有题目，请返回游戏中心调整范围')
+      return false
     }
     if (!override && source.length < count) {
       toast.info(`本范围共 ${source.length} 道题，已按实际题量出题`)
@@ -224,19 +189,43 @@ export function PolyGame() {
     const prepared = source.map(preparePolyQuestion)
     const startedAt = Date.now()
     const nextPlayers =
-      mode === 'duel'
+      settings.mode === 'duel'
         ? [
             createPlayer(0, '甲', prepared, startedAt),
             createPlayer(1, '乙', prepared, startedAt),
           ]
         : [createPlayer(0, '', prepared, startedAt)]
     clearAdvanceTimers()
+    setMode(settings.mode)
+    setQuestionCount(String(settings.count))
     setPracticeQuestions(override ?? null)
     setPlayers(nextPlayers)
     setNow(startedAt)
     setResultOpen(false)
     setPhase('playing')
+    return true
   }
+
+  function startGame(override?: PolyQuestion[]) {
+    void beginGame(
+      {
+        mode,
+        count: Number(questionCount) || 10,
+      },
+      override,
+    )
+  }
+
+  useEffect(() => {
+    if (autoStarted.current) return
+    if (phase !== 'loading' || !questions || error || sessionLoading || bookScopeLoading) return
+    autoStarted.current = true
+    const saved = loadGameSettings().poly
+    void beginGame({
+      mode: saved.mode,
+      count: saved.count,
+    })
+  }, [phase, questions, error, version, sessionLoading, session.grade, bookScopeLoading])
 
   const advancePlayer = useCallback((playerId: number) => {
     const pending = advanceTimers.current.get(playerId)
@@ -336,11 +325,9 @@ export function PolyGame() {
   )
 
   const subtitle =
-    phase === 'setup'
-      ? '给出一句课内原文，选出加点字意思相同的成语。'
-      : mode === 'duel'
-        ? '两位同学同屏作答：先比正确率，再比用时（含罚时）。'
-        : '读句子，判断加点字的意思，再在成语里找同一个义项。'
+    mode === 'duel'
+      ? '两位同学同屏作答：先比正确率，再比用时（含罚时）。'
+      : '读句子，判断加点字的意思，再在成语里找同一个义项。'
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-4">
@@ -353,107 +340,43 @@ export function PolyGame() {
             </Badge>
           </div>
           <p className="text-sm text-muted-foreground">{subtitle}</p>
+          <GameScopeControl />
         </div>
         <div className="flex items-center gap-2">
-          {phase !== 'setup' ? (
-            <Button variant="outline" size="sm" onClick={backToSetup}>
-              <ArrowLeft />
-              返回设置
-            </Button>
-          ) : null}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setWrongOpen(true)}
+            disabled={wrongBook.items.length === 0}
+          >
+            <NotebookPen />
+            错题本
+            {wrongBook.items.length > 0 ? `（${wrongBook.items.length}）` : ''}
+          </Button>
           <Button asChild variant="ghost" size="sm">
-            <Link href="/games">全部游戏</Link>
+            <Link href="/games">游戏中心</Link>
           </Button>
         </div>
       </div>
 
-      {phase === 'setup' ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Sparkles className="size-5 text-brand" />
-              开局设置
-            </CardTitle>
-            <CardDescription>题目来自统编教材课内原句与常见成语。</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <GradeSelect
-                version={version}
-                value={grade}
-                onChange={setGrade}
-                disabled={!questions}
-                counts={gradeCounts}
-              />
-              <div className="space-y-2">
-                <Label>题量</Label>
-                <Segmented
-                  value={questionCount}
-                  onChange={setQuestionCount}
-                  options={COUNT_OPTIONS}
-                  ariaLabel="题量"
-                  disabled={!questions}
-                />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Label>玩法</Label>
-              <Segmented
-                value={mode}
-                onChange={setMode}
-                options={MODE_OPTIONS}
-                ariaLabel="玩法"
-                disabled={!questions}
-              />
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {mode === 'duel'
-                  ? '两人共用一块屏幕、同时开始，题目相同；答错一次用时加 5 秒，先比正确率，再比用时。'
-                  : '一个人练习。答错会记入错题本，结束后可以重练。'}
-              </p>
-            </div>
-            <div className="rounded-lg border bg-muted/40 p-3 text-sm text-muted-foreground">
-              <p className="flex items-center gap-2 font-medium text-foreground">
-                <Users className="size-4" />
-                怎么玩
-              </p>
-              <p className="mt-1.5 leading-relaxed">
-                每题给出一句课内原文，并标出一个加点字。选项都是含有这个字的成语，
-                只有一个成语里该字的意思与句子里相同。先想加点字在句中的意思，再逐个代进成语里验证。
-              </p>
-            </div>
-          </CardContent>
-          <CardFooter className="flex flex-wrap items-center gap-2">
-            <Button onClick={() => startGame()} disabled={!questions || pool.length === 0}>
-              <Play />
-              开始挑战
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => setWrongOpen(true)}
-              disabled={wrongBook.items.length === 0}
-            >
-              <NotebookPen />
-              错题本
-              {wrongBook.items.length > 0 ? `（${wrongBook.items.length}）` : ''}
-            </Button>
-            {wrongBook.items.length > 0 ? (
-              <Button
-                variant="ghost"
-                onClick={() => startGame(wrongBook.items)}
-                disabled={!questions}
-              >
-                只练错题
+      {phase === 'loading' ? (
+        error ? (
+          <Card>
+            <CardContent className="flex flex-col items-center gap-3 py-12 text-center text-sm text-muted-foreground">
+              <p>题库加载失败，请稍后重试。</p>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/games">返回游戏中心</Link>
               </Button>
-            ) : null}
-            <span className="ml-auto text-xs text-muted-foreground">
-              {error
-                ? error
-                : questions
-                  ? `当前范围 ${pool.length} 道题`
-                  : '正在加载题库…'}
-            </span>
-          </CardFooter>
-        </Card>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <CardContent className="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
+              <Loader2 className="size-4 animate-spin" />
+              正在准备题目…
+            </CardContent>
+          </Card>
+        )
       ) : (
         <>
           <div
@@ -488,8 +411,8 @@ export function PolyGame() {
                     <RefreshCw />
                     再来一轮
                   </Button>
-                  <Button size="sm" variant="outline" onClick={backToSetup}>
-                    返回设置
+                  <Button size="sm" variant="outline" asChild>
+                    <Link href="/games">游戏中心</Link>
                   </Button>
                 </div>
               </CardContent>
@@ -520,8 +443,8 @@ export function PolyGame() {
             <PolyResultWrongList questions={resultWrongQuestions} />
           </div>
           <DialogFooter className="gap-2 sm:justify-between">
-            <Button variant="outline" onClick={backToSetup}>
-              返回设置
+            <Button variant="outline" asChild>
+              <Link href="/games">游戏中心</Link>
             </Button>
             <Button onClick={() => startGame(practiceQuestions ?? undefined)}>
               <RefreshCw />

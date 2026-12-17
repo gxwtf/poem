@@ -1,14 +1,18 @@
 "use client"
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Label } from '@/components/ui/label';
 import { SiteHeader } from '@/components/site-header';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from 'sonner';
+import { loadGameSettings, buildGameBookScope } from '@/lib/game-settings';
+import { useVersion } from '@/components/version-provider';
+import useSession from '@/lib/use-session';
+import { useBookScope } from '@/components/games/use-book-scope';
+import { GameScopeControl } from '@/components/games/game-scope-control';
+import { booksForVersion } from '@/lib/perfect-dictation';
 
 interface CorrectAnswer {
     line: string;
@@ -22,9 +26,13 @@ interface GameData {
 }
 
 const GamePage: React.FC = () => {
+    const { version } = useVersion();
+    const { session, isLoading: sessionLoading } = useSession();
+    const bookScope = useBookScope(version);
+    const sharedBooks = bookScope.books ?? [];
     const [n, setN] = useState<number>(3);
     const [m, setM] = useState<number>(3);
-    const [version, setVersion] = useState<string>('senior');
+    const [answerBooks, setAnswerBooks] = useState<string[]>([]);
     const [gridData, setGridData] = useState<string[][]>([]);
     const [correctAnswer, setCorrectAnswer] = useState<CorrectAnswer | null>(null);
     const [selectedPoem, setSelectedPoem] = useState<string>('');
@@ -34,8 +42,13 @@ const GamePage: React.FC = () => {
 
     const [selectedButtons, setSelectedButtons] = useState<Set<string>>(new Set());
 
-    // 获取游戏数据
-    const startGame = async () => {
+    const autoStarted = useRef(false);
+
+    // 获取游戏数据；答案册次来自与完胜默写、首页推荐共用的自选册次
+    const startGame = async (settings?: { rows: number; cols: number; books: string[] }) => {
+        const rows = settings?.rows ?? n;
+        const cols = settings?.cols ?? m;
+        const books = settings?.books ?? answerBooks;
         setIsLoading(true);
         setShowCorrectAnswer(false);
         setSelectedPoem('');
@@ -43,7 +56,9 @@ const GamePage: React.FC = () => {
         setSelectedButtons(new Set());
 
         try {
-            const response = await fetch(`/api/gridgame?n=${n}&m=${m}&version=${version}`);
+            const response = await fetch(
+                `/api/gridgame?n=${rows}&m=${cols}&books=${encodeURIComponent(books.join(','))}`,
+            );
             const data: GameData = await response.json();
             setGridData(data.gridData);
             setCorrectAnswer(data.correctAnswer);
@@ -54,10 +69,19 @@ const GamePage: React.FC = () => {
         }
     };
 
-    // 初始化游戏
+    // 进入页面直接按游戏中心的配置（行列 + 共享册次）开局
     useEffect(() => {
-        startGame();
-    }, []);
+        if (autoStarted.current) return;
+        if (sessionLoading || bookScope.isLoading) return;
+        autoStarted.current = true;
+        const saved = loadGameSettings().gridgame;
+        const scope = buildGameBookScope(version, session.grade, sharedBooks);
+        const books = scope.effectiveBooks ?? booksForVersion(version);
+        setN(saved.rows);
+        setM(saved.cols);
+        setAnswerBooks(books);
+        void startGame({ rows: saved.rows, cols: saved.cols, books });
+    }, [version, session.grade, sessionLoading, sharedBooks, bookScope.isLoading]);
 
     // 选择诗句的字
     const selectPoem = (char: string, row: number, col: number) => {
@@ -115,56 +139,24 @@ const GamePage: React.FC = () => {
 
     return (
         <>
-            <SiteHeader now="诗词九宫格" />
+            <SiteHeader data={[{ name: '游戏中心', href: '/games' }]} now="诗词九宫格" />
             <div className="p-2 sm:p-4 md:p-6">
                 <div className="max-w-4xl mx-auto">
-                    {/* 游戏设置 */}
-                    <div className="flex flex-wrap gap-4 justify-center mb-8 text-primary">
-                        <div className="flex flex-col gap-2">
-                            <Label htmlFor="gridSizex">行数</Label>
-                            <Select value={n.toString()} onValueChange={(value) => setN(parseInt(value))}>
-                                <SelectTrigger id="gridSizex" className="w-[100px]">
-                                    <SelectValue placeholder="选择行数" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {[3, 4, 5, 6, 7, 8, 9, 10].map((size) => (
-                                        <SelectItem key={size} value={size.toString()}>{size}</SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
+                    <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                            <GameScopeControl />
+                            <p className="text-sm text-muted-foreground">
+                                棋盘：{n} × {m}
+                            </p>
                         </div>
-
-                        <div className="flex flex-col gap-2">
-                            <Label htmlFor="gridSizey">列数</Label>
-                            <Select value={m.toString()} onValueChange={(value) => setM(parseInt(value))}>
-                                <SelectTrigger id="gridSizey" className="w-[100px]">
-                                    <SelectValue placeholder="选择列数" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {[3, 4, 5, 6, 7, 8, 9, 10].map((size) => (
-                                        <SelectItem key={size} value={size.toString()}>{size}</SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
+                        <div className="flex flex-wrap gap-2">
+                            <Button asChild variant="outline" size="sm">
+                                <Link href="/games">游戏中心</Link>
+                            </Button>
+                            <Button size="sm" onClick={() => void startGame()}>
+                                新游戏
+                            </Button>
                         </div>
-
-                        <div className="flex flex-col gap-2">
-                            <Label htmlFor="version">版本</Label>
-                            <Select value={version} onValueChange={setVersion}>
-                                <SelectTrigger id="version" className="w-[150px]">
-                                    <SelectValue placeholder="选择版本" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="junior">初中版</SelectItem>
-                                    <SelectItem value="senior">高中版</SelectItem>
-                                    <SelectItem value="combined">混合版</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-
-                        <Button onClick={startGame} className="self-end">
-                            新游戏
-                        </Button>
                     </div>
 
                     {/* 游戏格子 */}
@@ -318,7 +310,7 @@ const GamePage: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
-                                    <Button onClick={startGame} className="mt-8">
+                                    <Button onClick={() => void startGame()} className="mt-8">
                                         下一题
                                     </Button>
                                 </>

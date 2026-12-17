@@ -3,31 +3,23 @@
 import Link from 'next/link'
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Loader2,
   NotebookPen,
-  Play,
   RefreshCw,
   Sparkles,
   Timer,
   Trophy,
-  Users,
   XCircle,
 } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { useVersion } from '@/components/version-provider'
+import useSession from '@/lib/use-session'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import {
   Dialog,
   DialogContent,
@@ -36,7 +28,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 import {
   accuracy,
@@ -46,14 +37,17 @@ import {
   pickCards,
   type GameCard,
 } from '@/lib/games'
-import { GradeSelect, Meter, PlayerTag, Segmented, StatChip } from './game-ui'
+import { buildGameBookScope, isBookInScope, loadGameSettings, type FlashSettings } from '@/lib/game-settings'
+import { useBookScope } from './use-book-scope'
+import { GameScopeControl } from './game-scope-control'
+import { Meter, PlayerTag, StatChip } from './game-ui'
 import { ResultWrongList } from './result-wrong-list'
 import { useGameCards } from './use-game-cards'
 import { useWrongBook } from './use-wrong-book'
 import { WrongBookDialog } from './wrong-book-dialog'
 
 type Mode = 'solo' | 'duel'
-type Phase = 'setup' | 'playing' | 'finished'
+type Phase = 'loading' | 'playing' | 'finished'
 
 interface FlashQuestion {
   card: GameCard
@@ -74,18 +68,6 @@ interface FlashPlayer {
   startedAt: number
   finishedAt: number | null
 }
-
-const MODE_OPTIONS: { value: Mode; label: string }[] = [
-  { value: 'solo', label: '单人闯关' },
-  { value: 'duel', label: '双人同屏' },
-]
-
-const COUNT_OPTIONS = [
-  { value: '5', label: '5 题' },
-  { value: '10', label: '10 题' },
-  { value: '15', label: '15 题' },
-  { value: '20', label: '20 题' },
-]
 
 function createPlayer(
   id: number,
@@ -155,25 +137,25 @@ function ClueText({ clue, word }: { clue: string; word: string }) {
 
 export function FlashGame() {
   const { version } = useVersion()
+  const { session, isLoading: sessionLoading } = useSession()
+  const bookScope = useBookScope(version)
+  const sharedBooks = bookScope.books ?? []
+  const bookScopeLoading = bookScope.isLoading
   const { cards, error } = useGameCards(version)
   const wrongBook = useWrongBook()
   const addWrong = wrongBook.add
 
-  const [phase, setPhase] = useState<Phase>('setup')
+  const [phase, setPhase] = useState<Phase>('loading')
   const [resultOpen, setResultOpen] = useState(false)
   const [wrongOpen, setWrongOpen] = useState(false)
   const [mode, setMode] = useState<Mode>('solo')
-  const [grade, setGrade] = useState('all')
   const [questionCount, setQuestionCount] = useState('10')
   const [players, setPlayers] = useState<FlashPlayer[]>([])
   const [now, setNow] = useState(0)
   const [practiceCards, setPracticeCards] = useState<GameCard[] | null>(null)
 
   const advanceTimers = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map())
-
-  useEffect(() => {
-    setGrade('all')
-  }, [version])
+  const autoStarted = useRef(false)
 
   useEffect(() => {
     return () => {
@@ -197,58 +179,69 @@ export function FlashGame() {
     }
   }, [phase, players])
 
-  const pool = useMemo(() => {
-    if (!cards) return []
-    return cards.filter(
-      (card) => card.version === version && (grade === 'all' || card.grade === grade),
-    )
-  }, [cards, version, grade])
-
-  const hasEnoughOptions = useMemo(() => pickCards(pool, 4).length >= 4, [pool])
-
   function clearAdvanceTimers() {
     advanceTimers.current.forEach((timer) => clearTimeout(timer))
     advanceTimers.current.clear()
   }
 
-  function backToSetup() {
-    clearAdvanceTimers()
-    setPhase('setup')
-    setResultOpen(false)
-    setPlayers([])
-    setPracticeCards(null)
-  }
-
-  function startGame(override?: GameCard[]) {
-    if (!hasEnoughOptions) {
-      toast.error('当前范围词卡太少，请换个册次试试')
-      return
+  function beginGame(settings: FlashSettings, override?: GameCard[]) {
+    const scope = buildGameBookScope(version, session.grade, sharedBooks)
+    const sourcePool = (cards ?? []).filter(
+      (card) => card.version === version && isBookInScope(scope, card.grade),
+    )
+    if (pickCards(sourcePool, 4).length < 4) {
+      toast.error('当前范围词卡太少，请返回游戏中心调整范围')
+      return false
     }
-    const count = Number(questionCount) || 10
-    const source = pickCards(override ?? pool, count)
+    const count = settings.count || 10
+    const source = pickCards(override ?? sourcePool, count)
     if (source.length === 0) {
-      toast.error('当前范围没有可用词卡，请换个册次试试')
-      return
+      toast.error('当前范围没有可用词卡，请返回游戏中心调整范围')
+      return false
     }
     const questions = source.map((card) => ({
       card,
-      options: buildOptions(card, pool, 4),
+      options: buildOptions(card, sourcePool, 4),
     }))
     const startedAt = Date.now()
     const nextPlayers =
-      mode === 'duel'
+      settings.mode === 'duel'
         ? [
             createPlayer(0, '甲', questions, startedAt),
             createPlayer(1, '乙', questions, startedAt),
           ]
         : [createPlayer(0, '', questions, startedAt)]
     clearAdvanceTimers()
+    setMode(settings.mode)
+    setQuestionCount(String(settings.count))
     setPracticeCards(override ?? null)
     setPlayers(nextPlayers)
     setNow(startedAt)
     setResultOpen(false)
     setPhase('playing')
+    return true
   }
+
+  function startGame(override?: GameCard[]) {
+    void beginGame(
+      {
+        mode,
+        count: Number(questionCount) || 10,
+      },
+      override,
+    )
+  }
+
+  useEffect(() => {
+    if (autoStarted.current) return
+    if (phase !== 'loading' || !cards || error || sessionLoading || bookScopeLoading) return
+    autoStarted.current = true
+    const saved = loadGameSettings().flash
+    void beginGame({
+      mode: saved.mode,
+      count: saved.count,
+    })
+  }, [phase, cards, error, version, sessionLoading, session.grade, bookScopeLoading])
 
   const advancePlayer = useCallback((playerId: number) => {
     const pending = advanceTimers.current.get(playerId)
@@ -348,11 +341,9 @@ export function FlashGame() {
   )
 
   const subtitle =
-    phase === 'setup'
-      ? '看词语和原句，从四个释义里选出它在句中的意思。'
-      : mode === 'duel'
-        ? '两位同学同屏作答：先比正确率，再比用时（含罚时）。'
-        : '看词语和原句，选出正确释义；也可以用键盘 1–4 作答。'
+    mode === 'duel'
+      ? '两位同学同屏作答：先比正确率，再比用时（含罚时）。'
+      : '看词语和原句，选出正确释义；也可以用键盘 1–4 作答。'
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-4">
@@ -365,106 +356,43 @@ export function FlashGame() {
             </Badge>
           </div>
           <p className="text-sm text-muted-foreground">{subtitle}</p>
+          <GameScopeControl />
         </div>
         <div className="flex items-center gap-2">
-          {phase !== 'setup' ? (
-            <Button variant="outline" size="sm" onClick={backToSetup}>
-              <ArrowLeft />
-              返回设置
-            </Button>
-          ) : null}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setWrongOpen(true)}
+            disabled={wrongBook.items.length === 0}
+          >
+            <NotebookPen />
+            错题本
+            {wrongBook.items.length > 0 ? `（${wrongBook.items.length}）` : ''}
+          </Button>
           <Button asChild variant="ghost" size="sm">
-            <Link href="/games">全部游戏</Link>
+            <Link href="/games">游戏中心</Link>
           </Button>
         </div>
       </div>
 
-      {phase === 'setup' ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Sparkles className="size-5 text-brand" />
-              开局设置
-            </CardTitle>
-            <CardDescription>从当前学段的教材注释与知识梳理中随机抽题。</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <GradeSelect
-                version={version}
-                value={grade}
-                onChange={setGrade}
-                disabled={!cards}
-              />
-              <div className="space-y-2">
-                <Label>题量</Label>
-                <Segmented
-                  value={questionCount}
-                  onChange={setQuestionCount}
-                  options={COUNT_OPTIONS}
-                  ariaLabel="题量"
-                  disabled={!cards}
-                />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Label>玩法</Label>
-              <Segmented
-                value={mode}
-                onChange={setMode}
-                options={MODE_OPTIONS}
-                ariaLabel="玩法"
-                disabled={!cards}
-              />
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {mode === 'duel'
-                  ? '两人共用一块屏幕、同时开始，题目相同；答错一次用时加 5 秒，先比正确率，再比用时。'
-                  : '一个人练习。答错会记入错题本，结束后可以重练。'}
-              </p>
-            </div>
-            <div className="rounded-lg border bg-muted/40 p-3 text-sm text-muted-foreground">
-              <p className="flex items-center gap-2 font-medium text-foreground">
-                <Users className="size-4" />
-                怎么玩
-              </p>
-              <p className="mt-1.5 leading-relaxed">
-                题目给出词语和它所在的短句，四个选项里只有一个符合它在句中的意思。
-                读原句，先判断词性，再想上下文；拿不准时不妨把四个释义都代回句子里读一遍。
-              </p>
-            </div>
-          </CardContent>
-          <CardFooter className="flex flex-wrap items-center gap-2">
-            <Button onClick={() => startGame()} disabled={!cards || !hasEnoughOptions}>
-              <Play />
-              开始闯关
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => setWrongOpen(true)}
-              disabled={wrongBook.items.length === 0}
-            >
-              <NotebookPen />
-              错题本
-              {wrongBook.items.length > 0 ? `（${wrongBook.items.length}）` : ''}
-            </Button>
-            {wrongBook.items.length > 0 ? (
-              <Button
-                variant="ghost"
-                onClick={() => startGame(wrongBook.items)}
-                disabled={!cards || !hasEnoughOptions}
-              >
-                只练错题
+      {phase === 'loading' ? (
+        error ? (
+          <Card>
+            <CardContent className="flex flex-col items-center gap-3 py-12 text-center text-sm text-muted-foreground">
+              <p>词卡加载失败，请稍后重试。</p>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/games">返回游戏中心</Link>
               </Button>
-            ) : null}
-            <span className="ml-auto text-xs text-muted-foreground">
-              {error
-                ? error
-                : cards
-                  ? `当前范围 ${pool.length} 张词卡`
-                  : '正在加载词卡…'}
-            </span>
-          </CardFooter>
-        </Card>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <CardContent className="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
+              <Loader2 className="size-4 animate-spin" />
+              正在准备题目…
+            </CardContent>
+          </Card>
+        )
       ) : (
         <>
           <div
@@ -496,8 +424,8 @@ export function FlashGame() {
                     <RefreshCw />
                     再来一轮
                   </Button>
-                  <Button size="sm" variant="outline" onClick={backToSetup}>
-                    返回设置
+                  <Button size="sm" variant="outline" asChild>
+                    <Link href="/games">游戏中心</Link>
                   </Button>
                 </div>
               </CardContent>
@@ -528,8 +456,8 @@ export function FlashGame() {
             <ResultWrongList cards={resultWrongCards} />
           </div>
           <DialogFooter className="gap-2 sm:justify-between">
-            <Button variant="outline" onClick={backToSetup}>
-              返回设置
+            <Button variant="outline" asChild>
+              <Link href="/games">游戏中心</Link>
             </Button>
             <Button onClick={() => startGame(practiceCards ?? undefined)}>
               <RefreshCw />

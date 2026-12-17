@@ -1,12 +1,12 @@
 import { SiteHeader } from '@/components/site-header'
-import { PuzzleGame } from '@/components/games/puzzle-game'
+import { FlashGame } from '@/components/games/flash-game'
 
 export default function Page() {
   return (
     <>
-      <SiteHeader data={[{ name: '游戏', href: '/games' }]} now="诗文填字" />
+      <SiteHeader data={[{ name: '游戏中心', href: '/games' }]} now="百词斩" />
       <div className="flex flex-1 flex-col gap-4 p-3 sm:p-4 md:p-6">
-        <PuzzleGame />
+        <FlashGame />
       </div>
     </>
   )

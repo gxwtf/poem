@@ -100,6 +100,15 @@ export async function getOrCreateSettings(userId: number): Promise<PerfectDictat
     return normalizeSettings(row)
 }
 
+/** 只读用户自选册次（不创建设置行）；供小游戏/首页推荐读取共享数据 */
+export async function getBookSelection(userId: number): Promise<string[]> {
+    const row = await prisma.perfectDictationSetting.findUnique({
+        where: { userId },
+        select: { books: true },
+    })
+    return Array.isArray(row?.books) ? row.books : []
+}
+
 export async function updateSettings(
     userId: number,
     patch: { dailyCount?: unknown; mode?: unknown; books?: unknown },
@@ -117,7 +126,9 @@ export async function updateSettings(
         const picked = new Set(
             patch.books.filter((book): book is string => typeof book === "string")
         )
-        books = allowed.filter((book) => picked.has(book))
+        // 册次是跨学段共享数据：本学段修改时保留另一学段的已选册次
+        const otherVersionBooks = current.books.filter((book) => !allowed.includes(book))
+        books = [...otherVersionBooks, ...allowed.filter((book) => picked.has(book))]
     }
 
     const row = await prisma.perfectDictationSetting.upsert({
@@ -258,7 +269,8 @@ export async function getHomeState(
             now: params.now,
         }),
     ])
-    return { ...base, scope }
+    // 对外只暴露当前学段可用的册次，另一学段的册次由接口按需读取
+    return { ...base, scope, settings: { ...base.settings, books: scope.customBooks } }
 }
 
 // ---------------- 未完成草稿（继续作答） ----------------

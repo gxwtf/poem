@@ -577,3 +577,100 @@ console.log('puzzles written:', PUZZLE_OUTPUT, {
   byLength: puzzleByLength,
   withMarks: puzzleWithMarks,
 })
+
+// ---------- 诗词九宫格：给单独数据补册次，并换成站内最新标题/作者 ----------
+// 原始九宫格数据只有 line/name/author，且标题来自旧版教材；这里用本站诗文数据
+// 匹配最新标题、作者和册次。匹配不到的（多为课标推荐但未进教材的篇目）保留原样、
+// 册次为空，只作为干扰项，不作为答案。
+const GRID_RAW_FILES = {
+  junior: path.join(ROOT, 'src/data/gridgame/junior.js'),
+  senior: path.join(ROOT, 'src/data/gridgame/senior.js'),
+}
+const GRID_OUTPUT = path.join(ROOT, 'src/data/games/gridgame.json')
+
+function gridTitleMain(title) {
+  return stripHan(
+    String(title || '')
+      .replace(/^[《〈]|[》〉]$/g, '')
+      .replace(/[（(][^）)]*[）)]/g, '')
+      .replace(/[·・—\-].*$/u, '')
+      .replace(/并序$/u, '')
+      .replace(/节选$/u, ''),
+  )
+}
+function gridTitleFull(title) {
+  return stripHan(String(title || '').replace(/^[《〈]|[》〉]$/g, ''))
+}
+function gridAuthor(author) {
+  return stripHan(String(author || '').replace(/[《》〈〉]/g, ''))
+}
+
+const gridPoems = poems.map((poem) => ({
+  ...poem,
+  mainTitle: gridTitleMain(poem.title),
+  fullTitle: gridTitleFull(poem.title),
+  authorKey: gridAuthor(poem.author),
+  hanText: stripHan(poem.sentences.map((sentence) => sentence.text).join('')),
+}))
+
+function pickGridPoem(raw) {
+  const line = stripHan(raw.line)
+  const titleMain = gridTitleMain(raw.name)
+  const titleFull = gridTitleFull(raw.name)
+  const author = gridAuthor(raw.author)
+  const lineMatches = gridPoems.filter((poem) => poem.hanText.includes(line))
+  const titleMatches = gridPoems.filter(
+    (poem) => poem.mainTitle === titleMain || poem.fullTitle === titleFull,
+  )
+  // 标题相同但作者不同的（如两首《菩萨蛮》）不能硬配；无行匹配时要求作者可对应
+  const titleMatchesByAuthor = titleMatches.filter((poem) => {
+    if (!author) return true
+    if (!poem.authorKey) return false
+    return poem.authorKey.includes(author) || author.includes(poem.authorKey)
+  })
+  const candidates = lineMatches.length > 0 ? lineMatches : titleMatchesByAuthor
+  if (candidates.length === 0) return null
+
+  // 优先有册次的诗文，再按行、标题、作者、同学段打分
+  const graded = candidates.filter((poem) => poem.grade)
+  const pool = graded.length > 0 ? graded : candidates
+  const scored = pool.map((poem) => {
+    let score = 0
+    if (poem.hanText.includes(line)) score += 8
+    if (poem.fullTitle === titleFull || poem.mainTitle === titleMain) score += 4
+    if (author && (poem.authorKey.includes(author) || author.includes(poem.authorKey))) score += 2
+    if (poem.version === raw.rawVersion) score += 1
+    return { poem, score }
+  })
+  scored.sort((a, b) => b.score - a.score)
+  return scored[0].poem
+}
+
+const gridGameData = []
+for (const [rawVersion, file] of Object.entries(GRID_RAW_FILES)) {
+  const raw = require(file).data || []
+  for (const item of raw) {
+    const poem = pickGridPoem({ ...item, rawVersion })
+    gridGameData.push({
+      line: String(item.line || '').trim(),
+      name: poem ? formatTitle(poem.title) : String(item.name || '').trim(),
+      author: poem ? String(poem.author || item.author || '') : String(item.author || ''),
+      grade: poem?.grade || '',
+      version: poem?.version || rawVersion,
+    })
+  }
+}
+fs.mkdirSync(path.dirname(GRID_OUTPUT), { recursive: true })
+fs.writeFileSync(GRID_OUTPUT, JSON.stringify(gridGameData) + '\n')
+const gridByGrade = {}
+let gridUngraded = 0
+for (const item of gridGameData) {
+  if (item.grade) gridByGrade[item.grade] = (gridByGrade[item.grade] || 0) + 1
+  else gridUngraded++
+}
+console.log('gridgame written:', GRID_OUTPUT, {
+  total: gridGameData.length,
+  graded: gridGameData.length - gridUngraded,
+  ungraded: gridUngraded,
+  byGrade: gridByGrade,
+})

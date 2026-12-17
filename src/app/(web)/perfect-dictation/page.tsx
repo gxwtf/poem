@@ -638,6 +638,9 @@ export default function PerfectDictationPage() {
                                 onChange={setDraftBooks}
                                 disabled={savingScope}
                             />
+                            <p className="text-xs text-muted-foreground">
+                                册次与游戏中心、首页推荐共用。
+                            </p>
                             <Button
                                 className="w-full"
                                 onClick={() => void saveScope()}

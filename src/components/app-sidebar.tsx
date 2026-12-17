@@ -134,24 +134,24 @@ const data = {
             icon: Gamepad2,
             items: [
                 {
-                    title: "游戏大厅",
+                    title: "游戏中心",
                     url: "/games",
                 },
                 {
                     title: "消消乐",
-                    url: "/games/match",
+                    url: "/match",
                 },
                 {
                     title: "百词斩",
-                    url: "/games/flash",
+                    url: "/flash",
                 },
                 {
                     title: "一词多义",
-                    url: "/games/poly",
+                    url: "/poly",
                 },
                 {
                     title: "诗文填字",
-                    url: "/games/puzzle",
+                    url: "/puzzle",
                 },
                 {
                     title: "诗词九宫格",

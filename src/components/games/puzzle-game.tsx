@@ -4,25 +4,23 @@ import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import {
-  ArrowLeft,
   CheckCircle2,
   Eraser,
   Eye,
-  Play,
+  Loader2,
   RefreshCw,
-  Sparkles,
   Trophy,
 } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { useVersion } from '@/components/version-provider'
+import useSession from '@/lib/use-session'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
@@ -34,7 +32,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 import { formatBookTitle, formatDuration, shuffle } from '@/lib/games'
 import {
@@ -44,27 +41,20 @@ import {
   type PlacedWord,
   type PuzzleCell,
 } from '@/lib/puzzles'
-import { GradeSelect, Meter, Segmented, StatChip } from './game-ui'
+import { buildGameBookScope, isBookInScope, loadGameSettings, type PuzzleSettings } from '@/lib/game-settings'
+import { useBookScope } from './use-book-scope'
+import { GameScopeControl } from './game-scope-control'
+import { Meter, StatChip } from './game-ui'
 import { usePuzzles } from './use-puzzles'
 
 type Mode = 'easy' | 'hard'
-type Phase = 'setup' | 'playing'
+type Phase = 'loading' | 'playing'
 type Status = 'playing' | 'solved' | 'revealed'
 
 interface Tile {
   id: number
   ch: string
 }
-
-const MODE_OPTIONS: { value: Mode; label: string }[] = [
-  { value: 'easy', label: '入门 · 字块' },
-  { value: 'hard', label: '挑战 · 输入' },
-]
-
-const COUNT_OPTIONS = [
-  { value: '4', label: '4 句' },
-  { value: '5', label: '5 句' },
-]
 
 const ACTIVE_RING = 'ring-2 ring-inset ring-brand/50'
 const CORRECT_CELL =
@@ -79,11 +69,14 @@ function isCommonHan(char: string): boolean {
 
 export function PuzzleGame() {
   const { version } = useVersion()
+  const { session, isLoading: sessionLoading } = useSession()
+  const bookScope = useBookScope(version)
+  const sharedBooks = bookScope.books ?? []
+  const bookScopeLoading = bookScope.isLoading
   const { puzzles, error } = usePuzzles(version)
 
-  const [phase, setPhase] = useState<Phase>('setup')
+  const [phase, setPhase] = useState<Phase>('loading')
   const [mode, setMode] = useState<Mode>('easy')
-  const [grade, setGrade] = useState('all')
   const [wordCount, setWordCount] = useState('5')
 
   const [puzzle, setPuzzle] = useState<GeneratedPuzzle | null>(null)
@@ -100,10 +93,7 @@ export function PuzzleGame() {
   const [answerOpen, setAnswerOpen] = useState(false)
 
   const boardRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    setGrade('all')
-  }, [version])
+  const autoStarted = useRef(false)
 
   useEffect(() => {
     if (phase !== 'playing' || status !== 'playing') return
@@ -111,14 +101,6 @@ export function PuzzleGame() {
     const timer = window.setInterval(() => setNow(Date.now()), 500)
     return () => window.clearInterval(timer)
   }, [phase, status])
-
-  const pool = useMemo(() => {
-    if (!puzzles) return []
-    return puzzles.filter(
-      (item) =>
-        item.version === version && (grade === 'all' || item.grade === grade),
-    )
-  }, [puzzles, version, grade])
 
   const editableKeys = useMemo(
     () => (puzzle ? puzzle.cells.filter((cell) => !cell.given).map((cell) => cell.key) : []),
@@ -148,18 +130,24 @@ export function PuzzleGame() {
     }
   }, [phase, puzzle, status, inputs, checked, startedAt])
 
-  function startGame() {
-    const target = Number(wordCount) || 5
-    const generated = createPuzzle(pool, target, { maxDim: 13, maxAttempts: 24 })
+  function beginGame(settings: PuzzleSettings) {
+    const scope = buildGameBookScope(version, session.grade, sharedBooks)
+    const sourcePool = (puzzles ?? []).filter(
+      (item) => item.version === version && isBookInScope(scope, item.grade),
+    )
+    const target = settings.words || 5
+    const generated = createPuzzle(sourcePool, target, { maxDim: 13, maxAttempts: 24 })
     if (!generated) {
-      toast.error('没能拼出合适的棋盘，请再试一次')
-      return
+      toast.error('没能拼出合适的棋盘，请返回游戏中心调整范围')
+      return false
     }
     const emptyCells = generated.cells.filter((cell) => !cell.given)
     const nextTiles: Tile[] =
-      mode === 'easy'
+      settings.mode === 'easy'
         ? shuffle(emptyCells.map((cell, index) => ({ id: index, ch: cell.ch })))
         : []
+    setMode(settings.mode)
+    setWordCount(String(settings.words))
     setPuzzle(generated)
     setInputs({})
     setPlacements({})
@@ -173,21 +161,26 @@ export function PuzzleGame() {
     setFinalMs(null)
     setAnswerOpen(false)
     setPhase('playing')
+    return true
   }
 
-  function backToSetup() {
-    setPhase('setup')
-    setPuzzle(null)
-    setInputs({})
-    setPlacements({})
-    setTiles([])
-    setSelectedTileId(null)
-    setActiveWord(null)
-    setStatus('playing')
-    setChecked(false)
-    setFinalMs(null)
-    setAnswerOpen(false)
+  function startGame() {
+    void beginGame({
+      mode,
+      words: Number(wordCount) || 5,
+    })
   }
+
+  useEffect(() => {
+    if (autoStarted.current) return
+    if (phase !== 'loading' || !puzzles || error || sessionLoading || bookScopeLoading) return
+    autoStarted.current = true
+    const saved = loadGameSettings().puzzle
+    void beginGame({
+      mode: saved.mode,
+      words: saved.words,
+    })
+  }, [phase, puzzles, error, version, sessionLoading, session.grade, bookScopeLoading])
 
   function clearBoard() {
     if (status !== 'playing') return
@@ -488,11 +481,9 @@ export function PuzzleGame() {
   }
 
   const subtitle =
-    phase === 'setup'
-      ? '把散落的字填回诗句里，横向和纵向交叉处共用一个字。'
-      : mode === 'easy'
-        ? '先点字盘里的字，再点棋盘空格；点已填的格子可以取回字块。'
-        : '直接点格子输入汉字，方向键可以换格；填满后会自动核对。'
+    mode === 'easy'
+      ? '先点字盘里的字，再点棋盘空格；点已填的格子可以取回字块。'
+      : '直接点格子输入汉字，方向键可以换格；填满后会自动核对。'
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-4">
@@ -505,84 +496,33 @@ export function PuzzleGame() {
             </Badge>
           </div>
           <p className="text-sm text-muted-foreground">{subtitle}</p>
+          <GameScopeControl />
         </div>
         <div className="flex items-center gap-2">
-          {phase === 'playing' ? (
-            <Button variant="outline" size="sm" onClick={backToSetup}>
-              <ArrowLeft />
-              返回设置
-            </Button>
-          ) : null}
           <Button asChild variant="ghost" size="sm">
-            <Link href="/games">全部游戏</Link>
+            <Link href="/games">游戏中心</Link>
           </Button>
         </div>
       </div>
 
-      {phase === 'setup' ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Sparkles className="size-5 text-brand" />
-              开局设置
-            </CardTitle>
-            <CardDescription>从当前学段的课文原文里抽句，交叉排成棋盘。</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <GradeSelect
-                version={version}
-                value={grade}
-                onChange={setGrade}
-                disabled={!puzzles}
-              />
-              <div className="space-y-2">
-                <Label>句数</Label>
-                <Segmented
-                  value={wordCount}
-                  onChange={setWordCount}
-                  options={COUNT_OPTIONS}
-                  ariaLabel="句数"
-                  disabled={!puzzles}
-                />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Label>玩法</Label>
-              <Segmented
-                value={mode}
-                onChange={setMode}
-                options={MODE_OPTIONS}
-                ariaLabel="玩法"
-                disabled={!puzzles}
-              />
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {mode === 'easy'
-                  ? '棋盘上先给出一整句和其余各句的个别字；从字盘里点字填入空格。'
-                  : '棋盘上先给出一整句和其余各句的个别字；直接点格子输入汉字。'}
-              </p>
-            </div>
-            <div className="rounded-lg border bg-muted/40 p-3 text-sm text-muted-foreground">
-              <p className="flex items-center gap-2 font-medium text-foreground">
-                <Sparkles className="size-4" />
-                怎么玩
-              </p>
-              <p className="mt-1.5 leading-relaxed">
-                横向、纵向各有若干句诗文，交叉的格子共用同一个字。每句的线索是篇名和字数。
-                填满后会自动核对；全部填对即完成。想不起来可以点“显示答案”，对照原文再读一遍。
-              </p>
-            </div>
-          </CardContent>
-          <CardFooter className="flex flex-wrap items-center gap-2">
-            <Button onClick={startGame} disabled={!puzzles || pool.length < 4}>
-              <Play />
-              开始填字
-            </Button>
-            <span className="ml-auto text-xs text-muted-foreground">
-              {error ? error : puzzles ? `当前范围 ${pool.length} 句` : '正在加载题库…'}
-            </span>
-          </CardFooter>
-        </Card>
+      {phase === 'loading' ? (
+        error ? (
+          <Card>
+            <CardContent className="flex flex-col items-center gap-3 py-12 text-center text-sm text-muted-foreground">
+              <p>题库加载失败，请稍后重试。</p>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/games">返回游戏中心</Link>
+              </Button>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <CardContent className="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
+              <Loader2 className="size-4 animate-spin" />
+              正在准备棋盘…
+            </CardContent>
+          </Card>
+        )
       ) : puzzle ? (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="space-y-4">
@@ -633,8 +573,8 @@ export function PuzzleGame() {
                         <RefreshCw />
                         再来一局
                       </Button>
-                      <Button size="sm" variant="outline" onClick={backToSetup}>
-                        返回设置
+                      <Button size="sm" variant="outline" asChild>
+                        <Link href="/games">游戏中心</Link>
                       </Button>
                     </div>
                   </div>
@@ -649,8 +589,8 @@ export function PuzzleGame() {
                         <RefreshCw />
                         再来一局
                       </Button>
-                      <Button size="sm" variant="outline" onClick={backToSetup}>
-                        返回设置
+                      <Button size="sm" variant="outline" asChild>
+                        <Link href="/games">游戏中心</Link>
                       </Button>
                     </div>
                   </div>

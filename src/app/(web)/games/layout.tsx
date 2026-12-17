@@ -1,5 +1,5 @@
 export const metadata = {
-  title: '小游戏 - 广学古诗文',
+  title: '游戏中心 - 广学古诗文',
   description: '古诗文字词小游戏：消消乐、百词斩、一词多义、诗文填字与诗词九宫格。',
 }
 

@@ -30,6 +30,15 @@ const nextConfig: NextConfig = {
     pageExtensions: ['ts', 'tsx', 'md', 'mdx', 'js', 'jsx'],
     // 开发环境的左下角悬浮指示器会挡住页面底部的按钮（背诵悬浮按钮/字母键盘），关掉
     devIndicators: false,
+    // 小游戏子路由去掉 /games 前缀；旧链接先临时重定向，方便已收藏的地址过渡
+    async redirects() {
+        return [
+            { source: '/games/match', destination: '/match', permanent: false },
+            { source: '/games/flash', destination: '/flash', permanent: false },
+            { source: '/games/poly', destination: '/poly', permanent: false },
+            { source: '/games/puzzle', destination: '/puzzle', permanent: false },
+        ];
+    },
 };
 
 export default withMDX(nextConfig);
