@@ -99,11 +99,9 @@ export function allGameBooks(): string[] {
   return [...booksForVersion('junior'), ...booksForVersion('senior')]
 }
 
-/** 共享选择器里让当前账号学段的册次排在前面 */
-export function allGameBooksFor(version: GameVersion): string[] {
-  const junior = booksForVersion('junior')
-  const senior = booksForVersion('senior')
-  return version === 'junior' ? [...junior, ...senior] : [...senior, ...junior]
+/** 共享选择器里初中册次统一排在高中前面（version 参数保留兼容） */
+export function allGameBooksFor(_version: GameVersion): string[] {
+  return allGameBooks()
 }
 
 function asObject(value: unknown): Record<string, unknown> {

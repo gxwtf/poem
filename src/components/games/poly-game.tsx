@@ -1,15 +1,11 @@
 'use client'
 
-import Link from 'next/link'
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight,
   CheckCircle2,
   Loader2,
-  NotebookPen,
   RefreshCw,
-  Sparkles,
-  Timer,
   Trophy,
   XCircle,
 } from 'lucide-react'
@@ -17,24 +13,16 @@ import { toast } from 'sonner'
 
 import { useVersion } from '@/components/version-provider'
 import useSession from '@/lib/use-session'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
 import { accuracy, formatDuration, shuffle } from '@/lib/games'
 import { preparePolyQuestion, type PolyQuestion } from '@/lib/poly'
 import { buildSharedGameBookScope, effectiveBooksForVersion, loadGameSettings, type PolySettings } from '@/lib/game-settings'
 import { useBookScope } from './use-book-scope'
 import { GameScopeControl } from './game-scope-control'
-import { Meter, PlayerTag, StatChip } from './game-ui'
+import { GameProgressRow, GameSummary, GameTopBar } from './game-shell'
+import { PlayerTag, StatChip } from './game-ui'
 import { PolyWrongBookDialog } from './poly-wrong-book-dialog'
 import { usePolyQuestions } from './use-poly-questions'
 import { usePolyWrongBook } from './use-poly-wrong-book'
@@ -135,7 +123,6 @@ export function PolyGame() {
   const addWrong = wrongBook.add
 
   const [phase, setPhase] = useState<Phase>('loading')
-  const [resultOpen, setResultOpen] = useState(false)
   const [wrongOpen, setWrongOpen] = useState(false)
   const [mode, setMode] = useState<Mode>('solo')
   const [questionCount, setQuestionCount] = useState('10')
@@ -164,7 +151,6 @@ export function PolyGame() {
     if (phase !== 'playing' || players.length === 0) return
     if (players.every((player) => player.finishedAt !== null)) {
       setPhase('finished')
-      setResultOpen(true)
     }
   }, [phase, players])
 
@@ -205,7 +191,6 @@ export function PolyGame() {
     setPracticeQuestions(override ?? null)
     setPlayers(nextPlayers)
     setNow(startedAt)
-    setResultOpen(false)
     setPhase('playing')
     return true
   }
@@ -301,7 +286,7 @@ export function PolyGame() {
   )
 
   useEffect(() => {
-    if (phase !== 'playing' || mode !== 'solo' || resultOpen) return
+    if (phase !== 'playing' || mode !== 'solo') return
     function onKeyDown(event: KeyboardEvent) {
       const player = players[0]
       if (!player || player.finishedAt !== null) return
@@ -321,56 +306,61 @@ export function PolyGame() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [phase, mode, resultOpen, players, answer, advancePlayer])
+  }, [phase, mode, players, answer, advancePlayer])
 
   const resultWrongQuestions = useMemo(
     () => uniqueQuestions(players.flatMap((player) => player.wrongQuestions)),
     [players],
   )
 
-  const subtitle =
-    mode === 'duel'
-      ? '两位同学同屏作答：先比正确率，再比用时（含罚时）。'
-      : '读句子，判断加点字的意思，再在成语里找同一个义项。'
+  const finished = phase === 'finished'
+  const answeredOf = (player: PolyPlayer) =>
+    Math.min(player.questions.length, player.index + (player.revealed ? 1 : 0))
+  const total = players[0]?.questions.length ?? 0
+  const progressValue = players.reduce((sum, player) => sum + answeredOf(player), 0)
+  const progressMax = players.reduce((sum, player) => sum + player.questions.length, 0)
+  const counterText =
+    players.length === 0
+      ? undefined
+      : finished
+        ? `共 ${total} 题`
+        : players.length === 2
+          ? players
+              .map(
+                (player) =>
+                  `${player.label} ${Math.min(player.index + 1, player.questions.length)} / ${player.questions.length}`,
+              )
+              .join(' · ')
+          : `第 ${Math.min((players[0]?.index ?? 0) + 1, total)} / ${total} 题`
+  const timers = players.map((player) => ({
+    label: players.length > 1 ? player.label : undefined,
+    ms: elapsedMs(player, now),
+  }))
+  const summaryAction = (
+    <Button onClick={() => startGame(practiceQuestions ?? undefined)}>
+      <RefreshCw />
+      再来一轮
+    </Button>
+  )
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-brand">一词多义</h1>
-            <Badge variant="secondary" className="rounded-full">
-              成语选义
-            </Badge>
-          </div>
-          <p className="text-sm text-muted-foreground">{subtitle}</p>
-          <GameScopeControl />
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setWrongOpen(true)}
-            disabled={wrongBook.items.length === 0}
-          >
-            <NotebookPen />
-            错题本
-            {wrongBook.items.length > 0 ? `（${wrongBook.items.length}）` : ''}
-          </Button>
-          <Button asChild variant="ghost" size="sm">
-            <Link href="/games">游戏中心</Link>
-          </Button>
-        </div>
-      </div>
+    <div className="mx-auto w-full max-w-3xl space-y-4">
+      <GameTopBar
+        counter={counterText}
+        timers={timers}
+        onAbandon={phase === 'playing' ? () => startGame(practiceQuestions ?? undefined) : undefined}
+        wrongBook={{ count: wrongBook.items.length, onClick: () => setWrongOpen(true) }}
+      />
+      <GameScopeControl />
+      {players.length > 0 && !finished ? (
+        <GameProgressRow value={progressValue} max={progressMax} />
+      ) : null}
 
       {phase === 'loading' ? (
         error ? (
           <Card>
             <CardContent className="flex flex-col items-center gap-3 py-12 text-center text-sm text-muted-foreground">
               <p>题库加载失败，请稍后重试。</p>
-              <Button asChild variant="outline" size="sm">
-                <Link href="/games">返回游戏中心</Link>
-              </Button>
             </CardContent>
           </Card>
         ) : (
@@ -381,82 +371,46 @@ export function PolyGame() {
             </CardContent>
           </Card>
         )
-      ) : (
-        <>
-          <div
-            className={cn(
-              'grid gap-4',
-              players.length === 2 && 'lg:grid-cols-2',
-            )}
+      ) : finished ? (
+        players.length === 2 ? (
+          <GameSummary
+            title="对战结束"
+            icon={<Trophy className="mx-auto size-9 text-[var(--theme-color)]" />}
+            actions={summaryAction}
           >
-            {players.map((player) => (
-              <PolyBoard
-                key={player.id}
-                player={player}
-                now={now}
-                duel={players.length === 2}
-                onAnswer={answer}
-                onNext={advancePlayer}
-              />
-            ))}
-          </div>
-          {phase === 'finished' && !resultOpen ? (
-            <Card>
-              <CardContent className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-sm font-medium">
-                  <Trophy className="size-4 text-brand" />
-                  本轮结束
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    size="sm"
-                    onClick={() => startGame(practiceQuestions ?? undefined)}
-                  >
-                    <RefreshCw />
-                    再来一轮
-                  </Button>
-                  <Button size="sm" variant="outline" asChild>
-                    <Link href="/games">游戏中心</Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ) : null}
-        </>
-      )}
-
-      <Dialog open={resultOpen} onOpenChange={setResultOpen}>
-        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-xl">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Trophy className="size-5 text-brand" />
-              {players.length === 2 ? '对战结束' : '本轮结束'}
-            </DialogTitle>
-            <DialogDescription>
-              {players.length === 2
-                ? '先比正确率，再比用时（含罚时），最后比失误次数。'
-                : '看看本轮的掌握情况，错题记得回看。'}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4">
-            {players.length === 2 ? (
-              <DuelSummary players={players} />
-            ) : players[0] ? (
-              <SoloSummary player={players[0]} />
-            ) : null}
+            <DuelSummary players={players} />
             <PolyResultWrongList questions={resultWrongQuestions} />
-          </div>
-          <DialogFooter className="gap-2 sm:justify-between">
-            <Button variant="outline" asChild>
-              <Link href="/games">游戏中心</Link>
-            </Button>
-            <Button onClick={() => startGame(practiceQuestions ?? undefined)}>
-              <RefreshCw />
-              再来一轮
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          </GameSummary>
+        ) : players[0] ? (
+          <GameSummary
+            title="本轮完成"
+            stats={[
+              { label: '用时', value: formatDuration(players[0].finishedAt ?? 0) },
+              { label: '答对', value: `${players[0].correct}/${total}` },
+              { label: '答错', value: players[0].wrong },
+              {
+                label: '正确率',
+                value: `${accuracy(players[0].correct, total)}%`,
+              },
+            ]}
+            actions={summaryAction}
+          >
+            <PolyResultWrongList questions={resultWrongQuestions} />
+          </GameSummary>
+        ) : null
+      ) : (
+        <div className={cn('grid gap-4', players.length === 2 && 'lg:grid-cols-2')}>
+          {players.map((player) => (
+            <PolyBoard
+              key={player.id}
+              player={player}
+              duel={players.length === 2}
+              onAnswer={answer}
+              onNext={advancePlayer}
+            />
+          ))}
+        </div>
+      )}
 
       <PolyWrongBookDialog
         open={wrongOpen}
@@ -475,19 +429,16 @@ export function PolyGame() {
 
 function PolyBoard({
   player,
-  now,
   duel,
   onAnswer,
   onNext,
 }: {
   player: PolyPlayer
-  now: number
   duel: boolean
   onAnswer: (playerId: number, word: string) => void
   onNext: (playerId: number) => void
 }) {
   const finished = player.finishedAt !== null
-  const elapsed = elapsedMs(player, now)
   const total = player.questions.length
   const answered = Math.min(total, player.index + (player.revealed ? 1 : 0))
   const question = player.questions[player.index]
@@ -496,32 +447,13 @@ function PolyBoard({
 
   return (
     <div className="space-y-3" data-player={duel ? player.label : 'solo'}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {duel ? (
-            <PlayerTag
-              active={!finished}
-              label={player.label}
-              sublabel={finished ? '已完成' : '进行中'}
-            />
-          ) : (
-            <div className="flex items-center gap-2 text-sm font-medium">
-              <Sparkles className="size-4 text-brand" />
-              成语辨析
-            </div>
-          )}
-          <div className="flex items-center gap-1.5 text-sm tabular-nums text-muted-foreground">
-            <Timer className="size-4" />
-            {formatDuration(elapsed)}
-            {player.penaltyMs > 0 ? (
-              <span className="text-xs">（含罚时 {Math.round(player.penaltyMs / 1000)} 秒）</span>
-            ) : null}
-          </div>
-        </div>
-        <Meter
-          value={answered}
-          max={total}
-          label={`${duel ? `${player.label} ` : ''}答题进度`}
-        />
+        {duel ? (
+          <PlayerTag
+            active={!finished}
+            label={player.label}
+            sublabel={finished ? '已完成' : '进行中'}
+          />
+        ) : null}
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <StatChip label="进度" value={`${answered}/${total}`} />
           <StatChip label="答对" value={player.correct} />
@@ -627,18 +559,6 @@ function PolyBoard({
             ) : null}
           </>
         )}
-    </div>
-  )
-}
-
-function SoloSummary({ player }: { player: PolyPlayer }) {
-  const total = player.questions.length
-  return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-      <StatChip label="用时" value={formatDuration(player.finishedAt ?? 0)} />
-      <StatChip label="答对" value={`${player.correct}/${total}`} />
-      <StatChip label="答错" value={player.wrong} />
-      <StatChip label="正确率" value={`${accuracy(player.correct, total)}%`} />
     </div>
   )
 }

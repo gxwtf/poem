@@ -805,8 +805,12 @@ export interface PerfectDictationHome {
     dueMistakes: number
     mistakeCount: number
     week: PerfectDictationWeekDay[]
-    /** 本次出题范围（年级默认 / 用户自选） */
+    /** 本次出题范围（年级默认 / 用户自选）；完胜默写实际只用当前学段 */
     scope: DictationScope
+    /** 共享册次选择器（选项含初中+高中；为后续发展预留，完胜默写暂只考本学段） */
+    bookScope: DictationScope
+    /** 共享册次的完整自选列表（含另一学段） */
+    bookSelection: string[]
     /** 存在未完成草稿时的进度；无草稿为 null */
     draft: DraftProgress | null
 }

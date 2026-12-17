@@ -68,6 +68,8 @@ export default function PerfectDictationPage() {
     const [summary, setSummary] = useState<CompleteGroupResponse | null>(null)
     const [errorMessage, setErrorMessage] = useState("")
     const [scope, setScope] = useState<DictationScope | null>(null)
+    const [bookScope, setBookScope] = useState<DictationScope | null>(null)
+    const [bookSelection, setBookSelection] = useState<string[]>([])
     const [scopeOpen, setScopeOpen] = useState(false)
     const [draftBooks, setDraftBooks] = useState<string[]>([])
     const [savingScope, setSavingScope] = useState(false)
@@ -79,6 +81,8 @@ export default function PerfectDictationPage() {
             if (!response.ok) return
             const home = (await response.json()) as PerfectDictationHome
             if (home?.scope) setScope(home.scope)
+            if (home?.bookScope) setBookScope(home.bookScope)
+            setBookSelection(home?.bookSelection ?? home?.settings?.books ?? [])
         } catch {
             // 范围栏只是辅助信息，取不到就整块隐藏，不影响练习流程
         }
@@ -86,7 +90,7 @@ export default function PerfectDictationPage() {
 
     function openScope() {
         if (!scope) return
-        setDraftBooks(scope.customBooks ?? [])
+        setDraftBooks(bookSelection.length > 0 ? bookSelection : (scope.customBooks ?? []))
         setScopeOpen(true)
     }
 
@@ -97,20 +101,28 @@ export default function PerfectDictationPage() {
             const response = await fetch("/api/perfect-dictation", {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ books: draftBooks }),
+                body: JSON.stringify({ sharedBooks: draftBooks }),
             })
             if (!response.ok) throw new Error("保存考察范围失败")
-            const json = (await response.json()) as { settings: PerfectDictationSettings }
-            const books = json.settings?.books ?? draftBooks
+            const json = (await response.json()) as {
+                settings: PerfectDictationSettings
+                scope?: DictationScope
+                bookScope?: DictationScope
+                bookSelection?: string[]
+            }
+            const books = json.scope?.customBooks ?? json.settings?.books ?? []
             setScope((previous) =>
-                previous
+                json.scope ??
+                (previous
                     ? {
                           ...previous,
                           customBooks: books,
                           effectiveBooks: books.length > 0 ? books : previous.defaultBooks,
                       }
-                    : previous
+                    : previous)
             )
+            if (json.bookScope) setBookScope(json.bookScope)
+            setBookSelection(json.bookSelection ?? draftBooks)
             setScopeOpen(false)
             toast.success("考察范围已更新")
             await loadGroup()
@@ -633,13 +645,13 @@ export default function PerfectDictationPage() {
                     {scope && (
                         <div className="space-y-4">
                             <BookScopePicker
-                                scope={scope}
+                                scope={bookScope ?? scope}
                                 value={draftBooks}
                                 onChange={setDraftBooks}
                                 disabled={savingScope}
                             />
                             <p className="text-xs text-muted-foreground">
-                                册次与游戏中心、首页推荐共用。
+                                册次与游戏中心、首页推荐共用；初中册次已预留，完胜默写当前只考本学段。
                             </p>
                             <Button
                                 className="w-full"

@@ -34,6 +34,7 @@ import {
     MAX_DAILY_COUNT,
     MIN_DAILY_COUNT,
     clampDailyCount,
+    type DictationScope,
     type PerfectDictationHome,
     type PerfectDictationSettings,
     type PracticeMode,
@@ -121,7 +122,7 @@ export function PerfectDictation() {
                 setData(home)
                 setDraftMode(home.settings.mode)
                 setDraftCount(String(home.settings.dailyCount))
-                setDraftBooks(home.settings.books ?? [])
+                setDraftBooks(home.bookSelection ?? home.settings.books ?? [])
             })
             .catch(() => {
                 if (!cancelled) setError(true)
@@ -135,29 +136,52 @@ export function PerfectDictation() {
         }
     }, [isLoading, session?.isLoggedIn, reloadKey])
 
-    async function patchSettings(patch: Partial<PerfectDictationSettings>) {
+    async function patchSettings(
+        patch: Partial<PerfectDictationSettings> & { sharedBooks?: string[] },
+    ) {
         const response = await fetch("/api/perfect-dictation", {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(patch),
         })
         if (!response.ok) throw new Error("保存失败")
-        const json = (await response.json()) as { settings: PerfectDictationSettings }
+        const json = (await response.json()) as {
+            settings: PerfectDictationSettings
+            scope?: DictationScope
+            bookScope?: DictationScope
+            bookSelection?: string[]
+        }
         setData((previous) => {
             if (!previous) return previous
             const settings = json.settings
             const books = settings.books ?? []
-            // PATCH 只回设置，不发范围；按新设置就地推一遍 scope，卡片上的范围文案立刻同步
+            const selection = json.bookSelection ?? patch.sharedBooks ?? previous.bookSelection
+            // PATCH 返回当前学段出题范围 + 共享选择器；没有时按设置就地推一遍
             // 设置变更会清除服务端草稿，这里同步把本地 draft 置空，避免首页还显示「继续作答」
+            const scope =
+                json.scope ??
+                {
+                    ...previous.scope,
+                    customBooks: books,
+                    effectiveBooks: books.length > 0 ? books : previous.scope.defaultBooks,
+                }
+            const bookScope =
+                json.bookScope ??
+                (previous.bookScope
+                    ? {
+                          ...previous.bookScope,
+                          customBooks: selection,
+                          effectiveBooks:
+                              selection.length > 0 ? selection : previous.bookScope.defaultBooks,
+                      }
+                    : previous.bookScope)
             return {
                 ...previous,
                 settings,
                 draft: null,
-                scope: {
-                    ...previous.scope,
-                    customBooks: books,
-                    effectiveBooks: books.length > 0 ? books : previous.scope.defaultBooks,
-                },
+                scope,
+                bookScope,
+                bookSelection: selection,
             }
         })
         return json.settings
@@ -167,7 +191,7 @@ export function PerfectDictation() {
         if (!data) return
         setDraftMode(data.settings.mode)
         setDraftCount(String(data.settings.dailyCount))
-        setDraftBooks(data.settings.books ?? [])
+        setDraftBooks(data.bookSelection ?? data.settings.books ?? [])
         setSettingsOpen(true)
     }
 
@@ -186,9 +210,9 @@ export function PerfectDictation() {
 
         setSavingSettings(true)
         try {
-            const settings = await patchSettings({ mode: draftMode, dailyCount, books: draftBooks })
+            const settings = await patchSettings({ mode: draftMode, dailyCount, sharedBooks: draftBooks })
             setDraftCount(String(settings.dailyCount))
-            setDraftBooks(settings.books ?? [])
+            setDraftBooks(draftBooks)
             setSettingsOpen(false)
             toast.success("设置已保存")
         } catch {
@@ -427,13 +451,13 @@ export function PerfectDictation() {
                         {data.scope && (
                             <div className="border-t pt-4">
                                 <BookScopePicker
-                                    scope={data.scope}
+                                    scope={data.bookScope}
                                     value={draftBooks}
                                     onChange={setDraftBooks}
                                     disabled={savingSettings}
                                 />
                                 <p className="mt-2 text-xs text-muted-foreground">
-                                    册次与游戏中心、首页推荐共用。
+                                    册次与游戏中心、首页推荐共用；初中册次已预留，完胜默写当前只考本学段。
                                 </p>
                             </div>
                         )}

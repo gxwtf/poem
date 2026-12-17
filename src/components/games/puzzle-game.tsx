@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import {
@@ -9,7 +8,6 @@ import {
   Eye,
   Loader2,
   RefreshCw,
-  Trophy,
 } from 'lucide-react'
 import { toast } from 'sonner'
 
@@ -44,7 +42,8 @@ import {
 import { buildSharedGameBookScope, effectiveBooksForVersion, loadGameSettings, type PuzzleSettings } from '@/lib/game-settings'
 import { useBookScope } from './use-book-scope'
 import { GameScopeControl } from './game-scope-control'
-import { Meter, StatChip } from './game-ui'
+import { GameProgressRow, GameSummary, GameTopBar } from './game-shell'
+import { StatChip } from './game-ui'
 import { usePuzzles } from './use-puzzles'
 
 type Mode = 'easy' | 'hard'
@@ -484,39 +483,23 @@ export function PuzzleGame() {
     )
   }
 
-  const subtitle =
-    mode === 'easy'
-      ? '先点字盘里的字，再点棋盘空格；点已填的格子可以取回字块。'
-      : '直接点格子输入汉字，方向键可以换格；填满后会自动核对。'
-
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-brand">诗文填字</h1>
-            <Badge variant="secondary" className="rounded-full">
-              纵横填字
-            </Badge>
-          </div>
-          <p className="text-sm text-muted-foreground">{subtitle}</p>
-          <GameScopeControl />
-        </div>
-        <div className="flex items-center gap-2">
-          <Button asChild variant="ghost" size="sm">
-            <Link href="/games">游戏中心</Link>
-          </Button>
-        </div>
-      </div>
+    <div className="mx-auto w-full max-w-4xl space-y-4">
+      <GameTopBar
+        counter={puzzle ? `共 ${puzzle.words.length} 句` : undefined}
+        timers={puzzle ? [{ ms: elapsed }] : []}
+        onAbandon={phase === 'playing' && puzzle && status === 'playing' ? startGame : undefined}
+      />
+      <GameScopeControl />
+      {puzzle && status === 'playing' ? (
+        <GameProgressRow value={filledCount} max={totalEditable} />
+      ) : null}
 
       {phase === 'loading' ? (
         error ? (
           <Card>
             <CardContent className="flex flex-col items-center gap-3 py-12 text-center text-sm text-muted-foreground">
               <p>题库加载失败，请稍后重试。</p>
-              <Button asChild variant="outline" size="sm">
-                <Link href="/games">返回游戏中心</Link>
-              </Button>
             </CardContent>
           </Card>
         ) : (
@@ -528,6 +511,33 @@ export function PuzzleGame() {
           </Card>
         )
       ) : puzzle ? (
+        status === 'solved' || status === 'revealed' ? (
+          <GameSummary
+            title={status === 'solved' ? '全部填对' : '已显示答案'}
+            icon={
+              status === 'revealed' ? (
+                <Eye className="mx-auto size-9 text-[var(--theme-color)]" />
+              ) : undefined
+            }
+            stats={[
+              { label: '用时', value: formatDuration(finalMs ?? 0) },
+              { label: '句子', value: puzzle.words.length },
+              { label: '已填', value: `${filledCount}/${totalEditable}` },
+              {
+                label: '正确句数',
+                value: puzzle.words.filter((word) => isWordCorrect(word)).length,
+              },
+            ]}
+            actions={
+              <Button onClick={startGame}>
+                <RefreshCw />
+                再来一局
+              </Button>
+            }
+          >
+            {renderReview()}
+          </GameSummary>
+        ) : (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="space-y-4">
             <div className="space-y-3">
@@ -558,46 +568,13 @@ export function PuzzleGame() {
                     ) : null}
                   </div>
                 </div>
-                <Meter value={filledCount} max={totalEditable} label="已填进度" />
                 <div className="grid grid-cols-3 gap-2">
                   <StatChip label="已填" value={`${filledCount}/${totalEditable}`} />
                   <StatChip label="用时" value={formatDuration(elapsed)} />
                   <StatChip label="句子" value={puzzle.words.length} />
                 </div>
 
-                {status === 'solved' ? (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-500/40 bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950 dark:text-emerald-200">
-                    <span className="flex items-center gap-2">
-                      <Trophy className="size-4" />
-                      全部填对！用时 {formatDuration(finalMs ?? 0)}
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      <Button size="sm" onClick={startGame}>
-                        <RefreshCw />
-                        再来一局
-                      </Button>
-                      <Button size="sm" variant="outline" asChild>
-                        <Link href="/games">游戏中心</Link>
-                      </Button>
-                    </div>
-                  </div>
-                ) : status === 'revealed' ? (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-2">
-                      <Eye className="size-4" />
-                      已显示答案，用时 {formatDuration(finalMs ?? 0)}
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      <Button size="sm" onClick={startGame}>
-                        <RefreshCw />
-                        再来一局
-                      </Button>
-                      <Button size="sm" variant="outline" asChild>
-                        <Link href="/games">游戏中心</Link>
-                      </Button>
-                    </div>
-                  </div>
-                ) : checked && allFilled && !allCorrect ? (
+                {checked && allFilled && !allCorrect ? (
                   <div className="rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground">
                     共 {puzzle.words.length} 句，全对 {puzzle.words.filter(isWordCorrect).length} 句，
                     有误 {puzzle.words.filter((word) => !isWordCorrect(word)).length} 句。改对后会自动完成。
@@ -707,6 +684,7 @@ export function PuzzleGame() {
             </Card>
           </div>
         </div>
+        )
       ) : null}
 
       <Dialog open={answerOpen} onOpenChange={setAnswerOpen}>

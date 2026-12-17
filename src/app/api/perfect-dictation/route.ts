@@ -5,6 +5,8 @@ import { SessionData, sessionOptions } from "@/lib/iron"
 import {
     deleteDraft,
     getHomeState,
+    replaceBookSelection,
+    resolveDictationScopes,
     updateSettings,
 } from "@/lib/perfect-dictation-service"
 import { booksForVersion } from "@/lib/perfect-dictation"
@@ -52,21 +54,37 @@ export async function PATCH(request: NextRequest) {
 
     try {
         const body = await request.json()
+        const sharedBooks = Array.isArray(body?.sharedBooks) ? body.sharedBooks : null
+        // 完胜默写设置里的册次选择器现在也展示初中+高中全部册次；
+        // sharedBooks 表示完整共享列表，books 仍兼容旧的按学段提交
+        if (sharedBooks) await replaceBookSelection(auth.userId, sharedBooks)
+
         const settings = await updateSettings(
             auth.userId,
             {
                 dailyCount: body?.dailyCount,
                 mode: body?.mode,
-                books: body?.books,
+                books: sharedBooks ? undefined : body?.books,
             },
             auth.version
         )
         // 设置变更 = 重新出题，清除未完成的草稿，避免在新设置下继续旧题目
         await deleteDraft(auth.userId)
-        // 共享数据里可能还存着另一个学段的册次，只返回当前学段的
+        const scopes = await resolveDictationScopes({
+            userId: auth.userId,
+            version: auth.version,
+            grade: auth.grade,
+        })
+        // 共享数据里可能还存着另一个学段的册次，完胜默写设置只返回当前学段
         const allowed = booksForVersion(auth.version)
         return NextResponse.json({
-            settings: { ...settings, books: settings.books.filter((book) => allowed.includes(book)) },
+            settings: {
+                ...settings,
+                books: settings.books.filter((book) => allowed.includes(book)),
+            },
+            scope: scopes.scope,
+            bookScope: scopes.bookScope,
+            bookSelection: scopes.bookSelection,
         })
     } catch (error) {
         console.error("Error updating perfect dictation settings:", error)

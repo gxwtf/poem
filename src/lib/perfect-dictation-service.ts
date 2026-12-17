@@ -227,7 +227,7 @@ export async function resolveScope(params: {
 
 async function getHomeBase(
     userId: number
-): Promise<Omit<PerfectDictationHome, "scope">> {
+): Promise<Omit<PerfectDictationHome, "scope" | "bookScope" | "bookSelection">> {
     const today = dayKey()
     const [settings, groups, mistakes, states, draft] = await Promise.all([
         getOrCreateSettings(userId),
@@ -285,21 +285,45 @@ async function getHomeBase(
     }
 }
 
+/** 完胜默写当前学段的出题范围 + 共享册次选择器（初中+高中全部册次） */
+export async function resolveDictationScopes(params: {
+    userId: number
+    version: string
+    grade: number
+    now?: Date
+}): Promise<{ scope: DictationScope; bookScope: DictationScope; bookSelection: string[] }> {
+    const [scope, juniorScope, seniorScope] = await Promise.all([
+        resolveScope(params),
+        resolveScope({ ...params, version: "junior" }),
+        resolveScope({ ...params, version: "senior" }),
+    ])
+    const bookScope: DictationScope = {
+        ...scope,
+        books: [...juniorScope.books, ...seniorScope.books],
+        customBooks: [...juniorScope.customBooks, ...seniorScope.customBooks],
+        defaultBooks: scope.defaultBooks,
+        effectiveBooks: scope.effectiveBooks,
+        reciteTagged: true,
+    }
+    return { scope, bookScope, bookSelection: bookScope.customBooks }
+}
+
 export async function getHomeState(
     userId: number,
     params: { version: string; grade: number; now?: Date }
 ): Promise<PerfectDictationHome> {
-    const [base, scope] = await Promise.all([
+    const [base, scopes] = await Promise.all([
         getHomeBase(userId),
-        resolveScope({
-            userId,
-            version: params.version,
-            grade: params.grade,
-            now: params.now,
-        }),
+        resolveDictationScopes({ ...params, userId }),
     ])
-    // 对外只暴露当前学段可用的册次，另一学段的册次由接口按需读取
-    return { ...base, scope, settings: { ...base.settings, books: scope.customBooks } }
+    // 对外只暴露当前学段可用的册次；完整共享列表放在 bookSelection/bookScope 里
+    return {
+        ...base,
+        scope: scopes.scope,
+        bookScope: scopes.bookScope,
+        bookSelection: scopes.bookSelection,
+        settings: { ...base.settings, books: scopes.scope.customBooks },
+    }
 }
 
 // ---------------- 未完成草稿（继续作答） ----------------

@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Settings2 } from 'lucide-react'
+import { BookMarked, SlidersHorizontal } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { BookScopePicker, scopeRangeLabel } from '@/components/dictation-book-scope'
@@ -71,19 +71,22 @@ export function GameScopeControl({ className }: { className?: string }) {
     <>
       <div
         className={cn(
-          'flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground',
+          'flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-card px-3 py-2',
           className,
         )}
       >
-        <span>范围：{bookScope.isLoading ? '读取册次…' : scopeLabel}</span>
+        <p className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
+          <BookMarked className="size-4 shrink-0 text-[var(--theme-color)]" />
+          <span className="truncate">范围：{bookScope.isLoading ? '读取册次…' : scopeLabel}</span>
+        </p>
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 px-2 text-xs text-muted-foreground"
+          className="shrink-0 text-muted-foreground"
           onClick={openDialog}
           disabled={bookScope.isLoading || saving}
         >
-          <Settings2 className="size-3.5" />
+          <SlidersHorizontal className="size-4" />
           调整范围
         </Button>
       </div>

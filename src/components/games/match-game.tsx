@@ -1,14 +1,10 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   CheckCircle2,
   Loader2,
-  NotebookPen,
   RefreshCw,
-  Sparkles,
-  Timer,
   Trophy,
 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -18,14 +14,6 @@ import useSession from '@/lib/use-session'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
 import {
   TYPE_LABELS,
@@ -39,7 +27,8 @@ import {
 import { buildSharedGameBookScope, effectiveBooksForVersion, loadGameSettings, type MatchSettings } from '@/lib/game-settings'
 import { useBookScope } from './use-book-scope'
 import { GameScopeControl } from './game-scope-control'
-import { Meter, PlayerTag, StatChip } from './game-ui'
+import { GameProgressRow, GameSummary, GameTopBar } from './game-shell'
+import { PlayerTag, StatChip } from './game-ui'
 import { useGameCards } from './use-game-cards'
 import { useWrongBook } from './use-wrong-book'
 import { WrongBookDialog } from './wrong-book-dialog'
@@ -134,7 +123,6 @@ export function MatchGame() {
   const wrongBook = useWrongBook()
 
   const [phase, setPhase] = useState<Phase>('loading')
-  const [resultOpen, setResultOpen] = useState(false)
   const [wrongOpen, setWrongOpen] = useState(false)
   const [mode, setMode] = useState<Mode>('solo')
   const [pairs, setPairs] = useState('8')
@@ -163,7 +151,6 @@ export function MatchGame() {
     if (phase !== 'playing' || players.length === 0) return
     if (players.every((player) => player.finishedAt !== null)) {
       setPhase('finished')
-      setResultOpen(true)
     }
   }, [phase, players])
 
@@ -200,7 +187,6 @@ export function MatchGame() {
     setPracticeCards(override ?? null)
     setPlayers(nextPlayers)
     setNow(startedAt)
-    setResultOpen(false)
     setPhase('playing')
     return true
   }
@@ -297,49 +283,50 @@ export function MatchGame() {
     [players],
   )
 
-  const subtitle =
-    mode === 'duel'
-      ? '两位同学各一块棋盘，同时开始；用时（含罚时）短者胜。'
-      : '点一张词卡，再点它对应的释义卡；全部配完即结束。'
+  const finished = phase === 'finished'
+  const primary = players[0]
+  const totalPairs = primary?.totalPairs ?? (Number(pairs) || 8)
+  const progressValue = players.reduce((sum, player) => sum + player.matched.length, 0)
+  const progressMax = players.reduce((sum, player) => sum + player.totalPairs, 0)
+  const counterText =
+    players.length === 0
+      ? undefined
+      : finished
+        ? `共 ${totalPairs} 对`
+        : players.length === 2
+          ? players
+              .map((player) => `${player.label} ${player.matched.length}/${player.totalPairs}`)
+              .join(' · ')
+          : `第 ${Math.min((primary?.matched.length ?? 0) + 1, totalPairs)} / ${totalPairs} 对`
+  const timers = players.map((player) => ({
+    label: players.length > 1 ? player.label : undefined,
+    ms: elapsedMs(player, now),
+  }))
+  const summaryAction = (
+    <Button onClick={() => startGame(practiceCards ?? undefined)}>
+      <RefreshCw />
+      再来一局
+    </Button>
+  )
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-brand">消消乐</h1>
-            <Badge variant="secondary" className="rounded-full">
-              词义配对
-            </Badge>
-          </div>
-          <p className="text-sm text-muted-foreground">{subtitle}</p>
-          <GameScopeControl />
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setWrongOpen(true)}
-            disabled={wrongBook.items.length === 0}
-          >
-            <NotebookPen />
-            错题本
-            {wrongBook.items.length > 0 ? `（${wrongBook.items.length}）` : ''}
-          </Button>
-          <Button asChild variant="ghost" size="sm">
-            <Link href="/games">游戏中心</Link>
-          </Button>
-        </div>
-      </div>
+    <div className="mx-auto w-full max-w-3xl space-y-4">
+      <GameTopBar
+        counter={counterText}
+        timers={timers}
+        onAbandon={phase === 'playing' ? () => startGame(practiceCards ?? undefined) : undefined}
+        wrongBook={{ count: wrongBook.items.length, onClick: () => setWrongOpen(true) }}
+      />
+      <GameScopeControl />
+      {players.length > 0 && !finished ? (
+        <GameProgressRow value={progressValue} max={progressMax} />
+      ) : null}
 
       {phase === 'loading' ? (
         error ? (
           <Card>
             <CardContent className="flex flex-col items-center gap-3 py-12 text-center text-sm text-muted-foreground">
               <p>词卡加载失败，请稍后重试。</p>
-              <Button asChild variant="outline" size="sm">
-                <Link href="/games">返回游戏中心</Link>
-              </Button>
             </CardContent>
           </Card>
         ) : (
@@ -350,78 +337,45 @@ export function MatchGame() {
             </CardContent>
           </Card>
         )
-      ) : (
-        <>
-          <div
-            className={cn(
-              'grid gap-4',
-              players.length === 2 && 'lg:grid-cols-2',
-            )}
+      ) : finished ? (
+        players.length === 2 ? (
+          <GameSummary
+            title="对战结束"
+            icon={<Trophy className="mx-auto size-9 text-[var(--theme-color)]" />}
+            actions={summaryAction}
           >
-            {players.map((player) => (
-              <MatchBoard
-                key={player.id}
-                player={player}
-                now={now}
-                duel={players.length === 2}
-                onTileClick={handleTileClick}
-              />
-            ))}
-          </div>
-          {phase === 'finished' && !resultOpen ? (
-            <Card>
-              <CardContent className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-sm font-medium">
-                  <Trophy className="size-4 text-brand" />
-                  本局结束
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Button size="sm" onClick={() => startGame(practiceCards ?? undefined)}>
-                    <RefreshCw />
-                    再来一局
-                  </Button>
-                  <Button size="sm" variant="outline" asChild>
-                    <Link href="/games">游戏中心</Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ) : null}
-        </>
-      )}
-
-      <Dialog open={resultOpen} onOpenChange={setResultOpen}>
-        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-xl">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Trophy className="size-5 text-brand" />
-              {players.length === 2 ? '对战结束' : '本局结束'}
-            </DialogTitle>
-            <DialogDescription>
-              {players.length === 2
-                ? '用时（含罚时）短者胜；用时相同看失误次数。'
-                : '看看本局表现，错题记得回看。'}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4">
-            {players.length === 2 ? (
-              <DuelSummary players={players} />
-            ) : players[0] ? (
-              <SoloSummary player={players[0]} />
-            ) : null}
+            <DuelSummary players={players} />
             <ResultWrongList cards={resultWrongCards} emptyText="本局没有错题，全部配对正确。" />
-          </div>
-          <DialogFooter className="gap-2 sm:justify-between">
-            <Button variant="outline" asChild>
-              <Link href="/games">游戏中心</Link>
-            </Button>
-            <Button onClick={() => startGame(practiceCards ?? undefined)}>
-              <RefreshCw />
-              再来一局
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          </GameSummary>
+        ) : players[0] ? (
+          <GameSummary
+            title="本局完成"
+            stats={[
+              { label: '用时', value: formatDuration(players[0].finishedAt ?? 0) },
+              { label: '配对', value: `${players[0].matched.length}/${players[0].totalPairs}` },
+              { label: '失误', value: players[0].errors },
+              {
+                label: '正确率',
+                value: `${accuracy(players[0].totalPairs, players[0].totalPairs + players[0].errors)}%`,
+              },
+            ]}
+            actions={summaryAction}
+          >
+            <ResultWrongList cards={resultWrongCards} emptyText="本局没有错题，全部配对正确。" />
+          </GameSummary>
+        ) : null
+      ) : (
+        <div className={cn('grid gap-4', players.length === 2 && 'lg:grid-cols-2')}>
+          {players.map((player) => (
+            <MatchBoard
+              key={player.id}
+              player={player}
+              duel={players.length === 2}
+              onTileClick={handleTileClick}
+            />
+          ))}
+        </div>
+      )}
 
       <WrongBookDialog
         open={wrongOpen}
@@ -440,45 +394,23 @@ export function MatchGame() {
 
 function MatchBoard({
   player,
-  now,
   duel,
   onTileClick,
 }: {
   player: MatchPlayer
-  now: number
   duel: boolean
   onTileClick: (playerId: number, key: string) => void
 }) {
-  const elapsed = elapsedMs(player, now)
   const finished = player.finishedAt !== null
   return (
     <div className="space-y-3" data-player={duel ? player.label : 'solo'}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {duel ? (
-            <PlayerTag
-              active={!finished}
-              label={player.label}
-              sublabel={finished ? '已完成' : '进行中'}
-            />
-          ) : (
-            <div className="flex items-center gap-2 text-sm font-medium">
-              <Sparkles className="size-4 text-brand" />
-              配对棋盘
-            </div>
-          )}
-          <div className="flex items-center gap-1.5 text-sm tabular-nums text-muted-foreground">
-            <Timer className="size-4" />
-            {formatDuration(elapsed)}
-            {player.penaltyMs > 0 ? (
-              <span className="text-xs">（含罚时 {Math.round(player.penaltyMs / 1000)} 秒）</span>
-            ) : null}
-          </div>
-        </div>
-        <Meter
-          value={player.matched.length}
-          max={player.totalPairs}
-          label={`${duel ? `${player.label} ` : ''}配对进度`}
-        />
+        {duel ? (
+          <PlayerTag
+            active={!finished}
+            label={player.label}
+            sublabel={finished ? '已完成' : '进行中'}
+          />
+        ) : null}
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <StatChip label="已完成" value={`${player.matched.length}/${player.totalPairs}`} />
           <StatChip label="失误" value={player.errors} />
@@ -581,23 +513,6 @@ function TileButton({
         </>
       )}
     </button>
-  )
-}
-
-function SoloSummary({ player }: { player: MatchPlayer }) {
-  return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-      <StatChip label="用时" value={formatDuration(player.finishedAt ?? 0)} />
-      <StatChip
-        label="配对"
-        value={`${player.matched.length}/${player.totalPairs}`}
-      />
-      <StatChip label="失误" value={player.errors} />
-      <StatChip
-        label="正确率"
-        value={`${accuracy(player.totalPairs, player.totalPairs + player.errors)}%`}
-      />
-    </div>
   )
 }
 

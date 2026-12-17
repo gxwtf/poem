@@ -5,7 +5,12 @@ import { Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
-import { DICTATION_RECITE_TAG, type DictationScope } from "@/lib/perfect-dictation"
+import {
+    DICTATION_RECITE_TAG,
+    JUNIOR_BOOKS,
+    SENIOR_BOOKS,
+    type DictationScope,
+} from "@/lib/perfect-dictation"
 
 export interface BookScopePickerProps {
     scope: DictationScope
@@ -78,6 +83,8 @@ export function BookScopePicker({
     const highlightedSet = new Set(highlighted)
     const allSelected =
         value.length > 0 && allKeys.length > 0 && allKeys.every((key) => value.includes(key))
+    const juniorKeys = allKeys.filter((key) => (JUNIOR_BOOKS as readonly string[]).includes(key))
+    const seniorKeys = allKeys.filter((key) => (SENIOR_BOOKS as readonly string[]).includes(key))
 
     function toggle(key: string) {
         if (disabled) return
@@ -98,9 +105,9 @@ export function BookScopePicker({
 
     return (
         <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
                 <Label>考察范围</Label>
-                <div className="flex shrink-0 items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1">
                     <Button
                         type="button"
                         variant="ghost"
@@ -110,6 +117,26 @@ export function BookScopePicker({
                         disabled={disabled || allSelected || allKeys.length === 0}
                     >
                         全选
+                    </Button>
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 px-2 text-xs text-muted-foreground"
+                        onClick={() => onChange(orderBooks(scope, juniorKeys))}
+                        disabled={disabled || juniorKeys.length === 0}
+                    >
+                        全选初中
+                    </Button>
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 px-2 text-xs text-muted-foreground"
+                        onClick={() => onChange(orderBooks(scope, seniorKeys))}
+                        disabled={disabled || seniorKeys.length === 0}
+                    >
+                        全选高中
                     </Button>
                     <Button
                         type="button"
