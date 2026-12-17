@@ -355,13 +355,7 @@ export function GameCenter() {
 
   return (
     <>
-      <div className="mx-auto w-full max-w-6xl space-y-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-brand">游戏中心</h1>
-          <p className="text-sm text-muted-foreground">
-            册次与完胜默写、首页推荐共用（默认跟随年级）；点开始进入后直接开局。
-          </p>
-        </div>
+      <div className="mx-auto w-full max-w-6xl" aria-label="游戏中心">
         <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {GAMES.map((game) => (
             <Card key={game.key} className="flex h-full min-h-[256px] flex-col gap-0 py-0">
@@ -409,12 +403,6 @@ export function GameCenter() {
               </CardFooter>
             </Card>
           ))}
-        </div>
-        <div className="space-y-1 text-xs leading-relaxed text-muted-foreground">
-          <p>玩法配置保存在当前浏览器；登录后册次跟随账号，与完胜默写、首页推荐共用。</p>
-          <p>
-            词卡、一词多义题库与填字用句来自本站古诗文篇目的课下注释、逐句注释与原文；部分词条、易错字及少量内容经授权补充自曹馨宁老师设计的《文言知识小游戏》，并做了人工审校。
-          </p>
         </div>
       </div>
 
