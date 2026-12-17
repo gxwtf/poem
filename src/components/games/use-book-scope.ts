@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import useSWR from 'swr'
 
 import useSession from '@/lib/use-session'
-import type { GameVersion } from '@/lib/games'
 import { loadLocalBookScope, saveLocalBookScope } from '@/lib/game-settings'
 
 interface BookScopeResponse {
@@ -18,14 +17,14 @@ async function fetchBookScope(url: string): Promise<BookScopeResponse> {
 }
 
 /**
- * 用户自选册次（与完胜默写、首页推荐共用）：
+ * 用户自选册次（初中+高中全部册次；与完胜默写、首页推荐共用）：
  * - 登录用户：读写 /api/book-scope，存账号；
- * - 游客：读写本机共享册次（按学段分开）。
+ * - 游客：读写本机共享册次。
  */
-export function useBookScope(version: GameVersion) {
+export function useBookScope() {
   const { session, isLoading: sessionLoading } = useSession()
   const loggedIn = !sessionLoading && session.isLoggedIn && session.userid > 0
-  const [guestState, setGuestState] = useState<{ version: GameVersion; books: string[] } | null>(null)
+  const [guestBooks, setGuestBooks] = useState<string[] | null>(null)
 
   const {
     data,
@@ -34,17 +33,16 @@ export function useBookScope(version: GameVersion) {
     isValidating: swrValidating,
     mutate,
   } = useSWR<BookScopeResponse>(
-    loggedIn ? `/api/book-scope?version=${version}` : null,
+    loggedIn ? `/api/book-scope?u=${session.userid}` : null,
     fetchBookScope,
     { revalidateOnFocus: false },
   )
 
   useEffect(() => {
     if (sessionLoading || loggedIn) return
-    setGuestState({ version, books: loadLocalBookScope(version) })
-  }, [version, sessionLoading, loggedIn])
+    setGuestBooks(loadLocalBookScope())
+  }, [sessionLoading, loggedIn])
 
-  const guestBooks = guestState?.version === version ? guestState.books : null
   const books = sessionLoading ? null : loggedIn ? (data?.books ?? null) : guestBooks
   const isLoading =
     sessionLoading ||
@@ -55,15 +53,15 @@ export function useBookScope(version: GameVersion) {
       const response = await fetch('/api/book-scope', {
         method: 'PATCH',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ version, books: nextBooks }),
+        body: JSON.stringify({ books: nextBooks }),
       })
       if (!response.ok) throw new Error('保存共享册次失败')
       const result = (await response.json()) as BookScopeResponse
       await mutate({ books: result.books ?? nextBooks }, { revalidate: false })
       return
     }
-    saveLocalBookScope(version, nextBooks)
-    setGuestState({ version, books: loadLocalBookScope(version) })
+    saveLocalBookScope(nextBooks)
+    setGuestBooks(loadLocalBookScope())
   }
 
   return {

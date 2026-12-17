@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react'
 import { Settings2 } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { useVersion } from '@/components/version-provider'
 import { BookScopePicker, scopeRangeLabel } from '@/components/dictation-book-scope'
 import { Button } from '@/components/ui/button'
 import {
@@ -16,7 +15,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
-import { buildGameBookScope } from '@/lib/game-settings'
+import { buildSharedGameBookScope } from '@/lib/game-settings'
 import useSession from '@/lib/use-session'
 import { useBookScope } from './use-book-scope'
 
@@ -25,17 +24,17 @@ import { useBookScope } from './use-book-scope'
  * 和完胜默写共用同一份册次数据，也用同一个选择器；不套 Card 卡片。
  */
 export function GameScopeControl({ className }: { className?: string }) {
-  const { version } = useVersion()
   const { session } = useSession()
-  const bookScope = useBookScope(version)
+  const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
+  const bookScope = useBookScope()
   const [open, setOpen] = useState(false)
   const [draftBooks, setDraftBooks] = useState<string[]>([])
   const [saving, setSaving] = useState(false)
 
   const sharedBooks = bookScope.books ?? []
   const scope = useMemo(
-    () => buildGameBookScope(version, session.grade, sharedBooks),
-    [version, session.grade, sharedBooks],
+    () => buildSharedGameBookScope(accountVersion, session.grade, sharedBooks),
+    [accountVersion, session.grade, sharedBooks],
   )
   const scopeLabel =
     scope.customBooks.length > 0 || scope.gradeLabel ? scopeRangeLabel(scope) : '全部册次'
@@ -47,7 +46,7 @@ export function GameScopeControl({ className }: { className?: string }) {
 
   async function saveScope() {
     if (saving) return
-    const nextScope = buildGameBookScope(version, session.grade, draftBooks)
+    const nextScope = buildSharedGameBookScope(accountVersion, session.grade, draftBooks)
     const nextBooks = nextScope.customBooks
     const changed =
       nextBooks.length !== sharedBooks.length ||

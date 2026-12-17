@@ -14,7 +14,6 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { useVersion } from '@/components/version-provider'
 import useSession from '@/lib/use-session'
 import { BookScopePicker, scopeRangeLabel } from '@/components/dictation-book-scope'
 import { Badge } from '@/components/ui/badge'
@@ -44,7 +43,7 @@ import {
   PUZZLE_MODE_OPTIONS,
   PUZZLE_WORD_OPTIONS,
   QUIZ_COUNT_OPTIONS,
-  buildGameBookScope,
+  buildSharedGameBookScope,
   cloneGameSettings,
   gameSettingsSummary,
   loadGameSettings,
@@ -109,9 +108,9 @@ const GAMES: GameDef[] = [
 ]
 
 export function GameCenter() {
-  const { version } = useVersion()
   const { session } = useSession()
-  const bookScope = useBookScope(version)
+  const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
+  const bookScope = useBookScope()
   const sharedBooks = bookScope.books ?? []
   const scopeLoading = bookScope.isLoading
   const [settings, setSettings] = useState<GameSettingsMap>(() =>
@@ -127,8 +126,8 @@ export function GameCenter() {
   }, [])
 
   const scope = useMemo(
-    () => buildGameBookScope(version, session.grade, sharedBooks),
-    [version, session.grade, sharedBooks],
+    () => buildSharedGameBookScope(accountVersion, session.grade, sharedBooks),
+    [accountVersion, session.grade, sharedBooks],
   )
   const scopeLabel =
     scope.customBooks.length > 0 || scope.gradeLabel ? scopeRangeLabel(scope) : '全部册次'
@@ -150,7 +149,7 @@ export function GameCenter() {
 
   async function saveDraft() {
     if (!settingsGame || !draft || saving) return
-    const nextScope = buildGameBookScope(version, session.grade, draftBooks)
+    const nextScope = buildSharedGameBookScope(accountVersion, session.grade, draftBooks)
     const nextBooks = nextScope.customBooks
     const booksChanged =
       nextBooks.length !== sharedBooks.length ||

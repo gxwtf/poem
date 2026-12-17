@@ -7,7 +7,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { SiteHeader } from '@/components/site-header';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from 'sonner';
-import { loadGameSettings, buildGameBookScope } from '@/lib/game-settings';
+import { loadGameSettings, buildSharedGameBookScope } from '@/lib/game-settings';
 import { useVersion } from '@/components/version-provider';
 import useSession from '@/lib/use-session';
 import { useBookScope } from '@/components/games/use-book-scope';
@@ -28,7 +28,8 @@ interface GameData {
 const GamePage: React.FC = () => {
     const { version } = useVersion();
     const { session, isLoading: sessionLoading } = useSession();
-    const bookScope = useBookScope(version);
+    const accountVersion = session.version === 'junior' ? 'junior' : 'senior';
+    const bookScope = useBookScope();
     const sharedBooks = bookScope.books ?? [];
     const [n, setN] = useState<number>(3);
     const [m, setM] = useState<number>(3);
@@ -75,13 +76,13 @@ const GamePage: React.FC = () => {
         if (sessionLoading || bookScope.isLoading) return;
         autoStarted.current = true;
         const saved = loadGameSettings().gridgame;
-        const scope = buildGameBookScope(version, session.grade, sharedBooks);
+        const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks);
         const books = scope.effectiveBooks ?? booksForVersion(version);
         setN(saved.rows);
         setM(saved.cols);
         setAnswerBooks(books);
         void startGame({ rows: saved.rows, cols: saved.cols, books });
-    }, [version, session.grade, sessionLoading, sharedBooks, bookScope.isLoading]);
+    }, [version, session.grade, session.version, sessionLoading, sharedBooks, bookScope.isLoading]);
 
     // 选择诗句的字
     const selectPoem = (char: string, row: number, col: number) => {

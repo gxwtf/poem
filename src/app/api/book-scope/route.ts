@@ -6,6 +6,7 @@ import { booksForVersion } from '@/lib/perfect-dictation'
 import {
   deleteDraft,
   getBookSelection,
+  replaceBookSelection,
   updateSettings,
 } from '@/lib/perfect-dictation-service'
 
@@ -26,29 +27,32 @@ async function requireAuth(): Promise<Auth | null> {
   }
 }
 
-function parseVersion(value: unknown, fallback: 'junior' | 'senior'): 'junior' | 'senior' {
-  return value === 'junior' || value === 'senior' ? value : fallback
+function parseVersion(value: unknown): 'junior' | 'senior' | null {
+  return value === 'junior' || value === 'senior' ? value : null
 }
 
-// 当前用户自选的册次（与完胜默写、首页推荐共用）；空数组 = 跟随年级默认
+function sameBooks(a: string[], b: string[]): boolean {
+  return a.length === b.length && a.every((book, index) => book === b[index])
+}
+
+// 当前用户自选的共享册次（初中+高中全部册次）；空数组 = 跟随年级默认
 export async function GET(request: NextRequest) {
   const auth = await requireAuth()
   if (!auth) return NextResponse.json({ error: '未登录' }, { status: 401 })
 
-  const version = parseVersion(new URL(request.url).searchParams.get('version'), auth.version)
+  // 旧调用方带 version 时返回该学段可用册次；小游戏的新选择器不带 version，返回完整共享列表
+  const version = parseVersion(new URL(request.url).searchParams.get('version'))
   try {
     const stored = await getBookSelection(auth.userId)
-    const allowed = booksForVersion(version)
-    return NextResponse.json({
-      books: stored.filter((book) => allowed.includes(book)),
-    })
+    const books = version ? stored.filter((book) => booksForVersion(version).includes(book)) : stored
+    return NextResponse.json({ books })
   } catch (error) {
     console.error('Error fetching shared book scope:', error)
     return NextResponse.json({ error: '获取册次设置失败' }, { status: 500 })
   }
 }
 
-// 修改共享册次；只改当前学段，另一学段的已选册次保留
+// 修改共享册次：不带 version = 整体替换（小游戏选择器）；带 version = 只改该学段（兼容旧调用）
 export async function PATCH(request: NextRequest) {
   const auth = await requireAuth()
   if (!auth) return NextResponse.json({ error: '未登录' }, { status: 401 })
@@ -58,15 +62,24 @@ export async function PATCH(request: NextRequest) {
     if (!Array.isArray(body?.books)) {
       return NextResponse.json({ error: '册次格式错误' }, { status: 400 })
     }
-    const version = parseVersion(body?.version, auth.version)
-    const settings = await updateSettings(auth.userId, { books: body.books }, version)
-    // 改的是完胜默写正在用的学段时，清掉旧范围的未完成草稿
-    if (version === auth.version) await deleteDraft(auth.userId)
+    const requestedVersion = parseVersion(body?.version)
+    const before = await getBookSelection(auth.userId)
 
-    const allowed = booksForVersion(version)
-    return NextResponse.json({
-      books: settings.books.filter((book) => allowed.includes(book)),
-    })
+    const settings = requestedVersion
+      ? await updateSettings(auth.userId, { books: body.books }, requestedVersion)
+      : await replaceBookSelection(auth.userId, body.books)
+
+    const authVersion = auth.version
+    const beforeForDraft = before.filter((book) => booksForVersion(authVersion).includes(book))
+    const afterForDraft = settings.books.filter((book) => booksForVersion(authVersion).includes(book))
+    // 改到完胜默写当前学段时，清掉旧范围的未完成草稿；只改另一学段则保留
+    if (!sameBooks(beforeForDraft, afterForDraft)) await deleteDraft(auth.userId)
+
+    const allowed = requestedVersion ? booksForVersion(requestedVersion) : null
+    const books = allowed
+      ? settings.books.filter((book) => allowed.includes(book))
+      : settings.books
+    return NextResponse.json({ books })
   } catch (error) {
     console.error('Error updating shared book scope:', error)
     return NextResponse.json({ error: '保存册次设置失败' }, { status: 500 })

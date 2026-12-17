@@ -31,7 +31,7 @@ import {
 import { cn } from '@/lib/utils'
 import { accuracy, formatDuration, shuffle } from '@/lib/games'
 import { preparePolyQuestion, type PolyQuestion } from '@/lib/poly'
-import { buildGameBookScope, isBookInScope, loadGameSettings, type PolySettings } from '@/lib/game-settings'
+import { buildSharedGameBookScope, effectiveBooksForVersion, loadGameSettings, type PolySettings } from '@/lib/game-settings'
 import { useBookScope } from './use-book-scope'
 import { GameScopeControl } from './game-scope-control'
 import { Meter, PlayerTag, StatChip } from './game-ui'
@@ -126,7 +126,8 @@ function HighlightChar({ text, char }: { text: string; char: string }) {
 export function PolyGame() {
   const { version } = useVersion()
   const { session, isLoading: sessionLoading } = useSession()
-  const bookScope = useBookScope(version)
+  const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
+  const bookScope = useBookScope()
   const sharedBooks = bookScope.books ?? []
   const bookScopeLoading = bookScope.isLoading
   const { questions, error } = usePolyQuestions(version)
@@ -173,9 +174,12 @@ export function PolyGame() {
   }
 
   function beginGame(settings: PolySettings, override?: PolyQuestion[]) {
-    const scope = buildGameBookScope(version, session.grade, sharedBooks)
+    const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks)
+    const contentBooks = effectiveBooksForVersion(scope, version)
     const sourcePool = (questions ?? []).filter(
-      (question) => question.version === version && isBookInScope(scope, question.grade),
+      (question) =>
+        question.version === version &&
+        (contentBooks === null || contentBooks.includes(question.grade)),
     )
     const count = settings.count || 10
     const source = shuffle(override ?? sourcePool).slice(0, count)
@@ -225,7 +229,7 @@ export function PolyGame() {
       mode: saved.mode,
       count: saved.count,
     })
-  }, [phase, questions, error, version, sessionLoading, session.grade, bookScopeLoading])
+  }, [phase, questions, error, version, sessionLoading, session.grade, session.version, bookScopeLoading])
 
   const advancePlayer = useCallback((playerId: number) => {
     const pending = advanceTimers.current.get(playerId)
@@ -491,8 +495,7 @@ function PolyBoard({
   const acc = doneCount > 0 ? `${accuracy(player.correct, doneCount)}%` : '—'
 
   return (
-    <Card className="gap-4" data-player={duel ? player.label : 'solo'}>
-      <CardContent className="space-y-3">
+    <div className="space-y-3" data-player={duel ? player.label : 'solo'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           {duel ? (
             <PlayerTag
@@ -624,8 +627,7 @@ function PolyBoard({
             ) : null}
           </>
         )}
-      </CardContent>
-    </Card>
+    </div>
   )
 }
 

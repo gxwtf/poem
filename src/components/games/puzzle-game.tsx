@@ -41,7 +41,7 @@ import {
   type PlacedWord,
   type PuzzleCell,
 } from '@/lib/puzzles'
-import { buildGameBookScope, isBookInScope, loadGameSettings, type PuzzleSettings } from '@/lib/game-settings'
+import { buildSharedGameBookScope, effectiveBooksForVersion, loadGameSettings, type PuzzleSettings } from '@/lib/game-settings'
 import { useBookScope } from './use-book-scope'
 import { GameScopeControl } from './game-scope-control'
 import { Meter, StatChip } from './game-ui'
@@ -70,7 +70,8 @@ function isCommonHan(char: string): boolean {
 export function PuzzleGame() {
   const { version } = useVersion()
   const { session, isLoading: sessionLoading } = useSession()
-  const bookScope = useBookScope(version)
+  const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
+  const bookScope = useBookScope()
   const sharedBooks = bookScope.books ?? []
   const bookScopeLoading = bookScope.isLoading
   const { puzzles, error } = usePuzzles(version)
@@ -131,9 +132,12 @@ export function PuzzleGame() {
   }, [phase, puzzle, status, inputs, checked, startedAt])
 
   function beginGame(settings: PuzzleSettings) {
-    const scope = buildGameBookScope(version, session.grade, sharedBooks)
+    const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks)
+    const contentBooks = effectiveBooksForVersion(scope, version)
     const sourcePool = (puzzles ?? []).filter(
-      (item) => item.version === version && isBookInScope(scope, item.grade),
+      (item) =>
+        item.version === version &&
+        (contentBooks === null || contentBooks.includes(item.grade)),
     )
     const target = settings.words || 5
     const generated = createPuzzle(sourcePool, target, { maxDim: 13, maxAttempts: 24 })
@@ -180,7 +184,7 @@ export function PuzzleGame() {
       mode: saved.mode,
       words: saved.words,
     })
-  }, [phase, puzzles, error, version, sessionLoading, session.grade, bookScopeLoading])
+  }, [phase, puzzles, error, version, sessionLoading, session.grade, session.version, bookScopeLoading])
 
   function clearBoard() {
     if (status !== 'playing') return
@@ -526,8 +530,7 @@ export function PuzzleGame() {
       ) : puzzle ? (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="space-y-4">
-            <Card className="gap-4">
-              <CardContent className="space-y-3">
+            <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Badge variant="secondary" className="rounded-full">
@@ -670,8 +673,7 @@ export function PuzzleGame() {
                 ) : null}
 
                 {showReview ? renderReview() : null}
-              </CardContent>
-            </Card>
+            </div>
           </div>
 
           <div className="space-y-4">

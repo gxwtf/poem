@@ -55,7 +55,7 @@ export const DEFAULT_GAME_SETTINGS: GameSettingsMap = {
 }
 
 const STORAGE_KEY = 'poem-game-settings-v1'
-/** 游客的共享册次（按学段分别存）；登录用户的册次存在账号上，与完胜默写/首页推荐共用 */
+/** 游客的共享册次（初中+高中全部册次）；登录用户存在账号上，与完胜默写/首页推荐共用 */
 const BOOK_SCOPE_STORAGE_KEY = 'poem-book-scope-v1'
 const PRACTICE_MODES = new Set<PracticeMode>(['solo', 'duel'])
 const PUZZLE_MODES = new Set<PuzzleMode>(['easy', 'hard'])
@@ -93,6 +93,18 @@ export const GRID_SIZE_OPTIONS = [3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({
   value: String(n),
   label: String(n),
 }))
+
+/** 所有册次（初中+高中） */
+export function allGameBooks(): string[] {
+  return [...booksForVersion('junior'), ...booksForVersion('senior')]
+}
+
+/** 共享选择器里让当前账号学段的册次排在前面 */
+export function allGameBooksFor(version: GameVersion): string[] {
+  const junior = booksForVersion('junior')
+  const senior = booksForVersion('senior')
+  return version === 'junior' ? [...junior, ...senior] : [...senior, ...junior]
+}
 
 function asObject(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' ? (value as Record<string, unknown>) : {}
@@ -195,27 +207,18 @@ export function saveGameSettings(settings: GameSettingsMap): boolean {
   }
 }
 
-function normalizeBookList(version: GameVersion, books: unknown): string[] {
+function normalizeBookList(books: unknown): string[] {
   if (!Array.isArray(books)) return []
   const picked = new Set(books.filter((book): book is string => typeof book === 'string'))
-  return booksForVersion(version).filter((book) => picked.has(book))
+  return allGameBooks().filter((book) => picked.has(book))
 }
 
-/**
- * 游客的共享册次选择（登录用户改走 /api/book-scope）。
- * 旧版本把册次放在每个游戏自己的 grade 字段里，这里顺手兼容迁移一次。
- */
-export function loadLocalBookScope(version: GameVersion): string[] {
+function legacyGameBooks(): string[] {
   if (typeof window === 'undefined') return []
   try {
-    const raw = window.localStorage.getItem(BOOK_SCOPE_STORAGE_KEY)
-    if (raw) {
-      const data = asObject(JSON.parse(raw))
-      return normalizeBookList(version, data[version])
-    }
-    const legacyRaw = window.localStorage.getItem(STORAGE_KEY)
-    if (!legacyRaw) return []
-    const legacy = asObject(JSON.parse(legacyRaw))
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    if (!raw) return []
+    const legacy = asObject(JSON.parse(raw))
     const picked = new Set<string>()
     for (const key of ['match', 'flash', 'poly', 'puzzle']) {
       const item = asObject(legacy[key])
@@ -224,21 +227,44 @@ export function loadLocalBookScope(version: GameVersion): string[] {
       }
       if (typeof item.grade === 'string' && item.grade !== 'all') picked.add(item.grade)
     }
-    const migrated = normalizeBookList(version, [...picked])
-    if (migrated.length > 0) saveLocalBookScope(version, migrated)
+    return [...picked]
+  } catch {
+    return []
+  }
+}
+
+/**
+ * 游客的共享册次（初中+高中全部册次；登录用户改走 /api/book-scope）。
+ * 兼容旧版本按学段分开存、以及更早存在每个游戏 grade 字段里的数据。
+ */
+export function loadLocalBookScope(): string[] {
+  if (typeof window === 'undefined') return []
+  try {
+    const raw = window.localStorage.getItem(BOOK_SCOPE_STORAGE_KEY)
+    if (raw) {
+      const parsed: unknown = JSON.parse(raw)
+      if (Array.isArray(parsed)) return normalizeBookList(parsed)
+      const data = asObject(parsed)
+      if (Array.isArray(data.books)) return normalizeBookList(data.books)
+      const merged = [
+        ...(Array.isArray(data.junior) ? data.junior : []),
+        ...(Array.isArray(data.senior) ? data.senior : []),
+      ]
+      const migrated = normalizeBookList(merged)
+      if (migrated.length > 0) return migrated
+    }
+    const migrated = normalizeBookList(legacyGameBooks())
+    if (migrated.length > 0) saveLocalBookScope(migrated)
     return migrated
   } catch {
     return []
   }
 }
 
-export function saveLocalBookScope(version: GameVersion, books: string[]): boolean {
+export function saveLocalBookScope(books: string[]): boolean {
   if (typeof window === 'undefined') return false
   try {
-    const raw = window.localStorage.getItem(BOOK_SCOPE_STORAGE_KEY)
-    const data = raw ? asObject(JSON.parse(raw)) : {}
-    data[version] = normalizeBookList(version, books)
-    window.localStorage.setItem(BOOK_SCOPE_STORAGE_KEY, JSON.stringify(data))
+    window.localStorage.setItem(BOOK_SCOPE_STORAGE_KEY, JSON.stringify(normalizeBookList(books)))
     return true
   } catch {
     return false
@@ -269,18 +295,40 @@ function scopeFrom(params: {
   }
 }
 
-/** 当前学段小游戏的册次范围；customBooks 来自登录账号的共享册次或游客本地共享册次 */
-export function buildGameBookScope(
-  version: GameVersion,
+/**
+ * 共享册次选择器（登录账号或游客本机）。选项含初中+高中全部册次，
+ * 默认仍按账号学段+年级推出（完胜默写忽略另一学段的册次）。
+ */
+export function buildSharedGameBookScope(
+  accountVersion: GameVersion,
   grade: number,
   customBooks: string[],
 ): DictationScope {
   return scopeFrom({
-    version,
+    version: accountVersion,
     grade,
-    allowed: booksForVersion(version),
+    allowed: allGameBooksFor(accountVersion),
     customBooks,
   })
+}
+
+/**
+ * 某款游戏当前学段真正可用的册次：
+ * - 共享册次在当前学段有交集时取交集；
+ * - 否则回退到当前学段的年级默认；再没有就放开当前学段全部册次。
+ * 例：共享里只选了初中册次，在高中版游戏里不生效，也不会把题池抽空。
+ */
+export function effectiveBooksForVersion(
+  scope: DictationScope,
+  version: GameVersion,
+): string[] | null {
+  const wanted = scope.effectiveBooks
+  if (wanted === null) return null
+  const allowed = booksForVersion(version)
+  const usable = allowed.filter((book) => wanted.includes(book))
+  if (usable.length > 0) return usable
+  const fallback = defaultBooksFor(scope.grade, scope.semester, version)
+  return fallback && fallback.length > 0 ? fallback : null
 }
 
 /** 当前数据是否在生效册次里；null 表示不限 */

@@ -140,6 +140,35 @@ export async function updateSettings(
 }
 
 /**
+ * 整体替换用户的共享册次（初中+高中全部册次）。
+ * 完胜默写自己仍按学段读写；这个入口用于小游戏里的“全站共享册次”选择器。
+ */
+export async function replaceBookSelection(
+    userId: number,
+    books: unknown
+): Promise<PerfectDictationSettings> {
+    const current = await getOrCreateSettings(userId)
+    const allowed = [...booksForVersion("junior"), ...booksForVersion("senior")]
+    const picked = new Set(
+        Array.isArray(books)
+            ? books.filter((book): book is string => typeof book === "string")
+            : []
+    )
+    const next = allowed.filter((book) => picked.has(book))
+    const row = await prisma.perfectDictationSetting.upsert({
+        where: { userId },
+        update: { books: next },
+        create: {
+            userId,
+            dailyCount: current.dailyCount,
+            mode: current.mode,
+            books: next,
+        },
+    })
+    return normalizeSettings(row)
+}
+
+/**
  * 解析本次出题范围：
  * - 默认册次由「年级 + 当前学期」推出（高一上=必修上，高二上=选必上+选必中，高三=不限…）；
  * - 用户在「完胜默写」里自选过册次则用自选（空数组仍按默认）。

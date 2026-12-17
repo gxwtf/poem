@@ -37,7 +37,7 @@ import {
   pickCards,
   type GameCard,
 } from '@/lib/games'
-import { buildGameBookScope, isBookInScope, loadGameSettings, type FlashSettings } from '@/lib/game-settings'
+import { buildSharedGameBookScope, effectiveBooksForVersion, loadGameSettings, type FlashSettings } from '@/lib/game-settings'
 import { useBookScope } from './use-book-scope'
 import { GameScopeControl } from './game-scope-control'
 import { Meter, PlayerTag, StatChip } from './game-ui'
@@ -138,7 +138,8 @@ function ClueText({ clue, word }: { clue: string; word: string }) {
 export function FlashGame() {
   const { version } = useVersion()
   const { session, isLoading: sessionLoading } = useSession()
-  const bookScope = useBookScope(version)
+  const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
+  const bookScope = useBookScope()
   const sharedBooks = bookScope.books ?? []
   const bookScopeLoading = bookScope.isLoading
   const { cards, error } = useGameCards(version)
@@ -185,9 +186,12 @@ export function FlashGame() {
   }
 
   function beginGame(settings: FlashSettings, override?: GameCard[]) {
-    const scope = buildGameBookScope(version, session.grade, sharedBooks)
+    const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks)
+    const contentBooks = effectiveBooksForVersion(scope, version)
     const sourcePool = (cards ?? []).filter(
-      (card) => card.version === version && isBookInScope(scope, card.grade),
+      (card) =>
+        card.version === version &&
+        (contentBooks === null || contentBooks.includes(card.grade)),
     )
     if (pickCards(sourcePool, 4).length < 4) {
       toast.error('当前范围词卡太少，请返回游戏中心调整范围')
@@ -241,7 +245,7 @@ export function FlashGame() {
       mode: saved.mode,
       count: saved.count,
     })
-  }, [phase, cards, error, version, sessionLoading, session.grade, bookScopeLoading])
+  }, [phase, cards, error, version, sessionLoading, session.grade, session.version, bookScopeLoading])
 
   const advancePlayer = useCallback((playerId: number) => {
     const pending = advanceTimers.current.get(playerId)
@@ -504,8 +508,7 @@ function FlashBoard({
   const acc = doneCount > 0 ? `${accuracy(player.correct, doneCount)}%` : '—'
 
   return (
-    <Card className="gap-4" data-player={duel ? player.label : 'solo'}>
-      <CardContent className="space-y-3">
+    <div className="space-y-3" data-player={duel ? player.label : 'solo'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           {duel ? (
             <PlayerTag
@@ -630,8 +633,7 @@ function FlashBoard({
             ) : null}
           </>
         )}
-      </CardContent>
-    </Card>
+    </div>
   )
 }
 

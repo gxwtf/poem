@@ -36,7 +36,7 @@ import {
   shuffle,
   type GameCard,
 } from '@/lib/games'
-import { buildGameBookScope, isBookInScope, loadGameSettings, type MatchSettings } from '@/lib/game-settings'
+import { buildSharedGameBookScope, effectiveBooksForVersion, loadGameSettings, type MatchSettings } from '@/lib/game-settings'
 import { useBookScope } from './use-book-scope'
 import { GameScopeControl } from './game-scope-control'
 import { Meter, PlayerTag, StatChip } from './game-ui'
@@ -126,7 +126,8 @@ function uniqueCards(cards: GameCard[]): GameCard[] {
 export function MatchGame() {
   const { version } = useVersion()
   const { session, isLoading: sessionLoading } = useSession()
-  const bookScope = useBookScope(version)
+  const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
+  const bookScope = useBookScope()
   const sharedBooks = bookScope.books ?? []
   const bookScopeLoading = bookScope.isLoading
   const { cards, error } = useGameCards(version)
@@ -172,9 +173,12 @@ export function MatchGame() {
   }
 
   function beginGame(settings: MatchSettings, override?: GameCard[]) {
-    const scope = buildGameBookScope(version, session.grade, sharedBooks)
+    const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks)
+    const contentBooks = effectiveBooksForVersion(scope, version)
     const sourcePool = (cards ?? []).filter(
-      (card) => card.version === version && isBookInScope(scope, card.grade),
+      (card) =>
+        card.version === version &&
+        (contentBooks === null || contentBooks.includes(card.grade)),
     )
     const count = settings.pairs || 8
     const source = pickCards(override ?? sourcePool, count)
@@ -217,7 +221,7 @@ export function MatchGame() {
       mode: saved.mode,
       pairs: saved.pairs,
     })
-  }, [phase, cards, error, version, sessionLoading, session.grade, bookScopeLoading])
+  }, [phase, cards, error, version, sessionLoading, session.grade, session.version, bookScopeLoading])
 
   function handleTileClick(playerId: number, key: string) {
     if (phase !== 'playing') return
@@ -448,8 +452,7 @@ function MatchBoard({
   const elapsed = elapsedMs(player, now)
   const finished = player.finishedAt !== null
   return (
-    <Card className="gap-4" data-player={duel ? player.label : 'solo'}>
-      <CardContent className="space-y-3">
+    <div className="space-y-3" data-player={duel ? player.label : 'solo'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           {duel ? (
             <PlayerTag
@@ -504,8 +507,7 @@ function MatchBoard({
             )
           })}
         </div>
-      </CardContent>
-    </Card>
+    </div>
   )
 }
 
