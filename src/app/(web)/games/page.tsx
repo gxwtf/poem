@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Grid3x3, Layers, Shuffle, Zap } from 'lucide-react'
+import { ArrowRight, Grid3x3, Layers, LayoutGrid, Shuffle, Zap } from 'lucide-react'
 
 import { SiteHeader } from '@/components/site-header'
 import { Badge } from '@/components/ui/badge'
@@ -35,6 +35,13 @@ const games = [
     icon: Layers,
   },
   {
+    href: '/games/puzzle',
+    title: '诗文填字',
+    description: '根据篇名和字数线索，把散落的字填回横向、纵向交叉的诗句里。',
+    tag: '纵横填字',
+    icon: LayoutGrid,
+  },
+  {
     href: '/gridgame',
     title: '诗词九宫格',
     description: '从九宫格里依次挑字，拼出完整的诗句。',
@@ -55,7 +62,7 @@ export default function GamesPage() {
               用配对、四选一的方式熟记古诗文里的重点字词。所有游戏都支持手机与深浅色模式。
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {games.map((game) => (
               <Card
                 key={game.href}
@@ -87,7 +94,7 @@ export default function GamesPage() {
             ))}
           </div>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            词卡与知识数据来自本站古诗文篇目的课下注释、逐句注释与知识梳理；部分词条及一词多义题库经授权补充自曹馨宁老师设计的《文言知识小游戏》，并做了人工审校。
+            词卡、一词多义题库与填字用句来自本站古诗文篇目的课下注释、逐句注释与原文；部分词条、易错字及少量内容经授权补充自曹馨宁老师设计的《文言知识小游戏》，并做了人工审校。
           </p>
         </div>
       </div>

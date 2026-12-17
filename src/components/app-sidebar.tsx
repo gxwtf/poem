@@ -150,6 +150,10 @@ const data = {
                     url: "/games/poly",
                 },
                 {
+                    title: "诗文填字",
+                    url: "/games/puzzle",
+                },
+                {
                     title: "诗词九宫格",
                     url: "/gridgame",
                 },

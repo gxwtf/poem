@@ -487,3 +487,93 @@ console.log('poly written:', POLY_OUTPUT, {
   byGrade: polyByGrade,
   byOptions: polyByOptions,
 })
+
+// ---------- 诗文填字：从本站诗文原文抽取 4–9 字的句子/分句 ----------
+const EXAMPLE_PUZZLES_FILE = path.join(ROOT, 'scripts/game-data/example-puzzles.json')
+const PUZZLE_OUTPUT = path.join(ROOT, 'src/data/games/puzzles.json')
+const COMMON_HAN_RE = /^[\u4e00-\u9fff]+$/u
+const PUZZLE_SPLIT_RE = /[，。！？；：、,.!?;:…—“”‘’《》〈〉（）()【】「」『』\s·・]+/
+const examplePuzzles = fs.existsSync(EXAMPLE_PUZZLES_FILE)
+  ? JSON.parse(fs.readFileSync(EXAMPLE_PUZZLES_FILE, 'utf8'))
+  : []
+function parsePuzzleMarks(rawMarks) {
+  return String(rawMarks || '')
+    .split(';')
+    .map((part) => part.split('|').map((x) => x.trim()))
+    .filter((parts) => parts.length >= 3 && parts[0] && parts[1])
+    .map(([w, r, ...rest]) => ({ w, r, n: rest.join('|') }))
+}
+const puzzleByLine = new Map()
+for (const poem of poems) {
+  if (!poem.grade) continue
+  const version = JUNIOR_GRADES.has(poem.grade) ? 'junior' : 'senior'
+  for (const sentence of poem.sentences) {
+    for (const raw of sentence.text.split(PUZZLE_SPLIT_RE)) {
+      const line = raw.trim()
+      if (!COMMON_HAN_RE.test(line)) continue
+      const len = charLen(line)
+      if (len < 4 || len > 9 || puzzleByLine.has(line)) continue
+      puzzleByLine.set(line, {
+        id: hashId('puzzle', line),
+        line,
+        title: poem.title,
+        grade: poem.grade,
+        version,
+        marks: [],
+      })
+    }
+  }
+}
+for (const item of examplePuzzles) {
+  const line = String(item.line || '').trim()
+  if (!COMMON_HAN_RE.test(line)) continue
+  const len = charLen(line)
+  if (len < 4 || len > 9) continue
+  const marks = parsePuzzleMarks(item.marks)
+  const existing = puzzleByLine.get(line)
+  if (existing) {
+    if (marks.length) existing.marks = marks
+    continue
+  }
+  const grade = normGrade(item.grade)
+  if (!GRADE_ORDER.includes(grade)) continue
+  const version = JUNIOR_GRADES.has(grade) ? 'junior' : 'senior'
+  puzzleByLine.set(line, {
+    id: hashId('puzzle', line),
+    line,
+    title: String(item.title || '').trim(),
+    grade,
+    version,
+    marks,
+  })
+}
+const puzzles = [...puzzleByLine.values()].sort((a, b) => {
+  const va = a.version === 'junior' ? 0 : 1
+  const vb = b.version === 'junior' ? 0 : 1
+  if (va !== vb) return va - vb
+  const ga = GRADE_ORDER.indexOf(a.grade)
+  const gb = GRADE_ORDER.indexOf(b.grade)
+  if (ga !== gb) return ga - gb
+  if (a.title !== b.title) return a.title.localeCompare(b.title, 'zh-Hans-CN')
+  return a.line.localeCompare(b.line, 'zh-Hans-CN')
+})
+fs.mkdirSync(path.dirname(PUZZLE_OUTPUT), { recursive: true })
+fs.writeFileSync(PUZZLE_OUTPUT, JSON.stringify(puzzles) + '\n')
+const puzzleByVersion = { junior: 0, senior: 0 }
+const puzzleByGrade = {}
+const puzzleByLength = {}
+let puzzleWithMarks = 0
+for (const p of puzzles) {
+  puzzleByVersion[p.version]++
+  puzzleByGrade[p.grade] = (puzzleByGrade[p.grade] || 0) + 1
+  const len = charLen(p.line)
+  puzzleByLength[len] = (puzzleByLength[len] || 0) + 1
+  if (p.marks?.length) puzzleWithMarks++
+}
+console.log('puzzles written:', PUZZLE_OUTPUT, {
+  total: puzzles.length,
+  byVersion: puzzleByVersion,
+  byGrade: puzzleByGrade,
+  byLength: puzzleByLength,
+  withMarks: puzzleWithMarks,
+})
