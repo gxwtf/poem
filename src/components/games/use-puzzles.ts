@@ -1,18 +1,18 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import type { GameVersion } from '@/lib/games'
+import type { GameDataVersion } from '@/lib/games'
 import type { PuzzleLine } from '@/lib/puzzles'
 
-const cache = new Map<GameVersion, PuzzleLine[]>()
-const pending = new Map<GameVersion, Promise<PuzzleLine[]>>()
+const cache = new Map<GameDataVersion, PuzzleLine[]>()
+const pending = new Map<GameDataVersion, Promise<PuzzleLine[]>>()
 
-function loadPuzzles(version: GameVersion): Promise<PuzzleLine[]> {
+function loadPuzzles(version: GameDataVersion): Promise<PuzzleLine[]> {
   const cached = cache.get(version)
   if (cached) return Promise.resolve(cached)
   const inflight = pending.get(version)
   if (inflight) return inflight
-  const promise = fetch(`/api/games/puzzles?version=${version}`)
+  const promise = fetch(version === 'all' ? '/api/games/puzzles' : `/api/games/puzzles?version=${version}`)
     .then(async (response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
       const data = (await response.json()) as PuzzleLine[]
@@ -27,12 +27,19 @@ function loadPuzzles(version: GameVersion): Promise<PuzzleLine[]> {
   return promise
 }
 
-export function usePuzzles(version: GameVersion) {
-  const [puzzles, setPuzzles] = useState<PuzzleLine[] | null>(() => cache.get(version) ?? null)
+export function usePuzzles(version: GameDataVersion | null) {
+  const [puzzles, setPuzzles] = useState<PuzzleLine[] | null>(() =>
+    version ? cache.get(version) ?? null : null,
+  )
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
+    if (!version) {
+      setPuzzles(null)
+      setError(null)
+      return
+    }
     const cached = cache.get(version)
     if (cached) {
       setPuzzles(cached)

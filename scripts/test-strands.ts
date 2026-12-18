@@ -111,6 +111,10 @@ const juniorPool = filterStrandsForScope(data, 'junior', ['七上', '七下'])
 assert.ok(juniorPool.length > 0)
 assert.ok(juniorPool.every((item) => item.version === 'junior' && ['七上', '七下'].includes(item.grade)))
 assert.ok(filterStrandsForScope(data, 'senior', ['七上']).length === 0)
+const crossVersionPool = filterStrandsForScope(data, ['junior', 'senior'], ['七上', '必修上'])
+assert.ok(crossVersionPool.length > 0)
+assert.ok(crossVersionPool.every((item) => ['七上', '必修上'].includes(item.grade)))
+assert.deepEqual([...new Set(crossVersionPool.map((item) => item.version))].sort(), ['junior', 'senior'])
 const picked = pickStrandsPuzzles(juniorPool, 10, [], rng(7))
 assert.equal(picked.length, 10)
 assert.equal(new Set(picked.map((item) => item.title)).size, 10, '抽题应先避免同篇重复')
@@ -131,6 +135,18 @@ for (const source of STRANDS_MIXED_SOURCES) {
   const g7 = filterStrandsMixedLines(mixedData[source], source, 'junior', ['七上'])
   assert.ok(g7.length > 0)
   assert.ok(g7.every((line) => line.grade === '七上' && line.version === 'junior'))
+  const crossVersionLines = filterStrandsMixedLines(
+    mixedData[source],
+    source,
+    ['junior', 'senior'],
+    ['七上', '必修上'],
+  )
+  assert.ok(crossVersionLines.length > 0)
+  assert.ok(crossVersionLines.every((line) => ['七上', '必修上'].includes(line.grade)))
+  assert.deepEqual(
+    [...new Set(crossVersionLines.map((line) => line.version))].sort(),
+    ['junior', 'senior'],
+  )
   const pickedLines = pickStrandsMixedLines(g7, 8, rng(900 + STRANDS_MIXED_SOURCES.indexOf(source)))
   assert.equal(pickedLines.length, 8, `${source} 七上 应能混出 8 句`)
   assert.ok(new Set(pickedLines.map((line) => line.title)).size >= 2)

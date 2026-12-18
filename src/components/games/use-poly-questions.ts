@@ -1,18 +1,18 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import type { GameVersion } from '@/lib/games'
+import type { GameDataVersion } from '@/lib/games'
 import type { PolyQuestion } from '@/lib/poly'
 
-const cache = new Map<GameVersion, PolyQuestion[]>()
-const pending = new Map<GameVersion, Promise<PolyQuestion[]>>()
+const cache = new Map<GameDataVersion, PolyQuestion[]>()
+const pending = new Map<GameDataVersion, Promise<PolyQuestion[]>>()
 
-function loadQuestions(version: GameVersion): Promise<PolyQuestion[]> {
+function loadQuestions(version: GameDataVersion): Promise<PolyQuestion[]> {
   const cached = cache.get(version)
   if (cached) return Promise.resolve(cached)
   const inflight = pending.get(version)
   if (inflight) return inflight
-  const promise = fetch(`/api/games/poly?version=${version}`)
+  const promise = fetch(version === 'all' ? '/api/games/poly' : `/api/games/poly?version=${version}`)
     .then(async (response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
       const data = (await response.json()) as PolyQuestion[]
@@ -27,14 +27,19 @@ function loadQuestions(version: GameVersion): Promise<PolyQuestion[]> {
   return promise
 }
 
-export function usePolyQuestions(version: GameVersion) {
+export function usePolyQuestions(version: GameDataVersion | null) {
   const [questions, setQuestions] = useState<PolyQuestion[] | null>(
-    () => cache.get(version) ?? null,
+    () => (version ? cache.get(version) ?? null : null),
   )
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
+    if (!version) {
+      setQuestions(null)
+      setError(null)
+      return
+    }
     const cached = cache.get(version)
     if (cached) {
       setQuestions(cached)

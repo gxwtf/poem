@@ -1,17 +1,17 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import type { GameCard, GameVersion } from '@/lib/games'
+import type { GameCard, GameDataVersion } from '@/lib/games'
 
-const cache = new Map<GameVersion, GameCard[]>()
-const pending = new Map<GameVersion, Promise<GameCard[]>>()
+const cache = new Map<GameDataVersion, GameCard[]>()
+const pending = new Map<GameDataVersion, Promise<GameCard[]>>()
 
-function loadCards(version: GameVersion): Promise<GameCard[]> {
+function loadCards(version: GameDataVersion): Promise<GameCard[]> {
   const cached = cache.get(version)
   if (cached) return Promise.resolve(cached)
   const inflight = pending.get(version)
   if (inflight) return inflight
-  const promise = fetch(`/api/games/cards?version=${version}`)
+  const promise = fetch(version === 'all' ? '/api/games/cards' : `/api/games/cards?version=${version}`)
     .then(async (response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
       const data = (await response.json()) as GameCard[]
@@ -26,12 +26,19 @@ function loadCards(version: GameVersion): Promise<GameCard[]> {
   return promise
 }
 
-export function useGameCards(version: GameVersion) {
-  const [cards, setCards] = useState<GameCard[] | null>(() => cache.get(version) ?? null)
+export function useGameCards(version: GameDataVersion | null) {
+  const [cards, setCards] = useState<GameCard[] | null>(() =>
+    version ? cache.get(version) ?? null : null,
+  )
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
+    if (!version) {
+      setCards(null)
+      setError(null)
+      return
+    }
     const cached = cache.get(version)
     if (cached) {
       setCards(cached)

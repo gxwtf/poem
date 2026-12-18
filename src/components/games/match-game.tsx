@@ -24,7 +24,7 @@ import {
   shuffle,
   type GameCard,
 } from '@/lib/games'
-import { buildSharedGameBookScope, effectiveBooksForVersion, loadGameSettings, type MatchSettings } from '@/lib/game-settings'
+import { buildSharedGameBookScope, gamePoolForScope, loadGameSettings, type MatchSettings } from '@/lib/game-settings'
 import { useBookScope } from './use-book-scope'
 import { GameScopeControl } from './game-scope-control'
 import { GameProgressRow, GameSummary, GameTopBar } from './game-shell'
@@ -119,7 +119,16 @@ export function MatchGame() {
   const bookScope = useBookScope()
   const sharedBooks = bookScope.books ?? []
   const bookScopeLoading = bookScope.isLoading
-  const { cards, error } = useGameCards(version)
+  const gamePool = gamePoolForScope(
+    buildSharedGameBookScope(accountVersion, session.grade, sharedBooks),
+    version,
+  )
+  const dataVersion = bookScopeLoading
+    ? null
+    : gamePool.versions.length === 2
+      ? 'all'
+      : gamePool.versions[0]
+  const { cards, error } = useGameCards(dataVersion)
   const wrongBook = useWrongBook()
 
   const [phase, setPhase] = useState<Phase>('loading')
@@ -160,12 +169,10 @@ export function MatchGame() {
   }
 
   function beginGame(settings: MatchSettings, override?: GameCard[]) {
-    const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks)
-    const contentBooks = effectiveBooksForVersion(scope, version)
     const sourcePool = (cards ?? []).filter(
       (card) =>
-        card.version === version &&
-        (contentBooks === null || contentBooks.includes(card.grade)),
+        gamePool.versions.includes(card.version) &&
+        (gamePool.books === null || gamePool.books.includes(card.grade)),
     )
     const count = settings.pairs || 8
     const source = pickCards(override ?? sourcePool, count)
@@ -207,7 +214,7 @@ export function MatchGame() {
       mode: saved.mode,
       pairs: saved.pairs,
     })
-  }, [phase, cards, error, version, sessionLoading, session.grade, session.version, bookScopeLoading])
+  }, [phase, cards, error, dataVersion, sharedBooks, sessionLoading, session.grade, session.version, bookScopeLoading])
 
   function handleTileClick(playerId: number, key: string) {
     if (phase !== 'playing') return

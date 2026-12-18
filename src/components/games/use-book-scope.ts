@@ -55,11 +55,14 @@ export function useBookScope() {
     (loggedIn ? swrLoading || swrValidating || (!data && !error) : guestBooks === null)
 
   // 以前只按当前版本回退时，游客选了另一学段的册次会出现「看起来选初中、实际出高中」。
-  // 每次加载共享册次后也校正一次，让已经保存在手机上的旧选择立即生效。
+  // 每次加载共享册次后也校正一次；重新载入当前页，确保已经开始的旧局也换成对应学段。
   useEffect(() => {
     if (isLoading || !books) return
     const nextVersion = versionForBookSelection(books, version)
-    if (nextVersion !== version) syncVersionPreference(nextVersion)
+    if (nextVersion !== version) {
+      syncVersionPreference(nextVersion)
+      window.location.reload()
+    }
   }, [books, isLoading, version])
 
   async function update(nextBooks: string[]) {

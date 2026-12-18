@@ -1,7 +1,7 @@
 "use client"
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import { BreakSentenceGame } from '@/components/games/break-sentence-game'
 import { useStrands } from '@/components/games/use-strands'
@@ -11,7 +11,7 @@ import { SiteHeader } from '@/components/site-header'
 import { useVersion } from '@/components/version-provider'
 import {
   buildSharedGameBookScope,
-  effectiveBooksForVersion,
+  gamePoolForScope,
 } from '@/lib/game-settings'
 import useSession from '@/lib/use-session'
 
@@ -24,7 +24,14 @@ export default function BreakSentenceIndexPage() {
   const { version } = useVersion()
   const { session, isLoading: sessionLoading } = useSession()
   const bookScope = useBookScope()
-  const { items, error: itemsError } = useStrands(version)
+  const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
+  const gameScope = useMemo(
+    () => buildSharedGameBookScope(accountVersion, session.grade, bookScope.books ?? []),
+    [accountVersion, bookScope.books, session.grade],
+  )
+  const gamePool = useMemo(() => gamePoolForScope(gameScope, version), [gameScope, version])
+  const dataVersion = gamePool.versions.length === 2 ? 'all' : gamePool.versions[0]
+  const { items, error: itemsError } = useStrands(bookScope.isLoading ? null : dataVersion)
   const [picked, setPicked] = useState<PickedPoem | null>(null)
   const [excludeTitle, setExcludeTitle] = useState<string | null>(null)
   const [pickError, setPickError] = useState<string | null>(null)
@@ -32,38 +39,38 @@ export default function BreakSentenceIndexPage() {
   useEffect(() => {
     if (sessionLoading || bookScope.isLoading || !items) return
 
-    const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
-    const scope = buildSharedGameBookScope(accountVersion, session.grade, bookScope.books ?? [])
-    const books = effectiveBooksForVersion(scope, version)
-    const titles = Array.from(
-      new Set(
+    const candidates = Array.from(
+      new Map(
         items
           .filter(
             (item) =>
-              item.version === version &&
+              gamePool.versions.includes(item.version) &&
               Boolean(item.grade) &&
-              (books === null || books.includes(item.grade)),
+              (gamePool.books === null || gamePool.books.includes(item.grade)),
           )
-          .map((item) => item.title),
-      ),
+          .map((item) => [`${item.version}|${item.title}`, item] as const),
+      ).values(),
     )
 
-    if (titles.length === 0) {
+    if (candidates.length === 0) {
       setPicked(null)
       setPickError('当前册次没有可用的断句篇目，请回游戏中心调整范围。')
       return
     }
 
     setPickError(null)
-    if (picked && picked.version === version) return
-    const choices = excludeTitle ? titles.filter((title) => title !== excludeTitle) : titles
-    const pool = choices.length > 0 ? choices : titles
-    const title = pool[Math.floor(Math.random() * pool.length)]
-    setPicked({ version, title })
+    if (picked && gamePool.versions.includes(picked.version)) return
+    const choices = excludeTitle
+      ? candidates.filter((item) => item.title !== excludeTitle)
+      : candidates
+    const pool = choices.length > 0 ? choices : candidates
+    const chosen = pool[Math.floor(Math.random() * pool.length)]
+    setPicked({ version: chosen.version, title: chosen.title })
   }, [
     bookScope.books,
     bookScope.isLoading,
     excludeTitle,
+    gamePool,
     items,
     picked,
     session.grade,
@@ -72,7 +79,7 @@ export default function BreakSentenceIndexPage() {
     version,
   ])
 
-  const active = picked && picked.version === version ? picked : null
+  const active = picked && gamePool.versions.includes(picked.version) ? picked : null
   const message = itemsError || pickError
 
   return (

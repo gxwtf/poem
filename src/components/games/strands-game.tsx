@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight,
   BookOpenText,
@@ -20,7 +20,7 @@ import { Meta } from '@/components/poem-meta'
 import useSession from '@/lib/use-session'
 import {
   buildSharedGameBookScope,
-  effectiveBooksForVersion,
+  gamePoolForScope,
   loadGameSettings,
   type StrandsMode,
   type StrandsSettings,
@@ -178,7 +178,14 @@ export function StrandsGame({ fixedPoem }: { fixedPoem?: FixedPoem }) {
   const bookScope = useBookScope()
   const sharedBooks = bookScope.books ?? []
   const bookScopeLoading = bookScope.isLoading
-  const { items, error: dataError } = useStrands(version)
+  const gamePool = useMemo(() => {
+    const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks)
+    return gamePoolForScope(scope, version)
+  }, [accountVersion, session.grade, sharedBooks, version])
+  const dataVersion = gamePool.versions.length === 2 ? 'all' : gamePool.versions[0]
+  const { items, error: dataError } = useStrands(
+    fixedPoem ? version : bookScopeLoading ? null : dataVersion,
+  )
 
   const [phase, setPhase] = useState<Phase>('loading')
   const [phaseError, setPhaseError] = useState<string | null>(null)
@@ -206,15 +213,14 @@ export function StrandsGame({ fixedPoem }: { fixedPoem?: FixedPoem }) {
   const isMixed = sessionMode === 'mixed' && !fixedPoem
 
   const scopedBooks = useCallback((): string[] | null => {
-    const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks)
-    return effectiveBooksForVersion(scope, version)
-  }, [accountVersion, session.grade, sharedBooks, version])
+    return gamePool.books
+  }, [gamePool])
 
   const poolForCurrentScope = useCallback((): StrandPuzzle[] => {
     if (!items) return []
     if (fixedPoem) return getStrandsForPoem(items, fixedPoem.version, fixedPoem.title)
-    return filterStrandsForScope(items, version, scopedBooks())
-  }, [fixedPoem, items, scopedBooks, version])
+    return filterStrandsForScope(items, gamePool.versions, gamePool.books)
+  }, [fixedPoem, items, gamePool])
 
   const beginSession = useCallback(
     (
@@ -232,7 +238,7 @@ export function StrandsGame({ fixedPoem }: { fixedPoem?: FixedPoem }) {
           try {
             const search = new URLSearchParams({
               source: settings.mixedSource,
-              version,
+              version: dataVersion,
             })
             const books = scopedBooks()
             if (books !== null) search.set('books', books.join(','))
@@ -352,7 +358,7 @@ export function StrandsGame({ fixedPoem }: { fixedPoem?: FixedPoem }) {
         setPhaseError('棋盘铺设失败，请重试。')
       }
     },
-    [fixedPoem, poolForCurrentScope, scopedBooks, version],
+    [dataVersion, fixedPoem, poolForCurrentScope, scopedBooks],
   )
 
   // 进入页面：沿用游戏中心的玩法设置与共享册次。

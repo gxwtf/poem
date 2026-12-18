@@ -18,9 +18,11 @@ export async function GET(request: Request) {
   if (!isStrandsMixedSource(source)) {
     return Response.json({ error: '未知的混合范围' }, { status: 400 })
   }
-  if (version !== 'junior' && version !== 'senior') {
+  if (version !== 'junior' && version !== 'senior' && version !== 'all') {
     return Response.json({ error: '未知的学段' }, { status: 400 })
   }
+  const versions: readonly GameVersion[] =
+    version === 'all' ? ['junior', 'senior'] : [version]
 
   const booksParam = url.searchParams.get('books')
   const books =
@@ -34,7 +36,7 @@ export async function GET(request: Request) {
   const pool = filterStrandsMixedLines(
     mixedData[source] ?? [],
     source,
-    version as GameVersion,
+    versions,
     books,
   )
   const lines = pickStrandsMixedLines(pool)

@@ -348,12 +348,13 @@ export function chooseSafeStrandPath(params: {
 /** 随机游戏只从当前学段、当前共享册次内的已分级篇目里接题；补充篇目留给单篇页使用。 */
 export function filterStrandsForScope(
   pool: readonly StrandPuzzle[],
-  version: GameVersion,
+  version: GameVersion | readonly GameVersion[],
   books: readonly string[] | null,
 ): StrandPuzzle[] {
+  const versions: readonly GameVersion[] = typeof version === 'string' ? [version] : version
   return pool.filter(
     (puzzle) =>
-      puzzle.version === version &&
+      versions.includes(puzzle.version) &&
       Boolean(puzzle.grade) &&
       (books === null || books.includes(puzzle.grade)),
   )
@@ -375,11 +376,12 @@ export function isStrandsMixedSource(value: unknown): value is StrandsMixedSourc
 export function filterStrandsMixedLines(
   pool: readonly StrandsMixedLine[],
   _source: StrandsMixedSource,
-  version: GameVersion,
+  version: GameVersion | readonly GameVersion[],
   books: readonly string[] | null,
 ): StrandsMixedLine[] {
+  const versions: readonly GameVersion[] = typeof version === 'string' ? [version] : version
   return pool.filter((line) => {
-    if (line.version !== version) return false
+    if (!versions.includes(line.version)) return false
     return Boolean(line.grade) && (books === null || books.includes(line.grade))
   })
 }

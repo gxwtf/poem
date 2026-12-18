@@ -1,4 +1,6 @@
 export type GameVersion = 'junior' | 'senior'
+/** 游戏题库请求用：某个学段，或两个学段合并（册次选择里同时选了初高中）。 */
+export type GameDataVersion = GameVersion | 'all'
 
 export type CardType = '实' | '虚' | '通' | '古' | '活' | '多'
 

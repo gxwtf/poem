@@ -399,6 +399,33 @@ export function versionForBookSelection(
   return currentVersion
 }
 
+export interface GamePoolScope {
+  versions: GameVersion[]
+  books: string[] | null
+}
+
+/**
+ * 某款游戏这一局真正要用的题库范围。
+ * 选了一个学段的册次时只取该学段；同时选了初中和高中册次时两个学段都取。
+ */
+export function gamePoolForScope(
+  scope: DictationScope,
+  currentVersion: GameVersion,
+): GamePoolScope {
+  if (scope.customBooks.length > 0) {
+    const versions = (['junior', 'senior'] as const).filter((version) =>
+      scope.customBooks.some((book) => booksForVersion(version).includes(book)),
+    )
+    if (versions.length > 0) {
+      return { versions: [...versions], books: scope.customBooks }
+    }
+  }
+  return {
+    versions: [currentVersion],
+    books: effectiveBooksForVersion(scope, currentVersion),
+  }
+}
+
 /** 当前数据是否在生效册次里；null 表示不限 */
 export function isBookInScope(scope: DictationScope, grade: string): boolean {
   return scope.effectiveBooks === null || scope.effectiveBooks.includes(grade)

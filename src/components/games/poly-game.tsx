@@ -18,7 +18,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { accuracy, formatDuration, shuffle } from '@/lib/games'
 import { preparePolyQuestion, type PolyQuestion } from '@/lib/poly'
-import { buildSharedGameBookScope, effectiveBooksForVersion, loadGameSettings, type PolySettings } from '@/lib/game-settings'
+import { buildSharedGameBookScope, gamePoolForScope, loadGameSettings, type PolySettings } from '@/lib/game-settings'
 import { useBookScope } from './use-book-scope'
 import { GameScopeControl } from './game-scope-control'
 import { GameProgressRow, GameSummary, GameTopBar } from './game-shell'
@@ -118,7 +118,16 @@ export function PolyGame() {
   const bookScope = useBookScope()
   const sharedBooks = bookScope.books ?? []
   const bookScopeLoading = bookScope.isLoading
-  const { questions, error } = usePolyQuestions(version)
+  const gamePool = gamePoolForScope(
+    buildSharedGameBookScope(accountVersion, session.grade, sharedBooks),
+    version,
+  )
+  const dataVersion = bookScopeLoading
+    ? null
+    : gamePool.versions.length === 2
+      ? 'all'
+      : gamePool.versions[0]
+  const { questions, error } = usePolyQuestions(dataVersion)
   const wrongBook = usePolyWrongBook()
   const addWrong = wrongBook.add
 
@@ -160,12 +169,10 @@ export function PolyGame() {
   }
 
   function beginGame(settings: PolySettings, override?: PolyQuestion[]) {
-    const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks)
-    const contentBooks = effectiveBooksForVersion(scope, version)
     const sourcePool = (questions ?? []).filter(
       (question) =>
-        question.version === version &&
-        (contentBooks === null || contentBooks.includes(question.grade)),
+        gamePool.versions.includes(question.version) &&
+        (gamePool.books === null || gamePool.books.includes(question.grade)),
     )
     const count = settings.count || 10
     const source = shuffle(override ?? sourcePool).slice(0, count)
@@ -214,7 +221,7 @@ export function PolyGame() {
       mode: saved.mode,
       count: saved.count,
     })
-  }, [phase, questions, error, version, sessionLoading, session.grade, session.version, bookScopeLoading])
+  }, [phase, questions, error, dataVersion, sharedBooks, sessionLoading, session.grade, session.version, bookScopeLoading])
 
   const advancePlayer = useCallback((playerId: number) => {
     const pending = advanceTimers.current.get(playerId)

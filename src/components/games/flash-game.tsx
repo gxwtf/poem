@@ -24,7 +24,7 @@ import {
   pickCards,
   type GameCard,
 } from '@/lib/games'
-import { buildSharedGameBookScope, effectiveBooksForVersion, loadGameSettings, type FlashSettings } from '@/lib/game-settings'
+import { buildSharedGameBookScope, gamePoolForScope, loadGameSettings, type FlashSettings } from '@/lib/game-settings'
 import { useBookScope } from './use-book-scope'
 import { GameScopeControl } from './game-scope-control'
 import { GameProgressRow, GameSummary, GameTopBar } from './game-shell'
@@ -130,7 +130,16 @@ export function FlashGame() {
   const bookScope = useBookScope()
   const sharedBooks = bookScope.books ?? []
   const bookScopeLoading = bookScope.isLoading
-  const { cards, error } = useGameCards(version)
+  const gamePool = gamePoolForScope(
+    buildSharedGameBookScope(accountVersion, session.grade, sharedBooks),
+    version,
+  )
+  const dataVersion = bookScopeLoading
+    ? null
+    : gamePool.versions.length === 2
+      ? 'all'
+      : gamePool.versions[0]
+  const { cards, error } = useGameCards(dataVersion)
   const wrongBook = useWrongBook()
   const addWrong = wrongBook.add
 
@@ -172,12 +181,10 @@ export function FlashGame() {
   }
 
   function beginGame(settings: FlashSettings, override?: GameCard[]) {
-    const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks)
-    const contentBooks = effectiveBooksForVersion(scope, version)
     const sourcePool = (cards ?? []).filter(
       (card) =>
-        card.version === version &&
-        (contentBooks === null || contentBooks.includes(card.grade)),
+        gamePool.versions.includes(card.version) &&
+        (gamePool.books === null || gamePool.books.includes(card.grade)),
     )
     if (pickCards(sourcePool, 4).length < 4) {
       toast.error('当前范围词卡太少，请返回游戏中心调整范围')
@@ -230,7 +237,7 @@ export function FlashGame() {
       mode: saved.mode,
       count: saved.count,
     })
-  }, [phase, cards, error, version, sessionLoading, session.grade, session.version, bookScopeLoading])
+  }, [phase, cards, error, dataVersion, sharedBooks, sessionLoading, session.grade, session.version, bookScopeLoading])
 
   const advancePlayer = useCallback((playerId: number) => {
     const pending = advanceTimers.current.get(playerId)

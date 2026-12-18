@@ -39,7 +39,7 @@ import {
   type PlacedWord,
   type PuzzleCell,
 } from '@/lib/puzzles'
-import { buildSharedGameBookScope, effectiveBooksForVersion, loadGameSettings, type PuzzleSettings } from '@/lib/game-settings'
+import { buildSharedGameBookScope, gamePoolForScope, loadGameSettings, type PuzzleSettings } from '@/lib/game-settings'
 import { useBookScope } from './use-book-scope'
 import { GameScopeControl } from './game-scope-control'
 import { GameProgressRow, GameSummary, GameTopBar } from './game-shell'
@@ -73,7 +73,16 @@ export function PuzzleGame() {
   const bookScope = useBookScope()
   const sharedBooks = bookScope.books ?? []
   const bookScopeLoading = bookScope.isLoading
-  const { puzzles, error } = usePuzzles(version)
+  const gamePool = gamePoolForScope(
+    buildSharedGameBookScope(accountVersion, session.grade, sharedBooks),
+    version,
+  )
+  const dataVersion = bookScopeLoading
+    ? null
+    : gamePool.versions.length === 2
+      ? 'all'
+      : gamePool.versions[0]
+  const { puzzles, error } = usePuzzles(dataVersion)
 
   const [phase, setPhase] = useState<Phase>('loading')
   const [mode, setMode] = useState<Mode>('easy')
@@ -131,12 +140,10 @@ export function PuzzleGame() {
   }, [phase, puzzle, status, inputs, checked, startedAt])
 
   function beginGame(settings: PuzzleSettings) {
-    const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks)
-    const contentBooks = effectiveBooksForVersion(scope, version)
     const sourcePool = (puzzles ?? []).filter(
       (item) =>
-        item.version === version &&
-        (contentBooks === null || contentBooks.includes(item.grade)),
+        gamePool.versions.includes(item.version) &&
+        (gamePool.books === null || gamePool.books.includes(item.grade)),
     )
     const target = settings.words || 5
     const generated = createPuzzle(sourcePool, target, { maxDim: 13, maxAttempts: 24 })
@@ -183,7 +190,7 @@ export function PuzzleGame() {
       mode: saved.mode,
       words: saved.words,
     })
-  }, [phase, puzzles, error, version, sessionLoading, session.grade, session.version, bookScopeLoading])
+  }, [phase, puzzles, error, dataVersion, sharedBooks, sessionLoading, session.grade, session.version, bookScopeLoading])
 
   function clearBoard() {
     if (status !== 'playing') return
