@@ -369,7 +369,8 @@ export function buildSharedGameBookScope(
  * 某款游戏当前学段真正可用的册次：
  * - 共享册次在当前学段有交集时取交集；
  * - 否则回退到当前学段的年级默认；再没有就放开当前学段全部册次。
- * 例：共享里只选了初中册次，在高中版游戏里不生效，也不会把题池抽空。
+ * 保存册次时会先用 versionForBookSelection 把版本切到对应学段；这里的
+ * 回退只兜底用户随后手动切回另一个学段的情况，避免题池被抽空。
  */
 export function effectiveBooksForVersion(
   scope: DictationScope,
@@ -382,6 +383,20 @@ export function effectiveBooksForVersion(
   if (usable.length > 0) return usable
   const fallback = defaultBooksFor(scope.grade, scope.semester, version)
   return fallback && fallback.length > 0 ? fallback : null
+}
+
+/** 共享册次只属于一个学段时，返回该学段；跨学段或跟随年级默认时保持当前版本。 */
+export function versionForBookSelection(
+  books: string[],
+  currentVersion: GameVersion,
+): GameVersion {
+  if (books.length === 0) return currentVersion
+  const junior = booksForVersion('junior')
+  const senior = booksForVersion('senior')
+  const hasJunior = books.some((book) => junior.includes(book))
+  const hasSenior = books.some((book) => senior.includes(book))
+  if (hasJunior !== hasSenior) return hasJunior ? 'junior' : 'senior'
+  return currentVersion
 }
 
 /** 当前数据是否在生效册次里；null 表示不限 */

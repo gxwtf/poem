@@ -149,6 +149,7 @@
 | 共享册次（与完胜默写/首页推荐同一份） | 单篇/连闯/混合三个来源都只取当前学段 + 共享册次内的**已标注册次**篇目；页面内仍可用 `GameScopeControl` 改册次并重新开局 | `game-settings.ts`、`use-book-scope.ts`、`StrandsGame` |
 | 版本选择（初中/高中） | 通过 `useVersion()` 的 version 过滤题目；题池缓存按 version 分开 | `useStrands(version)` |
 | 登录用户的册次存账号、游客存本机 | 复用 `useBookScope().update` | 不改接口 |
+- 保存共享册次时，`versionForBookSelection()` 判断所选册次是否只属于另一个学段：是则用 `syncVersionPreference()` 切换全局版本并同步 `poemVersion`（游戏页随后 reload），避免页面显示初中范围、实际仍按高中版回退出题。
 | 游戏中心设置 | `GameSettingsMap` 新增 `strands: {mode, count, mixedSource}`；在游戏中心卡片走「设置」弹窗，沿用既有设置存储与保存流程 | `game-settings.ts`、`game-center.tsx` |
 | 游戏返回栏/计时器/放弃重来 | 复用 `GameTopBar` | `game-shell.tsx` |
 | 古诗文详情页的游戏入口 | 在「断句」旁加「连词」按钮，指向 `/strands/[version]/[title]`；和断句一样按篇覆盖 | `poem-preview.tsx`、`src/app/(web)/strands/[version]/[poem]/page.tsx` |

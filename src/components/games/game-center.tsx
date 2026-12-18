@@ -17,6 +17,7 @@ import {
 import { toast } from 'sonner'
 
 import useSession from '@/lib/use-session'
+import { syncVersionPreference, useVersion } from '@/components/version-provider'
 import { BookScopePicker, scopeRangeLabel } from '@/components/dictation-book-scope'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -54,6 +55,7 @@ import {
   loadGameSettings,
   normalizeGameSettings,
   saveGameSettings,
+  versionForBookSelection,
   type GameKey,
   type GameSettingsMap,
 } from '@/lib/game-settings'
@@ -127,6 +129,7 @@ const GAMES: GameDef[] = [
 export function GameCenter() {
   const { session } = useSession()
   const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
+  const { version } = useVersion()
   const bookScope = useBookScope()
   const sharedBooks = bookScope.books ?? []
   const scopeLoading = bookScope.isLoading
@@ -166,10 +169,12 @@ export function GameCenter() {
     const changed =
       nextBooks.length !== sharedBooks.length ||
       nextBooks.some((book, index) => book !== sharedBooks[index])
+    const nextVersion = versionForBookSelection(nextBooks, version)
 
     setBreakScopeSaving(true)
     try {
       if (changed) await bookScope.update(nextBooks)
+      if (nextVersion !== version) syncVersionPreference(nextVersion)
       setBreakScopeOpen(false)
       toast.success('句读知不知范围已保存')
     } catch {
@@ -199,6 +204,7 @@ export function GameCenter() {
     const booksChanged =
       nextBooks.length !== sharedBooks.length ||
       nextBooks.some((book, index) => book !== sharedBooks[index])
+    const nextVersion = versionForBookSelection(nextBooks, version)
     const nextSettings = normalizeGameSettings({
       ...settings,
       [settingsGame]: draft[settingsGame],
@@ -208,6 +214,7 @@ export function GameCenter() {
     try {
       if (booksChanged) await bookScope.update(nextBooks)
       if (!saveGameSettings(nextSettings)) throw new Error('local save failed')
+      if (nextVersion !== version) syncVersionPreference(nextVersion)
       setSettings(nextSettings)
       setSettingsGame(null)
       toast.success('设置已保存')
@@ -562,7 +569,7 @@ export function GameCenter() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>{activeGame ? `${activeGame.title}设置` : '游戏设置'}</DialogTitle>
-            <DialogDescription>册次与完胜默写、首页推荐共用；保存后进入游戏即按此配置开局。</DialogDescription>
+            <DialogDescription>册次与完胜默写、首页推荐共用；保存后进入游戏即按此配置开局。只选另一个学段的册次时，会自动切到对应版本。</DialogDescription>
           </DialogHeader>
           <div className="max-h-[65vh] space-y-4 overflow-y-auto pr-1">
             {renderSettingsFields()}
@@ -585,7 +592,7 @@ export function GameCenter() {
           <DialogHeader>
             <DialogTitle>句读知不知范围</DialogTitle>
             <DialogDescription>
-              按当前学段与共享册次随机抽一篇；保存后下一局立即生效。
+              按当前学段与共享册次随机抽一篇；保存后下一局立即生效。只选另一个学段的册次时，会自动切到对应版本。
             </DialogDescription>
           </DialogHeader>
           <BookScopePicker
