@@ -131,6 +131,28 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* 古诗连词：独立于站内品牌红的黑白配色。
+   浅色模式正文/字块全黑；深色模式反白，保证字阵与提示都有对比度。 */
+.strands-theme {
+    --foreground: oklch(0.145 0 0);
+    --muted-foreground: oklch(0.145 0 0);
+    --brand: oklch(0.145 0 0);
+    --brand-foreground: oklch(0.985 0 0);
+    --brand-muted: oklch(0.95 0 0);
+    --theme-color: oklch(0.145 0 0);
+    color: var(--foreground);
+}
+
+.dark .strands-theme {
+    --foreground: oklch(0.985 0 0);
+    --muted-foreground: oklch(0.985 0 0);
+    --brand: oklch(0.985 0 0);
+    --brand-foreground: oklch(0.145 0 0);
+    --brand-muted: oklch(0.269 0 0);
+    --theme-color: oklch(0.985 0 0);
+    color: var(--foreground);
+}
+
 .bold {
     font-weight: bold;
 }

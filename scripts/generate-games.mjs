@@ -674,3 +674,356 @@ console.log('gridgame written:', GRID_OUTPUT, {
   ungraded: gridUngraded,
   byGrade: gridByGrade,
 })
+
+// ---------- 古诗连词：直接从本站 full.json 的逐字数据取句 ----------
+// 规则和参数集中在这里，前端只消费生成后的轻量题库。
+const STRANDS_OUTPUT = path.join(ROOT, 'src/data/games/strands.json')
+const STRANDS = {
+  minChars: 20,
+  maxChars: 80,
+  minLines: 2,
+  maxFullLines: 20,
+  maxExcerptLines: 12,
+  minLineChars: 2,
+  maxLineChars: 10,
+  minExcerptChars: 20,
+  maxExcerptChars: 56,
+  targetExcerptChars: 36,
+  targetExcerptLines: 6,
+  excerptPerPoem: 2,
+}
+
+function strandClauses(sentence) {
+  const clauses = []
+  let current = ''
+  let parentheses = 0
+  for (const item of sentence.chars || []) {
+    const ch = item.char
+    if (ch === '（' || ch === '(') {
+      parentheses++
+      continue
+    }
+    if (ch === '）' || ch === ')') {
+      if (parentheses > 0) parentheses--
+      continue
+    }
+    if (parentheses > 0) continue
+    if (HAN_RE.test(ch)) {
+      current += ch
+    } else if (current) {
+      clauses.push(current)
+      current = ''
+    }
+  }
+  if (current) clauses.push(current)
+  return clauses
+}
+
+function strandCharCount(lines) {
+  return lines.reduce((total, line) => total + charLen(line), 0)
+}
+
+function canBeStrandLines(lines) {
+  if (lines.length < STRANDS.minLines) return false
+  if (lines.some((line) => charLen(line) < STRANDS.minLineChars || charLen(line) > STRANDS.maxLineChars)) {
+    return false
+  }
+  return true
+}
+
+function isWholeStrandPoem(lines) {
+  if (!canBeStrandLines(lines) || lines.length > STRANDS.maxFullLines) return false
+  const chars = strandCharCount(lines)
+  return chars >= STRANDS.minChars && chars <= STRANDS.maxChars
+}
+
+function strandExcerptWindows(units) {
+  const candidates = []
+  for (let start = 0; start < units.length; start++) {
+    let lines = []
+    let chars = 0
+    for (let end = start; end < units.length; end++) {
+      lines = lines.concat(units[end])
+      chars += strandCharCount(units[end])
+      if (lines.length > STRANDS.maxExcerptLines || chars > STRANDS.maxExcerptChars) break
+      if (!canBeStrandLines(lines)) break
+      if (chars < STRANDS.minExcerptChars || lines.length < STRANDS.minLines) continue
+      candidates.push({
+        start,
+        end,
+        lines: [...lines],
+        chars,
+        score:
+          Math.abs(chars - STRANDS.targetExcerptChars) +
+          Math.abs(lines.length - STRANDS.targetExcerptLines) * 3 +
+          (start === 0 ? 0 : 1),
+      })
+    }
+  }
+  candidates.sort((a, b) => a.score - b.score || a.start - b.start || a.end - b.end)
+  const picked = []
+  for (const candidate of candidates) {
+    if (picked.every((item) => candidate.end < item.start || candidate.start > item.end)) {
+      picked.push(candidate)
+    }
+    if (picked.length >= STRANDS.excerptPerPoem) break
+  }
+  return picked
+}
+
+function strandRecord(poem, lines, kind, start) {
+  const idSeed = [
+    poem.version,
+    poem.grade,
+    poem.title,
+    kind,
+    start ?? 0,
+    lines.join('|'),
+  ].join('|')
+  return {
+    id: hashId('strand', idSeed),
+    title: poem.title,
+    author: poem.author || '佚名',
+    dynasty: poem.index.dynasty || '',
+    version: poem.version,
+    grade: poem.grade,
+    kind,
+    lines,
+  }
+}
+
+const strandData = []
+for (const poem of poems) {
+  const units = poem.sentences
+    .map((sentence) => strandClauses(sentence))
+    .filter((clauses) => clauses.length > 0)
+  if (units.length === 0) continue
+  const allLines = units.flat()
+  if (isWholeStrandPoem(allLines)) {
+    strandData.push(strandRecord(poem, allLines, 'full'))
+    continue
+  }
+  for (const window of strandExcerptWindows(units)) {
+    strandData.push(
+      strandRecord(poem, window.lines, 'excerpt', window.start),
+    )
+  }
+}
+
+strandData.sort((a, b) => {
+  const va = a.version === 'junior' ? 0 : 1
+  const vb = b.version === 'junior' ? 0 : 1
+  if (va !== vb) return va - vb
+  const ga = a.grade ? GRADE_ORDER.indexOf(a.grade) : GRADE_ORDER.length
+  const gb = b.grade ? GRADE_ORDER.indexOf(b.grade) : GRADE_ORDER.length
+  if (ga !== gb) return ga - gb
+  if (a.title !== b.title) return a.title.localeCompare(b.title, 'zh-Hans-CN')
+  if (a.kind !== b.kind) return a.kind === 'full' ? -1 : 1
+  return a.lines.join('|').localeCompare(b.lines.join('|'), 'zh-Hans-CN')
+})
+
+fs.mkdirSync(path.dirname(STRANDS_OUTPUT), { recursive: true })
+fs.writeFileSync(STRANDS_OUTPUT, JSON.stringify(strandData) + '\n')
+
+const strandByGrade = {}
+for (const item of strandData) {
+  const key = item.grade
+  if (!strandByGrade[key]) strandByGrade[key] = { full: 0, excerpt: 0 }
+  strandByGrade[key][item.kind]++
+}
+const strandCharLengths = strandData.map((item) => strandCharCount(item.lines))
+console.log('strands written:', STRANDS_OUTPUT, {
+  total: strandData.length,
+  full: strandData.filter((item) => item.kind === 'full').length,
+  excerpt: strandData.filter((item) => item.kind === 'excerpt').length,
+  junior: strandData.filter((item) => item.version === 'junior').length,
+  senior: strandData.filter((item) => item.version === 'senior').length,
+  sourcePoems: new Set(strandData.map((item) => `${item.version}|${item.title}`)).size,
+  minChars: Math.min(...strandCharLengths),
+  maxChars: Math.max(...strandCharLengths),
+  byGrade: strandByGrade,
+})
+
+// ---------- 古诗连词 · 混合模式的三类句库 ----------
+// 混合模式不是按篇取整首，而是从下列某一范围里抽若干条不同诗文的句子。
+// 三个池子都保留 grade/version，页面仍按共享册次过滤。
+const STRANDS_MIXED_OUTPUT = path.join(ROOT, 'src/data/games/strands-mixed.json')
+const MIXED_LINE_MIN = 2
+const MIXED_LINE_MAX = 10
+const MIXED_GRADE_ORDER = new Map(GRADE_ORDER.map((grade, index) => [grade, index]))
+
+function mixedValidLine(line) {
+  const length = charLen(line)
+  return length >= MIXED_LINE_MIN && length <= MIXED_LINE_MAX && HAN_RE.test(line)
+}
+
+function plainTextStrandClauses(text) {
+  const clauses = []
+  let current = ''
+  let parentheses = 0
+  for (const ch of Array.from(text)) {
+    if (ch === '（' || ch === '(') {
+      parentheses++
+      continue
+    }
+    if (ch === '）' || ch === ')') {
+      if (parentheses > 0) parentheses--
+      continue
+    }
+    if (parentheses > 0) continue
+    if (HAN_RE.test(ch)) {
+      current += ch
+    } else if (current) {
+      clauses.push(current)
+      current = ''
+    }
+  }
+  if (current) clauses.push(current)
+  return clauses
+}
+
+function mixedLineRecord(text, info) {
+  return {
+    text,
+    title: info.title,
+    author: info.author || '佚名',
+    version: info.version,
+    grade: info.grade || '',
+  }
+}
+
+function mixedLineKey(line) {
+  return `${line.version}|${line.grade}|${line.title}|${line.text}`
+}
+
+function sortMixedLines(lines) {
+  return [...lines].sort((a, b) => {
+    const va = a.version === 'junior' ? 0 : 1
+    const vb = b.version === 'junior' ? 0 : 1
+    if (va !== vb) return va - vb
+    const ga = MIXED_GRADE_ORDER.get(a.grade) ?? GRADE_ORDER.length
+    const gb = MIXED_GRADE_ORDER.get(b.grade) ?? GRADE_ORDER.length
+    if (ga !== gb) return ga - gb
+    if (a.title !== b.title) return a.title.localeCompare(b.title, 'zh-Hans-CN')
+    return a.text.localeCompare(b.text, 'zh-Hans-CN')
+  })
+}
+
+// 1) 当前册次全部范围：full.json 里的所有 2–10 字分句（逐篇、按册次）
+const mixedAllMap = new Map()
+for (const poem of poems) {
+  if (!poem.grade) continue
+  for (const sentence of poem.sentences) {
+    for (const line of strandClauses(sentence)) {
+      if (!mixedValidLine(line)) continue
+      const item = mixedLineRecord(line, {
+        title: formatTitle(poem.title),
+        author: poem.author || '佚名',
+        version: poem.version,
+        grade: poem.grade,
+      })
+      mixedAllMap.set(mixedLineKey(item), item)
+    }
+  }
+}
+
+// 给默写真题的篇名找站内诗文：兼容「虞美人」与「虞美人（春花秋月何时了）」这种写法差异。
+const mixedPoemTitleIndex = new Map()
+for (const poem of poems) {
+  for (const key of [normTitle(poem.title), gridTitleMain(poem.title), gridTitleFull(poem.title)]) {
+    if (!key) continue
+    if (!mixedPoemTitleIndex.has(key)) mixedPoemTitleIndex.set(key, [])
+    mixedPoemTitleIndex.get(key).push(poem)
+  }
+}
+
+function findMixedDictationPoem(source) {
+  const rawTitle = String(source.title || '')
+  const sourceVersion = source.version === 'junior' || source.version === 'senior'
+    ? source.version
+    : ''
+  const rawAuthor = gridAuthor(source.author)
+  let candidates = []
+  for (const key of [normTitle(rawTitle), gridTitleMain(rawTitle), gridTitleFull(rawTitle)]) {
+    if (!key) continue
+    candidates.push(...(mixedPoemTitleIndex.get(key) || []))
+  }
+  const seen = new Set()
+  candidates = candidates.filter((poem) => {
+    const key = `${poem.version}|${poem.title}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+  if (sourceVersion) candidates = candidates.filter((poem) => poem.version === sourceVersion)
+  if (candidates.length > 1 && rawAuthor) {
+    const byAuthor = candidates.filter((poem) => {
+      const author = gridAuthor(poem.author)
+      return author && (author.includes(rawAuthor) || rawAuthor.includes(author))
+    })
+    if (byAuthor.length > 0) candidates = byAuthor
+  }
+  if (candidates.length === 0) return null
+  return candidates.sort((a, b) => Number(Boolean(b.grade)) - Number(Boolean(a.grade)))[0]
+}
+
+// 2) 默写真题范围：annotated JSON 的修订句/原句 → 分句 → 能对上站内篇目的句子
+const dictationFile = path.join(ROOT, 'scripts/dictation/dictations_annotated.json')
+const dictationRaw = JSON.parse(fs.readFileSync(dictationFile, 'utf8'))
+const mixedDictationMap = new Map()
+let mixedDictationUnmatched = 0
+for (const entry of dictationRaw) {
+  const poem = findMixedDictationPoem(entry.source || {})
+  if (!poem || !poem.grade) {
+    mixedDictationUnmatched++
+    continue
+  }
+  const text = String(entry.revised || entry.content || '')
+  for (const line of plainTextStrandClauses(text)) {
+    if (!mixedValidLine(line)) continue
+    const item = mixedLineRecord(line, {
+      title: formatTitle(poem.title),
+      author: poem.author || entry.source?.author || '佚名',
+      version: poem.version,
+      grade: poem.grade,
+    })
+    mixedDictationMap.set(mixedLineKey(item), item)
+  }
+}
+
+// 3) 九宫格范围：gridgame 生成结果的独立诗句（仍带版本/册次）
+const mixedGridMap = new Map()
+for (const entry of gridGameData) {
+  if (!entry.grade) continue
+  const text = String(entry.line || '').replace(/[^\p{Script=Han}]/gu, '')
+  if (!mixedValidLine(text)) continue
+  const item = mixedLineRecord(text, {
+    title: String(entry.name || '').trim(),
+    author: String(entry.author || '').trim() || '佚名',
+    version: entry.version,
+    grade: entry.grade,
+  })
+  mixedGridMap.set(mixedLineKey(item), item)
+}
+
+const mixedData = {
+  all: sortMixedLines([...mixedAllMap.values()]),
+  dictation: sortMixedLines([...mixedDictationMap.values()]),
+  grid: sortMixedLines([...mixedGridMap.values()]),
+}
+
+fs.mkdirSync(path.dirname(STRANDS_MIXED_OUTPUT), { recursive: true })
+fs.writeFileSync(STRANDS_MIXED_OUTPUT, JSON.stringify(mixedData) + '\n')
+
+const mixedCount = (list) => ({
+  lines: list.length,
+  poems: new Set(list.map((item) => `${item.version}|${item.title}`)).size,
+  junior: list.filter((item) => item.version === 'junior').length,
+  senior: list.filter((item) => item.version === 'senior').length,
+})
+console.log('strands mixed written:', STRANDS_MIXED_OUTPUT, {
+  all: mixedCount(mixedData.all),
+  dictation: mixedCount(mixedData.dictation),
+  grid: mixedCount(mixedData.grid),
+  dictationUnmatchedEntries: mixedDictationUnmatched,
+})

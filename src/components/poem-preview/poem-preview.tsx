@@ -18,7 +18,7 @@ import { RevealContextProvider } from "./reveal-context";
 import { MemorizeControls } from "./memorize-input";
 import { DictationHot } from "./dictation-hot";
 import { StarButton } from "../star";
-import { Book, BookOpen, Music, Music3, FileText, FileCheck, Scissors } from "lucide-react";
+import { Book, BookOpen, Music, Music3, FileText, FileCheck, Scissors, Waypoints } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { MouseDownStatContextProvider } from "../mouse-stat-context";
@@ -79,6 +79,14 @@ function ControlButtons({
                     <Link href={`/breaksentence/${version}/${title}`}>
                         <Scissors className="w-4 h-4" />
                         <span className="hidden sm:inline">断句</span>
+                    </Link>
+                </Button>
+            ) : null}
+            {!isMemorizeMode(memorize) ? (
+                <Button asChild variant="outline" className="text-primary flex items-center gap-2">
+                    <Link href={`/strands/${version}/${title}`}>
+                        <Waypoints className="w-4 h-4" />
+                        <span className="hidden sm:inline">连词</span>
                     </Link>
                 </Button>
             ) : null}

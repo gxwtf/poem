@@ -7,8 +7,10 @@ import {
   Layers,
   LayoutGrid,
   Play,
+  Scissors,
   Settings2,
   Shuffle,
+  Waypoints,
   Zap,
   type LucideIcon,
 } from 'lucide-react'
@@ -43,6 +45,9 @@ import {
   PUZZLE_MODE_OPTIONS,
   PUZZLE_WORD_OPTIONS,
   QUIZ_COUNT_OPTIONS,
+  STRANDS_COUNT_OPTIONS,
+  STRANDS_MIXED_SOURCE_OPTIONS,
+  STRANDS_MODE_OPTIONS,
   buildSharedGameBookScope,
   cloneGameSettings,
   gameSettingsSummary,
@@ -52,6 +57,10 @@ import {
   type GameKey,
   type GameSettingsMap,
 } from '@/lib/game-settings'
+import {
+  STRANDS_MIXED_SOURCE_DESCRIPTIONS,
+  STRANDS_MIXED_SOURCE_LABELS,
+} from '@/lib/strands'
 import { Segmented } from './game-ui'
 import { useBookScope } from './use-book-scope'
 
@@ -98,6 +107,14 @@ const GAMES: GameDef[] = [
     icon: LayoutGrid,
   },
   {
+    key: 'strands',
+    title: '古诗连词',
+    href: '/strands',
+    description: '在散落的方块中按住相邻的字，沿着一条线连成诗句；单篇练习或连闯挑战都可以。',
+    tag: '连字成句',
+    icon: Waypoints,
+  },
+  {
     key: 'gridgame',
     title: '诗词九宫格',
     href: '/gridgame',
@@ -120,6 +137,9 @@ export function GameCenter() {
   const [draft, setDraft] = useState<GameSettingsMap | null>(null)
   const [draftBooks, setDraftBooks] = useState<string[]>([])
   const [saving, setSaving] = useState(false)
+  const [breakScopeOpen, setBreakScopeOpen] = useState(false)
+  const [breakScopeDraft, setBreakScopeDraft] = useState<string[]>([])
+  const [breakScopeSaving, setBreakScopeSaving] = useState(false)
 
   useEffect(() => {
     setSettings(loadGameSettings())
@@ -133,6 +153,31 @@ export function GameCenter() {
     scope.customBooks.length > 0 || scope.gradeLabel ? scopeRangeLabel(scope) : '全部册次'
 
   const activeGame = settingsGame ? GAMES.find((game) => game.key === settingsGame) ?? null : null
+
+  function openBreakScope() {
+    setBreakScopeDraft([...sharedBooks])
+    setBreakScopeOpen(true)
+  }
+
+  async function saveBreakScope() {
+    if (breakScopeSaving) return
+    const nextScope = buildSharedGameBookScope(accountVersion, session.grade, breakScopeDraft)
+    const nextBooks = nextScope.customBooks
+    const changed =
+      nextBooks.length !== sharedBooks.length ||
+      nextBooks.some((book, index) => book !== sharedBooks[index])
+
+    setBreakScopeSaving(true)
+    try {
+      if (changed) await bookScope.update(nextBooks)
+      setBreakScopeOpen(false)
+      toast.success('句读知不知范围已保存')
+    } catch {
+      toast.error('保存范围失败，请重试')
+    } finally {
+      setBreakScopeSaving(false)
+    }
+  }
 
   function openSettings(key: GameKey) {
     setDraft(normalizeGameSettings(settings))
@@ -350,6 +395,63 @@ export function GameCenter() {
             </p>
           </>
         )
+      case 'strands':
+        return (
+          <>
+            <BookScopePicker
+              scope={scope}
+              value={draftBooks}
+              onChange={setDraftBooks}
+              showCounts={false}
+              disabled={saving}
+            />
+            <div className="space-y-2">
+              <Label>玩法</Label>
+              <Segmented
+                value={draft.strands.mode}
+                onChange={(value) => updateDraft('strands', { mode: value })}
+                options={STRANDS_MODE_OPTIONS}
+                ariaLabel="古诗连词玩法"
+              />
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {draft.strands.mode === 'challenge'
+                  ? '从所选册次连续随机抽取篇目，记录总用时、失误与跳过篇数。'
+                  : draft.strands.mode === 'mixed'
+                    ? '同一张棋盘混入不同诗文的句子，每局 8 句；可看原句。'
+                    : '每次一篇，可看原句；完成后进入下一首。'}
+              </p>
+            </div>
+            {draft.strands.mode === 'challenge' ? (
+              <div className="space-y-2">
+                <Label>闯关篇数</Label>
+                <Segmented
+                  value={String(draft.strands.count)}
+                  onChange={(value) => updateDraft('strands', { count: Number(value) })}
+                  options={STRANDS_COUNT_OPTIONS}
+                  ariaLabel="古诗连词闯关篇数"
+                />
+              </div>
+            ) : null}
+            {draft.strands.mode === 'mixed' ? (
+              <div className="space-y-2">
+                <Label>混合范围</Label>
+                <Segmented
+                  value={draft.strands.mixedSource}
+                  onChange={(value) => updateDraft('strands', { mixedSource: value })}
+                  options={STRANDS_MIXED_SOURCE_OPTIONS}
+                  ariaLabel="古诗连词混合范围"
+                />
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {STRANDS_MIXED_SOURCE_LABELS[draft.strands.mixedSource]}：
+                  {STRANDS_MIXED_SOURCE_DESCRIPTIONS[draft.strands.mixedSource]}
+                </p>
+              </div>
+            ) : null}
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              三种玩法都只从所选册次出题；按住一个字，滑过上下左右或斜邻的字，松手后成句。
+            </p>
+          </>
+        )
     }
   }
 
@@ -403,6 +505,51 @@ export function GameCenter() {
               </CardFooter>
             </Card>
           ))}
+          <Card key="breaksentence" className="flex h-full min-h-[256px] flex-col gap-0 py-0">
+            <CardContent className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-[var(--theme-color)]">
+                    <Scissors className="size-5" />
+                  </div>
+                  <h2 className="truncate text-base font-semibold sm:text-lg">句读知不知</h2>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={openBreakScope}
+                  className="shrink-0 text-muted-foreground"
+                  aria-label="句读知不知设置"
+                  disabled={scopeLoading || breakScopeSaving}
+                >
+                  <Settings2 className="size-4" />
+                  <span className="hidden xl:inline">设置</span>
+                </Button>
+              </div>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                断句练习划分文句。按当前考察范围随机抽一篇诗文，在字后插入斜杠标出停顿。
+              </p>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                范围：{scopeLoading ? '读取册次…' : scopeLabel} · 随机抽一篇
+              </p>
+              <div className="mt-auto flex items-center justify-between gap-2">
+                <Badge variant="secondary" className="rounded-full">
+                  断句
+                </Badge>
+                <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                  游戏
+                </span>
+              </div>
+            </CardContent>
+            <CardFooter className="p-4 pt-0 sm:p-5 sm:pt-0">
+              <Button asChild className="w-full">
+                <Link href="/breaksentence">
+                  <Play />
+                  开始游戏
+                </Link>
+              </Button>
+            </CardFooter>
+          </Card>
         </div>
       </div>
 
@@ -423,6 +570,38 @@ export function GameCenter() {
           <DialogFooter>
             <Button className="w-full" onClick={() => void saveDraft()} disabled={saving}>
               {saving ? '保存中…' : '保存设置'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={breakScopeOpen}
+        onOpenChange={(open) => {
+          if (!breakScopeSaving) setBreakScopeOpen(open)
+        }}
+      >
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>句读知不知范围</DialogTitle>
+            <DialogDescription>
+              按当前学段与共享册次随机抽一篇；保存后下一局立即生效。
+            </DialogDescription>
+          </DialogHeader>
+          <BookScopePicker
+            scope={scope}
+            value={breakScopeDraft}
+            onChange={setBreakScopeDraft}
+            showCounts={false}
+            disabled={breakScopeSaving}
+          />
+          <DialogFooter>
+            <Button
+              className="w-full"
+              onClick={() => void saveBreakScope()}
+              disabled={breakScopeSaving}
+            >
+              {breakScopeSaving ? '保存中…' : '保存设置'}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -1,6 +1,6 @@
 {
     "name": "gxwtf_poem",
-    "version": "0.9.2",
+    "version": "0.9.3",
     "private": true,
     "scripts": {
         "generate:overview": "tsx scripts/generate-overview.tsx",
@@ -9,6 +9,7 @@
         "generate:articles": "tsx scripts/generate-articles.tsx",
         "generate:games": "node scripts/generate-games.mjs",
         "generate:all": "npm run generate:overview && npm run generate:preview && npm run generate:authors && npm run generate:articles && npm run generate:games",
+        "test:strands": "tsx scripts/test-strands.ts",
         "dev": "next dev --webpack",
         "build": "next build --webpack",
         "start": "next start",

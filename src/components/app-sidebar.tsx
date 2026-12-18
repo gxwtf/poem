@@ -9,7 +9,7 @@ import {
     CircleStop,
     Tag,
     UserPen,
-	BookOpenText,
+    BookOpenText,
     Info,
     Star
 } from "lucide-react"
@@ -152,6 +152,10 @@ const data = {
                 {
                     title: "诗文填字",
                     url: "/puzzle",
+                },
+                {
+                    title: "古诗连词",
+                    url: "/strands",
                 },
                 {
                     title: "诗词九宫格",

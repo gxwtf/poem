@@ -37,6 +37,7 @@ const nextConfig: NextConfig = {
             { source: '/games/flash', destination: '/flash', permanent: false },
             { source: '/games/poly', destination: '/poly', permanent: false },
             { source: '/games/puzzle', destination: '/puzzle', permanent: false },
+            { source: '/games/strands', destination: '/strands', permanent: false },
         ];
     },
 };

@@ -1,5 +1,10 @@
 import { type GameVersion } from './games'
 import {
+  STRANDS_MIXED_SOURCES,
+  STRANDS_MIXED_SOURCE_SHORT_LABELS,
+  type StrandsMixedSource,
+} from './strands'
+import {
   SEMESTER_LABELS,
   booksForVersion,
   currentSemester,
@@ -36,12 +41,23 @@ export interface GridGameSettings {
   cols: number
 }
 
+export type StrandsMode = 'practice' | 'challenge' | 'mixed'
+
+export interface StrandsSettings {
+  mode: StrandsMode
+  /** 连闯挑战的篇数；单篇练习固定一篇 */
+  count: number
+  /** 混合模式下取句的来源范围 */
+  mixedSource: StrandsMixedSource
+}
+
 export interface GameSettingsMap {
   match: MatchSettings
   flash: FlashSettings
   poly: PolySettings
   puzzle: PuzzleSettings
   gridgame: GridGameSettings
+  strands: StrandsSettings
 }
 
 export type GameKey = keyof GameSettingsMap
@@ -52,6 +68,7 @@ export const DEFAULT_GAME_SETTINGS: GameSettingsMap = {
   poly: { mode: 'solo', count: 10 },
   puzzle: { mode: 'easy', words: 5 },
   gridgame: { rows: 3, cols: 3 },
+  strands: { mode: 'practice', count: 10, mixedSource: 'all' },
 }
 
 const STORAGE_KEY = 'poem-game-settings-v1'
@@ -63,6 +80,8 @@ const MATCH_PAIRS = new Set([6, 8, 10, 12])
 const QUIZ_COUNTS = new Set([5, 10, 15, 20])
 const PUZZLE_WORDS = new Set([4, 5])
 const GRID_SIZES = new Set([3, 4, 5, 6, 7, 8, 9, 10])
+const STRANDS_MODES = new Set<StrandsMode>(['practice', 'challenge', 'mixed'])
+const STRANDS_COUNTS = new Set([3, 5, 10])
 
 export const PRACTICE_MODE_OPTIONS: { value: PracticeMode; label: string }[] = [
   { value: 'solo', label: '单人练习' },
@@ -92,6 +111,25 @@ export const PUZZLE_WORD_OPTIONS = [4, 5].map((n) => ({
 export const GRID_SIZE_OPTIONS = [3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({
   value: String(n),
   label: String(n),
+}))
+
+export const STRANDS_MODE_OPTIONS: { value: StrandsMode; label: string }[] = [
+  { value: 'practice', label: '单篇练习' },
+  { value: 'challenge', label: '连闯挑战' },
+  { value: 'mixed', label: '混合模式' },
+]
+
+export const STRANDS_COUNT_OPTIONS = [3, 5, 10].map((n) => ({
+  value: String(n),
+  label: `${n} 首`,
+}))
+
+export const STRANDS_MIXED_SOURCE_OPTIONS: {
+  value: StrandsMixedSource
+  label: string
+}[] = STRANDS_MIXED_SOURCES.map((value) => ({
+  value,
+  label: STRANDS_MIXED_SOURCE_SHORT_LABELS[value],
 }))
 
 /** 所有册次（初中+高中） */
@@ -162,6 +200,21 @@ function normalizeGridGame(value: unknown): GridGameSettings {
   }
 }
 
+function normalizeStrands(value: unknown): StrandsSettings {
+  const raw = asObject(value)
+  const count = Number(raw.count)
+  const mixedSource = STRANDS_MIXED_SOURCES.includes(raw.mixedSource as StrandsMixedSource)
+    ? (raw.mixedSource as StrandsMixedSource)
+    : DEFAULT_GAME_SETTINGS.strands.mixedSource
+  return {
+    mode: STRANDS_MODES.has(raw.mode as StrandsMode)
+      ? (raw.mode as StrandsMode)
+      : DEFAULT_GAME_SETTINGS.strands.mode,
+    count: STRANDS_COUNTS.has(count) ? count : DEFAULT_GAME_SETTINGS.strands.count,
+    mixedSource,
+  }
+}
+
 /** 把任意来源的数据整理成完整的配置对象（缺失字段使用默认值） */
 export function normalizeGameSettings(value: unknown): GameSettingsMap {
   const raw = asObject(value)
@@ -171,6 +224,7 @@ export function normalizeGameSettings(value: unknown): GameSettingsMap {
     poly: normalizePoly(raw.poly),
     puzzle: normalizePuzzle(raw.puzzle),
     gridgame: normalizeGridGame(raw.gridgame),
+    strands: normalizeStrands(raw.strands),
   }
 }
 
@@ -181,6 +235,7 @@ export function cloneGameSettings(settings: GameSettingsMap): GameSettingsMap {
     poly: { ...settings.poly },
     puzzle: { ...settings.puzzle },
     gridgame: { ...settings.gridgame },
+    strands: { ...settings.strands },
   }
 }
 
@@ -342,6 +397,12 @@ function puzzleModeLabel(mode: PuzzleMode): string {
   return mode === 'easy' ? '入门 · 字块' : '挑战 · 输入'
 }
 
+function strandsModeLabel(mode: StrandsMode): string {
+  if (mode === 'practice') return '单篇练习'
+  if (mode === 'challenge') return '连闯挑战'
+  return '混合模式'
+}
+
 /** 卡片摘要除册次范围以外的玩法、题量/行列部分 */
 export function gameSettingsSummary(key: GameKey, settings: GameSettingsMap): string {
   switch (key) {
@@ -355,5 +416,12 @@ export function gameSettingsSummary(key: GameKey, settings: GameSettingsMap): st
       return `${puzzleModeLabel(settings.puzzle.mode)} · ${settings.puzzle.words} 句`
     case 'gridgame':
       return `${settings.gridgame.rows} × ${settings.gridgame.cols}`
+    case 'strands':
+      if (settings.strands.mode === 'mixed') {
+        return `${strandsModeLabel(settings.strands.mode)} · ${STRANDS_MIXED_SOURCE_SHORT_LABELS[settings.strands.mixedSource]}`
+      }
+      return settings.strands.mode === 'challenge'
+        ? `${strandsModeLabel(settings.strands.mode)} · ${settings.strands.count} 首`
+        : '单篇练习 · 逐句连成'
   }
 }
