@@ -9,7 +9,6 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { useVersion } from '@/components/version-provider'
 import useSession from '@/lib/use-session'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -113,7 +112,6 @@ function uniqueCards(cards: GameCard[]): GameCard[] {
 }
 
 export function MatchGame() {
-  const { version } = useVersion()
   const { session, isLoading: sessionLoading } = useSession()
   const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
   const bookScope = useBookScope()
@@ -121,7 +119,6 @@ export function MatchGame() {
   const bookScopeLoading = bookScope.isLoading
   const gamePool = gamePoolForScope(
     buildSharedGameBookScope(accountVersion, session.grade, sharedBooks),
-    version,
   )
   const dataVersion = bookScopeLoading
     ? null
@@ -172,7 +169,7 @@ export function MatchGame() {
     const sourcePool = (cards ?? []).filter(
       (card) =>
         gamePool.versions.includes(card.version) &&
-        (gamePool.books === null || gamePool.books.includes(card.grade)),
+        gamePool.books.includes(card.grade),
     )
     const count = settings.pairs || 8
     const source = pickCards(override ?? sourcePool, count)

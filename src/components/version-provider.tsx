@@ -25,13 +25,6 @@ export const VersionContext = createContext<{
   toggleVersion: () => {},
 });
 
-/** 同步写入版本偏好并通知当前版本上下文（不会触发整页刷新）。 */
-export function syncVersionPreference(version: 'junior' | 'senior') {
-  if (typeof window === 'undefined') return;
-  window.localStorage.setItem('poemVersion', version);
-  window.dispatchEvent(new CustomEvent('versionSync', { detail: { version } }));
-}
-
 export function VersionProvider({
   defaultVersion = 'senior',
   children

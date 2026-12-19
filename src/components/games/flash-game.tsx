@@ -11,7 +11,6 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { useVersion } from '@/components/version-provider'
 import useSession from '@/lib/use-session'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -124,7 +123,6 @@ function ClueText({ clue, word }: { clue: string; word: string }) {
 }
 
 export function FlashGame() {
-  const { version } = useVersion()
   const { session, isLoading: sessionLoading } = useSession()
   const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
   const bookScope = useBookScope()
@@ -132,7 +130,6 @@ export function FlashGame() {
   const bookScopeLoading = bookScope.isLoading
   const gamePool = gamePoolForScope(
     buildSharedGameBookScope(accountVersion, session.grade, sharedBooks),
-    version,
   )
   const dataVersion = bookScopeLoading
     ? null
@@ -184,7 +181,7 @@ export function FlashGame() {
     const sourcePool = (cards ?? []).filter(
       (card) =>
         gamePool.versions.includes(card.version) &&
-        (gamePool.books === null || gamePool.books.includes(card.grade)),
+        gamePool.books.includes(card.grade),
     )
     if (pickCards(sourcePool, 4).length < 4) {
       toast.error('当前范围词卡太少，请返回游戏中心调整范围')

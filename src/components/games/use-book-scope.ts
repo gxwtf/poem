@@ -4,12 +4,7 @@ import { useEffect, useState } from 'react'
 import useSWR from 'swr'
 
 import useSession from '@/lib/use-session'
-import {
-  loadLocalBookScope,
-  saveLocalBookScope,
-  versionForBookSelection,
-} from '@/lib/game-settings'
-import { syncVersionPreference, useVersion } from '@/components/version-provider'
+import { loadLocalBookScope, saveLocalBookScope } from '@/lib/game-settings'
 
 interface BookScopeResponse {
   books: string[]
@@ -28,7 +23,6 @@ async function fetchBookScope(url: string): Promise<BookScopeResponse> {
  */
 export function useBookScope() {
   const { session, isLoading: sessionLoading } = useSession()
-  const { version } = useVersion()
   const loggedIn = !sessionLoading && session.isLoggedIn && session.userid > 0
   const [guestBooks, setGuestBooks] = useState<string[] | null>(null)
 
@@ -53,17 +47,6 @@ export function useBookScope() {
   const isLoading =
     sessionLoading ||
     (loggedIn ? swrLoading || swrValidating || (!data && !error) : guestBooks === null)
-
-  // 以前只按当前版本回退时，游客选了另一学段的册次会出现「看起来选初中、实际出高中」。
-  // 每次加载共享册次后也校正一次；重新载入当前页，确保已经开始的旧局也换成对应学段。
-  useEffect(() => {
-    if (isLoading || !books) return
-    const nextVersion = versionForBookSelection(books, version)
-    if (nextVersion !== version) {
-      syncVersionPreference(nextVersion)
-      window.location.reload()
-    }
-  }, [books, isLoading, version])
 
   async function update(nextBooks: string[]) {
     if (loggedIn) {

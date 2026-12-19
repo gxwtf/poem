@@ -11,7 +11,6 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { useVersion } from '@/components/version-provider'
 import useSession from '@/lib/use-session'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -67,7 +66,6 @@ function isCommonHan(char: string): boolean {
 }
 
 export function PuzzleGame() {
-  const { version } = useVersion()
   const { session, isLoading: sessionLoading } = useSession()
   const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
   const bookScope = useBookScope()
@@ -75,7 +73,6 @@ export function PuzzleGame() {
   const bookScopeLoading = bookScope.isLoading
   const gamePool = gamePoolForScope(
     buildSharedGameBookScope(accountVersion, session.grade, sharedBooks),
-    version,
   )
   const dataVersion = bookScopeLoading
     ? null
@@ -143,7 +140,7 @@ export function PuzzleGame() {
     const sourcePool = (puzzles ?? []).filter(
       (item) =>
         gamePool.versions.includes(item.version) &&
-        (gamePool.books === null || gamePool.books.includes(item.grade)),
+        gamePool.books.includes(item.grade),
     )
     const target = settings.words || 5
     const generated = createPuzzle(sourcePool, target, { maxDim: 13, maxAttempts: 24 })

@@ -365,65 +365,23 @@ export function buildSharedGameBookScope(
   })
 }
 
-/**
- * 某款游戏当前学段真正可用的册次：
- * - 共享册次在当前学段有交集时取交集；
- * - 否则回退到当前学段的年级默认；再没有就放开当前学段全部册次。
- * 保存册次时会先用 versionForBookSelection 把版本切到对应学段；这里的
- * 回退只兜底用户随后手动切回另一个学段的情况，避免题池被抽空。
- */
-export function effectiveBooksForVersion(
-  scope: DictationScope,
-  version: GameVersion,
-): string[] | null {
-  const wanted = scope.effectiveBooks
-  if (wanted === null) return null
-  const allowed = booksForVersion(version)
-  const usable = allowed.filter((book) => wanted.includes(book))
-  if (usable.length > 0) return usable
-  const fallback = defaultBooksFor(scope.grade, scope.semester, version)
-  return fallback && fallback.length > 0 ? fallback : null
-}
-
-/** 共享册次只属于一个学段时，返回该学段；跨学段或跟随年级默认时保持当前版本。 */
-export function versionForBookSelection(
-  books: string[],
-  currentVersion: GameVersion,
-): GameVersion {
-  if (books.length === 0) return currentVersion
-  const junior = booksForVersion('junior')
-  const senior = booksForVersion('senior')
-  const hasJunior = books.some((book) => junior.includes(book))
-  const hasSenior = books.some((book) => senior.includes(book))
-  if (hasJunior !== hasSenior) return hasJunior ? 'junior' : 'senior'
-  return currentVersion
-}
-
 export interface GamePoolScope {
   versions: GameVersion[]
-  books: string[] | null
+  books: string[]
 }
 
 /**
  * 某款游戏这一局真正要用的题库范围。
- * 选了一个学段的册次时只取该学段；同时选了初中和高中册次时两个学段都取。
+ * 只看共享册次，不看顶部「初中版/高中版」：选了一个学段就只取一个，
+ * 同时选了初中和高中册次就两个学段都取；没有指定册次时放开全部册次。
  */
-export function gamePoolForScope(
-  scope: DictationScope,
-  currentVersion: GameVersion,
-): GamePoolScope {
-  if (scope.customBooks.length > 0) {
-    const versions = (['junior', 'senior'] as const).filter((version) =>
-      scope.customBooks.some((book) => booksForVersion(version).includes(book)),
-    )
-    if (versions.length > 0) {
-      return { versions: [...versions], books: scope.customBooks }
-    }
-  }
-  return {
-    versions: [currentVersion],
-    books: effectiveBooksForVersion(scope, currentVersion),
-  }
+export function gamePoolForScope(scope: DictationScope): GamePoolScope {
+  const selected = scope.effectiveBooks ?? allGameBooks()
+  const books = selected.length > 0 ? selected : allGameBooks()
+  const versions = (['junior', 'senior'] as const).filter((version) =>
+    books.some((book) => booksForVersion(version).includes(book)),
+  )
+  return { versions: [...versions], books }
 }
 
 /** 当前数据是否在生效册次里；null 表示不限 */

@@ -37,7 +37,6 @@ import {
   type StrandPuzzle,
   type StrandsMixedSource,
 } from '@/lib/strands'
-import { useVersion } from '@/components/version-provider'
 import { GameScopeControl } from './game-scope-control'
 import { useBookScope } from './use-book-scope'
 import { useStrands } from './use-strands'
@@ -171,8 +170,6 @@ function FoundPoemLines({
 }
 
 export function StrandsGame({ fixedPoem }: { fixedPoem?: FixedPoem }) {
-  const { version: contextVersion } = useVersion()
-  const version = fixedPoem?.version ?? contextVersion
   const { session, isLoading: sessionLoading } = useSession()
   const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
   const bookScope = useBookScope()
@@ -180,11 +177,11 @@ export function StrandsGame({ fixedPoem }: { fixedPoem?: FixedPoem }) {
   const bookScopeLoading = bookScope.isLoading
   const gamePool = useMemo(() => {
     const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks)
-    return gamePoolForScope(scope, version)
-  }, [accountVersion, session.grade, sharedBooks, version])
+    return gamePoolForScope(scope)
+  }, [accountVersion, session.grade, sharedBooks])
   const dataVersion = gamePool.versions.length === 2 ? 'all' : gamePool.versions[0]
   const { items, error: dataError } = useStrands(
-    fixedPoem ? version : bookScopeLoading ? null : dataVersion,
+    fixedPoem ? fixedPoem.version : bookScopeLoading ? null : dataVersion,
   )
 
   const [phase, setPhase] = useState<Phase>('loading')

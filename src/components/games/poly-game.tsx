@@ -11,7 +11,6 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { useVersion } from '@/components/version-provider'
 import useSession from '@/lib/use-session'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -112,7 +111,6 @@ function HighlightChar({ text, char }: { text: string; char: string }) {
 }
 
 export function PolyGame() {
-  const { version } = useVersion()
   const { session, isLoading: sessionLoading } = useSession()
   const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
   const bookScope = useBookScope()
@@ -120,7 +118,6 @@ export function PolyGame() {
   const bookScopeLoading = bookScope.isLoading
   const gamePool = gamePoolForScope(
     buildSharedGameBookScope(accountVersion, session.grade, sharedBooks),
-    version,
   )
   const dataVersion = bookScopeLoading
     ? null
@@ -172,7 +169,7 @@ export function PolyGame() {
     const sourcePool = (questions ?? []).filter(
       (question) =>
         gamePool.versions.includes(question.version) &&
-        (gamePool.books === null || gamePool.books.includes(question.grade)),
+        gamePool.books.includes(question.grade),
     )
     const count = settings.count || 10
     const source = shuffle(override ?? sourcePool).slice(0, count)

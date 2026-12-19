@@ -15,11 +15,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
-import {
-  buildSharedGameBookScope,
-  versionForBookSelection,
-} from '@/lib/game-settings'
-import { syncVersionPreference, useVersion } from '@/components/version-provider'
+import { buildSharedGameBookScope } from '@/lib/game-settings'
 import useSession from '@/lib/use-session'
 import { useBookScope } from './use-book-scope'
 
@@ -30,7 +26,6 @@ import { useBookScope } from './use-book-scope'
 export function GameScopeControl({ className }: { className?: string }) {
   const { session } = useSession()
   const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
-  const { version } = useVersion()
   const bookScope = useBookScope()
   const [open, setOpen] = useState(false)
   const [draftBooks, setDraftBooks] = useState<string[]>([])
@@ -56,13 +51,7 @@ export function GameScopeControl({ className }: { className?: string }) {
     const changed =
       nextBooks.length !== sharedBooks.length ||
       nextBooks.some((book, index) => book !== sharedBooks[index])
-    const nextVersion = versionForBookSelection(nextBooks, version)
     if (!changed) {
-      if (nextVersion !== version) {
-        syncVersionPreference(nextVersion)
-        window.location.reload()
-        return
-      }
       setOpen(false)
       return
     }
@@ -70,7 +59,6 @@ export function GameScopeControl({ className }: { className?: string }) {
     setSaving(true)
     try {
       await bookScope.update(nextBooks)
-      if (nextVersion !== version) syncVersionPreference(nextVersion)
       // 范围变了，当前这一局按新册次重新开始，避免棋盘和范围不一致
       window.location.reload()
     } catch {
@@ -113,7 +101,7 @@ export function GameScopeControl({ className }: { className?: string }) {
           <DialogHeader>
             <DialogTitle>考察范围</DialogTitle>
             <DialogDescription>
-              册次与完胜默写、首页推荐共用；保存后当前这一局会按新范围重新开始。只选另一个学段的册次时，会自动切到对应版本。
+              册次与完胜默写、首页推荐共用；保存后当前这一局会按新范围重新开始。
             </DialogDescription>
           </DialogHeader>
           <BookScopePicker

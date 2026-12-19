@@ -8,7 +8,6 @@ import { useStrands } from '@/components/games/use-strands'
 import { GameTopBar } from '@/components/games/game-shell'
 import { useBookScope } from '@/components/games/use-book-scope'
 import { SiteHeader } from '@/components/site-header'
-import { useVersion } from '@/components/version-provider'
 import {
   buildSharedGameBookScope,
   gamePoolForScope,
@@ -21,7 +20,6 @@ interface PickedPoem {
 }
 
 export default function BreakSentenceIndexPage() {
-  const { version } = useVersion()
   const { session, isLoading: sessionLoading } = useSession()
   const bookScope = useBookScope()
   const accountVersion = session.version === 'junior' ? 'junior' : 'senior'
@@ -29,7 +27,7 @@ export default function BreakSentenceIndexPage() {
     () => buildSharedGameBookScope(accountVersion, session.grade, bookScope.books ?? []),
     [accountVersion, bookScope.books, session.grade],
   )
-  const gamePool = useMemo(() => gamePoolForScope(gameScope, version), [gameScope, version])
+  const gamePool = useMemo(() => gamePoolForScope(gameScope), [gameScope])
   const dataVersion = gamePool.versions.length === 2 ? 'all' : gamePool.versions[0]
   const { items, error: itemsError } = useStrands(bookScope.isLoading ? null : dataVersion)
   const [picked, setPicked] = useState<PickedPoem | null>(null)
@@ -46,7 +44,7 @@ export default function BreakSentenceIndexPage() {
             (item) =>
               gamePool.versions.includes(item.version) &&
               Boolean(item.grade) &&
-              (gamePool.books === null || gamePool.books.includes(item.grade)),
+              gamePool.books.includes(item.grade),
           )
           .map((item) => [`${item.version}|${item.title}`, item] as const),
       ).values(),
@@ -76,7 +74,6 @@ export default function BreakSentenceIndexPage() {
     session.grade,
     session.version,
     sessionLoading,
-    version,
   ])
 
   const active = picked && gamePool.versions.includes(picked.version) ? picked : null

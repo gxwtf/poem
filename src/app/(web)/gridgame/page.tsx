@@ -9,10 +9,8 @@ import { toast } from 'sonner';
 import { GameTopBar } from '@/components/games/game-shell';
 import { GameScopeControl } from '@/components/games/game-scope-control';
 import { useBookScope } from '@/components/games/use-book-scope';
-import { loadGameSettings, buildSharedGameBookScope } from '@/lib/game-settings';
-import { useVersion } from '@/components/version-provider';
+import { loadGameSettings, buildSharedGameBookScope, gamePoolForScope } from '@/lib/game-settings';
 import useSession from '@/lib/use-session';
-import { booksForVersion } from '@/lib/perfect-dictation';
 import { formatDuration } from '@/lib/games';
 
 interface CorrectAnswer {
@@ -27,7 +25,6 @@ interface GameData {
 }
 
 const GamePage: React.FC = () => {
-    const { version } = useVersion();
     const { session, isLoading: sessionLoading } = useSession();
     const accountVersion = session.version === 'junior' ? 'junior' : 'senior';
     const bookScope = useBookScope();
@@ -88,12 +85,12 @@ const GamePage: React.FC = () => {
         autoStarted.current = true;
         const saved = loadGameSettings().gridgame;
         const scope = buildSharedGameBookScope(accountVersion, session.grade, sharedBooks);
-        const books = scope.effectiveBooks ?? booksForVersion(version);
+        const books = gamePoolForScope(scope).books;
         setN(saved.rows);
         setM(saved.cols);
         setAnswerBooks(books);
         void startGame({ rows: saved.rows, cols: saved.cols, books });
-    }, [version, session.grade, session.version, sessionLoading, sharedBooks, bookScope.isLoading]);
+    }, [session.grade, session.version, sessionLoading, sharedBooks, bookScope.isLoading]);
 
     useEffect(() => {
         if (isLoading || showCorrectAnswer || startedAt === 0) return;

@@ -19,6 +19,7 @@ import { VersionToggle } from "@/components/version-toggle";
 
 import React from 'react'
 import Link from "next/link";
+import { usePathname } from "next/navigation"
 
 export type SiteHeaderData = {
     name: string
@@ -33,6 +34,7 @@ export function SiteHeader({
     now?: string
 }) {
     const { toggleSidebar } = useSidebar()
+    const pathname = usePathname()
 
     return (
         <header className="bg-background sticky top-0 z-50 flex w-full h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
@@ -77,7 +79,7 @@ export function SiteHeader({
                     </BreadcrumbList>
                 </Breadcrumb>
                 <SearchForm className="w-full sm:ml-auto sm:w-auto" />
-                <VersionToggle />
+                {pathname === "/overview" ? <VersionToggle /> : null}
                 <ModeToggle />
             </div>
         </header>
