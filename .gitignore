@@ -44,11 +44,6 @@ next-env.d.ts
 .vscode
 .idea
 
-# prisma：只跟踪本次新增的可审查迁移，历史迁移仍保持忽略
-/prisma/migrations/*
-!/prisma/migrations/20261220000000_vocabulary/
-!/prisma/migrations/20261220010000_vocabulary_quote_context/
-
 # generated files
 /src/app/generated
 package-lock.json
