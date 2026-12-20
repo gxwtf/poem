@@ -894,7 +894,7 @@ export function StrandsGame({ fixedPoem }: { fixedPoem?: FixedPoem }) {
 
   return (
     <div
-      className={`mx-auto w-full space-y-5 ${
+      className={`game-theme mx-auto w-full space-y-5 ${
         fixedPoem ? 'max-w-4xl' : 'max-w-3xl'
       }`}
     >

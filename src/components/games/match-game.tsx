@@ -314,7 +314,7 @@ export function MatchGame() {
   )
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-4">
+    <div className="game-theme mx-auto w-full max-w-3xl space-y-4">
       <GameTopBar
         counter={counterText}
         timers={timers}

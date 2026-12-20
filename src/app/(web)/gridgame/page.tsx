@@ -160,7 +160,7 @@ const GamePage: React.FC = () => {
         <>
             <SiteHeader data={[{ name: '游戏中心', href: '/games' }]} now="诗词九宫格" />
             <div className="p-2 sm:p-4 md:p-6">
-                <div className="mx-auto w-full max-w-3xl space-y-4">
+                <div className="game-theme mx-auto w-full max-w-3xl space-y-4">
                     <GameTopBar
                         timers={startedAt > 0 || showCorrectAnswer ? [{ ms: elapsed }] : []}
                         onAbandon={

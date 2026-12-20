@@ -230,7 +230,7 @@ export function BreakSentenceGame({ version, poemTitle, showGameBar = false, onA
 
     if (isLoading) {
         return (
-            <div className="flex-1">
+            <div className="game-theme flex-1">
                 {showGameBar && (
                     <div className="max-w-4xl mx-auto w-full px-8 pt-6">
                         <GameTopBar
@@ -253,7 +253,7 @@ export function BreakSentenceGame({ version, poemTitle, showGameBar = false, onA
     }
 
     return (
-        <div className="flex-1">
+        <div className="game-theme flex-1">
             {showGameBar && (
                 <div className="max-w-4xl mx-auto w-full px-8 pt-6">
                     <GameTopBar

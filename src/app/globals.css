@@ -131,6 +131,18 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* 小游戏内容区：题面正文以黑/白为主，品牌红只留给图标、选中、进度等强调。
+   不改 --brand / --theme-color，所以需要强调的元素仍然是站点品牌红。 */
+.game-theme {
+    --foreground: oklch(0.145 0 0);
+    color: var(--foreground);
+}
+
+.dark .game-theme {
+    --foreground: oklch(0.985 0 0);
+    color: var(--foreground);
+}
+
 /* 古诗连词：独立于站内品牌红的黑白配色。
    浅色模式正文/字块全黑；深色模式反白，保证字阵与提示都有对比度。 */
 .strands-theme {

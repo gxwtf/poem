@@ -488,7 +488,7 @@ export function PuzzleGame() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-4">
+    <div className="game-theme mx-auto w-full max-w-4xl space-y-4">
       <GameTopBar
         counter={puzzle ? `共 ${puzzle.words.length} 句` : undefined}
         timers={puzzle ? [{ ms: elapsed }] : []}

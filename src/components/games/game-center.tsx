@@ -457,7 +457,7 @@ export function GameCenter() {
 
   return (
     <>
-      <div className="mx-auto w-full max-w-6xl" aria-label="游戏中心">
+      <div className="game-theme mx-auto w-full max-w-6xl" aria-label="游戏中心">
         <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {GAMES.map((game) => (
             <Card key={game.key} className="flex h-full min-h-[256px] flex-col gap-0 py-0">
