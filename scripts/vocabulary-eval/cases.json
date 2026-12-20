@@ -1,0 +1,32 @@
+[
+  {
+    "id": "classroom-sansheng",
+    "term": "三省",
+    "definition": "多次进行自我检查、反省。",
+    "expect": { "tier": "CLASSROOM", "containsAny": ["吾日三省吾身"] }
+  },
+  {
+    "id": "classroom-shuo",
+    "term": "说",
+    "definition": "同“悦”，愉快。",
+    "expect": { "tier": "CLASSROOM", "containsAny": ["不亦说乎", "秦王不说", "秦伯说"] }
+  },
+  {
+    "id": "classroom-wen",
+    "term": "温故",
+    "definition": "温习学过的知识。",
+    "expect": { "tier": "CLASSROOM", "containsAny": ["温故而知新"] }
+  },
+  {
+    "id": "classroom-ai",
+    "term": "爱",
+    "definition": "吝啬",
+    "expect": { "tier": "CLASSROOM", "containsAny": ["百姓之谓我爱也", "百姓皆以王为爱也"] }
+  },
+  {
+    "id": "no-fabricated-answer",
+    "term": "量子纠缠",
+    "definition": "一种微观粒子之间的关联现象。",
+    "expect": { "abstain": true }
+  }
+]

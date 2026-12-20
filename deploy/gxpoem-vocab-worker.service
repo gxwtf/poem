@@ -1,0 +1,23 @@
+[Unit]
+Description=Guangxue Poem vocabulary job worker
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gxwtf
+Group=gxwtf
+WorkingDirectory=/home/gxwtf/gxwtf_poem
+Environment=NODE_ENV=production
+# 回滚到尚无 worker 产物的旧 .next 快照时跳过启动，不阻止主站回滚。
+ConditionPathExists=/home/gxwtf/gxwtf_poem/.next/vocabulary-worker.cjs
+# worker 从 .next 的版本快照启动，随 gxdeploy 的切换/回滚一起变化；
+# 它通过 @next/env 读取同一份 /home/gxwtf/gxwtf_poem/.env，密钥不写进本单元。
+ExecStart=/usr/bin/env node .next/vocabulary-worker.cjs
+Restart=always
+RestartSec=5
+TimeoutStopSec=90
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

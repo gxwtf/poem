@@ -1,0 +1,18 @@
+{
+  "id": "lunyu",
+  "title": "论语",
+  "author": "孔子及其弟子",
+  "dynasty": "先秦",
+  "dataset": "chinese-poetry/chinese-poetry",
+  "revision": "b8594f81a89752241442f2ce267d6f66f96704ee",
+  "sourcePath": "论语/lunyu.json",
+  "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/b8594f81a89752241442f2ce267d6f66f96704ee/%E8%AE%BA%E8%AF%AD/lunyu.json",
+  "rawUrl": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/%E8%AE%BA%E8%AF%AD/lunyu.json",
+  "projectUrl": "https://github.com/chinese-poetry/chinese-poetry",
+  "license": "MIT（整理数据集）；古籍原文为公版",
+  "retrievedAt": "2026-12-20",
+  "sha256": "0bfced7b9b186dba8ee49ef9dbc9f50912e25812f0b568d1408ec426657e8d77",
+  "chapterCount": 20,
+  "paragraphCount": 512,
+  "note": "只取原文，不取站点注释；整理数据按仓库 MIT 许可保留署名与版本。"
+}

@@ -11,7 +11,8 @@ import {
     UserPen,
     BookOpenText,
     Info,
-    Star
+    Star,
+    BookMarked
 } from "lucide-react"
 
 import { NavMain } from "@/components/nav-main"
@@ -60,6 +61,21 @@ const data = {
                 {
                     title: "默写错题本",
                     url: "/dictation/mistakes",
+                },
+            ],
+        },
+        {
+            title: "字词积累",
+            url: "/vocabulary",
+            icon: BookMarked,
+            items: [
+                {
+                    title: "公开词库",
+                    url: "/vocabulary",
+                },
+                {
+                    title: "我的积累本",
+                    url: "/vocabulary/me",
                 },
             ],
         },

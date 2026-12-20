@@ -44,8 +44,186 @@ model User {
     perfectDictationGroups PerfectDictationGroup[]
     perfectDictationAnswers PerfectDictationAnswer[]
     perfectDictationDraft PerfectDictationDraft?
+    vocabularyNotebooks VocabularyNotebook[]
 
     @@map("users")
+}
+
+// 文言字词积累：用户原文、去重关系与公开读模型分表保存。
+model VocabularyNotebook {
+    id          String            @id @default(cuid())
+    owner       User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+    ownerId     Int
+    title       String
+    description String            @default("")
+    isDefault   Boolean           @default(false)
+    entries     VocabularyEntry[]
+    createdAt   DateTime          @default(now())
+    updatedAt   DateTime          @updatedAt
+
+    @@index([ownerId, updatedAt])
+    @@map("vocabulary_notebooks")
+}
+
+model VocabularyEntry {
+    id                String                 @id @default(cuid())
+    notebook          VocabularyNotebook     @relation(fields: [notebookId], references: [id], onDelete: Cascade)
+    notebookId        String
+    term              String
+    termNorm          String
+    termSortKey       String
+    definition        String
+    definitionNorm    String
+    isPublic          Boolean                @default(true)
+    publishedAt       DateTime?
+    exampleText       String?
+    exampleOrigin     VocabularyExampleOrigin @default(NONE)
+    exampleCitation   Json?
+    exampleSelectedAt DateTime?
+    exampleJobId      String?
+    revision          Int                    @default(1)
+    publicCard        VocabularyPublicCard?
+    createdAt         DateTime               @default(now())
+    updatedAt         DateTime               @updatedAt
+
+    @@index([notebookId, updatedAt])
+    @@index([termNorm, definitionNorm])
+    @@index([isPublic, publishedAt])
+    @@map("vocabulary_entries")
+}
+
+// 义项组是稳定的去重身份；别名把规范化释义映射到组。
+model VocabularySense {
+    id                   String                  @id @default(cuid())
+    termNorm             String
+    anchorDefinition     String
+    anchorDefinitionNorm String
+    aliases              VocabularySenseAlias[]
+    publicCard           VocabularyPublicCard?
+    createdAt            DateTime                @default(now())
+    updatedAt            DateTime                @updatedAt
+
+    @@index([termNorm])
+    @@map("vocabulary_senses")
+}
+
+model VocabularySenseAlias {
+    id                 String          @id @default(cuid())
+    sense              VocabularySense @relation(fields: [senseId], references: [id], onDelete: Cascade)
+    senseId            String
+    termNorm           String
+    definitionNorm     String
+    semanticVersion    String?
+    semanticCheckedAt  DateTime?
+    createdAt          DateTime        @default(now())
+    updatedAt          DateTime        @updatedAt
+
+    @@unique([termNorm, definitionNorm])
+    @@index([senseId])
+    @@map("vocabulary_sense_aliases")
+}
+
+// 公开浏览只读此投影；每次成员、公开性或展示字段变化都在业务事务中重建。
+model VocabularyPublicCard {
+    senseId           String                 @id
+    sense             VocabularySense        @relation(fields: [senseId], references: [id], onDelete: Cascade)
+    entryId           String                 @unique
+    entry             VocabularyEntry        @relation(fields: [entryId], references: [id], onDelete: Cascade)
+    term              String
+    termNorm          String
+    termSortKey       String
+    definition        String
+    definitionNorm    String
+    exampleText       String?
+    exampleOrigin     VocabularyExampleOrigin @default(NONE)
+    exampleCitation   Json?
+    updatedAt         DateTime               @updatedAt
+
+    @@index([termSortKey, senseId])
+    @@index([termNorm])
+    @@index([definitionNorm])
+    @@map("vocabulary_public_cards")
+}
+
+// 课内诗文和经审定的古籍句子。核验只认这里的原文，不认模型输出的引文。
+model VocabularyQuote {
+    id             String              @id @default(cuid())
+    dedupeKey      String              @unique
+    tier           VocabularyQuoteTier
+    text           String
+    textNorm       String
+    work           String
+    author         String?
+    dynasty        String?
+    locator        String
+    contextBefore  String?
+    contextAfter   String?
+    noteText       String?
+    noteNorm       String?
+    translationText String?
+    translationNorm String?
+    sourceKey      String
+    sourceUrl      String?
+    sourceRevision String?
+    license        String?
+    retrievedAt    DateTime?
+    contentHash    String
+    poemId         String?
+    poemVersion    String?
+    sequence       Int
+    enabled        Boolean             @default(true)
+    createdAt      DateTime            @default(now())
+    updatedAt      DateTime            @updatedAt
+
+    @@index([tier, enabled])
+    @@index([sourceKey, sequence])
+    @@map("vocabulary_quotes")
+}
+
+model VocabularyJob {
+    id          String               @id @default(cuid())
+    ownerId     Int?
+    kind        VocabularyJobKind
+    status      VocabularyJobStatus  @default(PENDING)
+    dedupeKey   String               @unique
+    payload     Json
+    attempts    Int                  @default(0)
+    maxAttempts Int                  @default(4)
+    runAt       DateTime             @default(now())
+    leaseUntil  DateTime?
+    lastError   String?
+    result      Json?
+    createdAt   DateTime             @default(now())
+    updatedAt   DateTime             @updatedAt
+
+    @@index([status, runAt])
+    @@index([kind, status])
+    @@index([ownerId, kind, createdAt])
+    @@map("vocabulary_jobs")
+}
+
+enum VocabularyExampleOrigin {
+    NONE
+    MANUAL
+    CORPUS
+}
+
+enum VocabularyQuoteTier {
+    CLASSROOM
+    CLASSIC
+}
+
+enum VocabularyJobKind {
+    SELECT_EXAMPLE
+    DEDUP_ALIAS
+}
+
+enum VocabularyJobStatus {
+    PENDING
+    RUNNING
+    SUCCEEDED
+    FAILED
+    CANCELLED
 }
 
 model CheckIn {

@@ -37,6 +37,10 @@
 - **小游戏题库**：`scripts/generate-games.mjs` 从 `src/data/poem/**/full.json` 与 `scripts/game-data` 生成 `src/data/games/cards.json`、`poly.json`、`puzzles.json`、`gridgame.json` 和 `strands.json`，运行 `pnpm run generate:games`
 - **古诗连词**：采用 `strands.json` 与 `strands-mixed.json`；每篇有独立入口，支持单篇练习、连闯挑战与「全部范围 / 默写真题 / 九宫格」三种混合模式。规则、数据口径和验证方式见 [docs/strands.md](docs/strands.md)；跑 `pnpm run test:strands` 校验题库和棋盘逻辑
 
+## 文言字词积累
+
+登录用户有默认积累本和自定义积累本，可逐条记录字词、释义和例句；每行独立选择是否公开。公开页 `/vocabulary` 按字词拼音排序并支持字词、释义筛选，同一字词的相同释义只展示一张卡片。自动例句只从课内诗文和经过核定的古籍语料中选取，模型回忆的候选也必须回到可信原文核验。维护、评测和 worker 运行方式见[开发文档 · 文言字词积累](https://dev.gxwtf.cn/#/poem/vocabulary)。
+
 ## 文档与发布
 
 - [广学古诗文用户文档](https://docs.gxwtf.cn/#/poem/)
