@@ -147,7 +147,7 @@
 | 站内逻辑 | 连字中的用法 | 位置 |
 | --- | --- | --- |
 | 共享册次（与完胜默写/首页推荐同一份） | 单篇/连闯/混合三个来源都只取共享册次内的**已标注册次**篇目，可跨初中/高中；页面内仍可用 `GameScopeControl` 改册次并重新开局 | `game-settings.ts`、`use-book-scope.ts`、`StrandsGame` |
-| 阅读版本（初中/高中） | 仅供概览/检索等数据显示，不再过滤题库。`SiteHeader` 只在 `/overview` 显示 `VersionToggle`；游戏组件不读 `useVersion()` | `version-provider.tsx`、`site-header.tsx` |
+| 阅读版本（初中/高中） | 仅供概览、标签和标签概览页的检索/数据显示，不再过滤题库。`SiteHeader` 在 `/overview` 和 `/tag/*` 显示 `VersionToggle`；游戏组件不读 `useVersion()` | `version-provider.tsx`、`site-header.tsx` |
 | 登录用户的册次存账号、游客存本机 | 复用 `useBookScope().update` | 不改接口 |
 - 游戏题库只看共享册次：`gamePoolForScope(scope)` 从 `scope.effectiveBooks` 判断 `versions/books`，不接收 `version` 参数。没有指定册次时放开初中+高中全部册次；只选一个学段就只出该学段；同时选了初高中就两个学段都出。`useBookScope` 不再改 `poemVersion`、也不 reload 切版本。
 - 答题类小游戏用 `GameDataVersion = 'all'` 请求一次全量题库，再按 `versions/books` 过滤；抽取前等 `bookScope` 加载完（数据 hook 接 `null` 表示等待）。古诗连词用 `useStrands('all')`、混合接口接受 `version=all`，九宫格沿用 `books` 参数。

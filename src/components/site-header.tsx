@@ -35,6 +35,8 @@ export function SiteHeader({
 }) {
     const { toggleSidebar } = useSidebar()
     const pathname = usePathname()
+    // 版本只影响概览/标签这类浏览页面，不参与游戏范围。
+    const showVersionToggle = pathname === "/overview" || pathname.startsWith("/tag/")
 
     return (
         <header className="bg-background sticky top-0 z-50 flex w-full h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
@@ -79,7 +81,7 @@ export function SiteHeader({
                     </BreadcrumbList>
                 </Breadcrumb>
                 <SearchForm className="w-full sm:ml-auto sm:w-auto" />
-                {pathname === "/overview" ? <VersionToggle /> : null}
+                {showVersionToggle ? <VersionToggle /> : null}
                 <ModeToggle />
             </div>
         </header>
