@@ -54,10 +54,11 @@ export function scopeRangeLabel(scope: DictationScope): string {
 /** 设置里那行「按年级默认：高二上学期 → 选必上、选必中」的说明 */
 export function scopeDefaultHint(scope: DictationScope): string {
     const defaultBooks = scope.defaultBooks
+    const stageName = scope.version === 'junior' ? '初中' : '高中'
 
     if (!defaultBooks || defaultBooks.length === 0) {
-        if (scope.gradeLabel === "高三") return "高三不受册次限制（全部篇目）"
-        return "未识别年级，暂不限册次"
+        if (scope.gradeLabel === "高三") return "高三不受册次限制（全部高中篇目）"
+        return `未识别年级，暂不限册次（全部${stageName}篇目）`
     }
 
     const grade = scope.gradeLabel ?? "本年级"
@@ -100,7 +101,7 @@ export function BookScopePicker({
     const statusText = usingDefault
         ? defaultBooks && defaultBooks.length > 0
             ? `当前用年级默认：${orderBooks(scope, defaultBooks).join("、")}`
-            : "当前不限册次，全部篇目都可以出题"
+            : `当前不限册次，全部${scope.version === 'junior' ? '初中' : '高中'}篇目都可以出题`
         : `当前自选 ${value.length} 册：${orderBooks(scope, value).join("、")}`
 
     return (

@@ -376,8 +376,12 @@ export interface GamePoolScope {
  * 同时选了初中和高中册次就两个学段都取；没有指定册次时放开全部册次。
  */
 export function gamePoolForScope(scope: DictationScope): GamePoolScope {
-  const selected = scope.effectiveBooks ?? allGameBooks()
-  const books = selected.length > 0 ? selected : allGameBooks()
+  // 「不限」只放开本学段的册次：初三不限 = 全部初中册次，高三不限 = 全部高中册次。
+  // 跨初高中混合只在用户自选了跨学段册次时出现。
+  const stageVersion: GameVersion = scope.version === 'junior' ? 'junior' : 'senior'
+  const stageBooks = booksForVersion(stageVersion)
+  const selected = scope.effectiveBooks ?? stageBooks
+  const books = selected.length > 0 ? selected : stageBooks
   const versions = (['junior', 'senior'] as const).filter((version) =>
     books.some((book) => booksForVersion(version).includes(book)),
   )
