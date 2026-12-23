@@ -20,14 +20,14 @@ export function LoginForm({
     const { showAlert } = useAlertContext()
   const searchParams = useSearchParams()
   const back = searchParams.get("back") || "/dashboard"
-  const [host,setHost] = useState<string>('localhost:3000')
+  const [host,setHost] = useState<string>('localhost:3001')
   useEffect(() => {
     if (typeof window !== "undefined") {
       setHost(window.location.host);
     }
   }, [])
   // 注册完成后回到广学账号的登录页。back 用相对路径，永远落在
-  // account.gxwtf.cn 上；不要写死 http://localhost:3000，否则注册成功
+  // account.gxwtf.cn 上；不要写死 http://localhost:3001，否则注册成功
   // 后会把线上用户带到本地开发地址。
   const registerUrl = `https://account.gxwtf.cn/register?back=${encodeURIComponent('/login')}`
 

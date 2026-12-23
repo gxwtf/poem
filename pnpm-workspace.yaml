@@ -1,10 +1,12 @@
 allowBuilds:
   '@prisma/client': true
   '@prisma/engines': true
+  bufferutil: false
   esbuild: true
   prisma: true
   sharp: true
   unrs-resolver: true
+  utf-8-validate: false
 minimumReleaseAgeExclude:
   - '@radix-ui/react-alert-dialog@1.1.23'
   - '@radix-ui/react-arrow@1.1.15'

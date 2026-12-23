@@ -8,6 +8,7 @@ memorize 的取值约定：
 - -1（MEMORIZE_FIRST_CHAR）：首字提示模式（只显示每小句首字）
 - [-3, -2]：随机隐藏整句模式，隐藏概率 = -(memorize + 2) ∈ [0, 1]
 - -4（MEMORIZE_NO_HINT）：空白背诵模式（不显示任何占位，只有空白，点击或敲首字母逐个显示）
+- -5（MEMORIZE_READ）：朗读模式（播放 TTS 音频，按音频时间逐字显示）
 
 更多信息可以参考：https://yuanbao.tencent.com/bot/app/share/chat/9Nrl3oZXWLuh
 
@@ -35,6 +36,12 @@ export const MEMORIZE_SENTENCE_MIN = MEMORIZE_SENTENCE_BASE - 1;
  * 每点击一次或敲对下一个字的拼音首字母，才显示一个字。
  */
 export const MEMORIZE_NO_HINT = -4;
+
+/**
+ * 朗读模式的标记值。
+ * 进入后先选区间，播放整篇/区间音频时按逐字时间揭开文字。
+ */
+export const MEMORIZE_READ = -5;
 
 /** 把任意数值收敛到 [0, 1]，NaN 视为 0 */
 export function clamp01(value: number): number {
@@ -65,6 +72,11 @@ export function isSentenceHideMode(memorize: MemorizeType): boolean {
 /** 是否是空白背诵模式（不显示任何占位） */
 export function isNoHintMode(memorize: MemorizeType): boolean {
     return memorize === MEMORIZE_NO_HINT;
+}
+
+/** 是否是朗读模式 */
+export function isReadMode(memorize: MemorizeType): boolean {
+    return memorize === MEMORIZE_READ;
 }
 
 /** 由隐藏概率（0~1）得到随机隐藏整句模式的 memorize 取值 */
@@ -140,6 +152,30 @@ export function isSlotBeforeStart(
     const start = parseCharSlot(startSlot);
     if (!current || !start) return false;
     return compareCharSlot(current, start) < 0;
+}
+
+/** slot 是否在朗读区间内（闭区间）；编号无法解析时返回 false */
+export function isSlotInRange(
+    slot: string | null | undefined,
+    startSlot: string | null,
+    endSlot: string | null,
+): boolean {
+    const current = parseCharSlot(slot);
+    const start = parseCharSlot(startSlot);
+    const end = parseCharSlot(endSlot);
+    if (!current || !start || !end) return false;
+    return compareCharSlot(current, start) >= 0 && compareCharSlot(current, end) <= 0;
+}
+
+/** slot 是否在朗读区间之后（闭区间） */
+export function isSlotAfterEnd(
+    slot: string | null | undefined,
+    endSlot: string | null,
+): boolean {
+    const current = parseCharSlot(slot);
+    const end = parseCharSlot(endSlot);
+    if (!current || !end) return false;
+    return compareCharSlot(current, end) > 0;
 }
 
 /**

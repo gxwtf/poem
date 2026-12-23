@@ -16,6 +16,7 @@ import { useCallback, useContext, useEffect } from "react";
 import {
     isMemorizeMode,
     isNoHintMode,
+    isReadMode,
     MemorizeContext,
     MemorizeStartContext,
 } from "./memorize-context";
@@ -58,10 +59,11 @@ export function MemorizeControls({
 
     const memorizeMode = isMemorizeMode(memorize);
     const blankMode = isNoHintMode(memorize);
+    const readMode = isReadMode(memorize);
 
     // ---- 物理键盘 ----
     useEffect(() => {
-        if (!memorizeMode) return;
+        if (!memorizeMode || readMode) return;
 
         function handleKeyDown(event: KeyboardEvent) {
             if (choosing) return;
@@ -78,11 +80,11 @@ export function MemorizeControls({
 
         document.addEventListener("keydown", handleKeyDown);
         return () => document.removeEventListener("keydown", handleKeyDown);
-    }, [memorizeMode, pressLetter, keyboardOpen, choosing]);
+    }, [memorizeMode, pressLetter, keyboardOpen, choosing, readMode]);
 
     // ---- 点正文（空白模式 + 站内键盘收起时）----
     useEffect(() => {
-        if (!memorizeMode || !blankMode || keyboardOpen || choosing) return;
+        if (!memorizeMode || !blankMode || keyboardOpen || choosing || readMode) return;
 
         let start: { x: number; y: number; id: number } | null = null;
 
@@ -114,7 +116,7 @@ export function MemorizeControls({
             document.removeEventListener("pointerdown", handlePointerDown);
             document.removeEventListener("pointerup", handlePointerUp);
         };
-    }, [memorizeMode, blankMode, keyboardOpen, revealNext, rootRef, choosing]);
+    }, [memorizeMode, blankMode, keyboardOpen, revealNext, rootRef, choosing, readMode]);
 
     const handleLetterFromKeyboard = useCallback((letter: string) => {
         pressLetter(letter, true);   // 面板打开着：露字后把目标滚到可视区中间
@@ -123,6 +125,9 @@ export function MemorizeControls({
     const handleHint = useCallback(() => {
         revealNext(true);
     }, [revealNext]);
+
+    // 朗读模式由播放器驱动，不显示字母键盘，也不挂任何手工揭字入口
+    if (readMode) return null;
 
     return (
         <>

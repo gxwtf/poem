@@ -87,6 +87,13 @@
     margin-left: var(--poem-punct-squeeze);
 }
 
+/* 朗读模式：当前正在读的字用品牌浅底轻轻标出，不改变字格宽度 */
+.poem-text [data-reading-active] {
+    background: var(--brand-muted);
+    border-radius: 0.18em;
+    box-shadow: 0 0 0 0.12em var(--brand-muted);
+}
+
 /* 拼音：字号缩小、不换行、不参与选中与复制 */
 .poem-text .char-pinyin {
     font-size: var(--poem-py-size);

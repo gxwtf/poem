@@ -6,11 +6,11 @@
           "sentence": [
             {
               "char": "何",
-              "pinyin": "nǎ"
+              "pinyin": "hé"
             },
             {
               "char": "处",
-              "pinyin": "hé"
+              "pinyin": "chù"
             },
             {
               "char": "望",
@@ -44,31 +44,31 @@
           "sentence": [
             {
               "char": "满",
-              "pinyin": "zài"
-            },
-            {
-              "char": "眼",
               "pinyin": "mǎn"
             },
             {
-              "char": "风",
+              "char": "眼",
               "pinyin": "yǎn"
             },
             {
-              "char": "光",
+              "char": "风",
               "pinyin": "fēng"
             },
             {
-              "char": "北",
+              "char": "光",
               "pinyin": "guāng"
             },
             {
-              "char": "固",
+              "char": "北",
               "pinyin": "běi"
             },
             {
-              "char": "楼",
+              "char": "固",
               "pinyin": "gù"
+            },
+            {
+              "char": "楼",
+              "pinyin": "lóu"
             },
             {
               "char": "。",
@@ -84,31 +84,31 @@
           "sentence": [
             {
               "char": "千",
-              "pinyin": "lóu"
-            },
-            {
-              "char": "古",
               "pinyin": "qiān"
             },
             {
-              "char": "兴",
+              "char": "古",
               "pinyin": "gǔ"
             },
             {
-              "char": "亡",
+              "char": "兴",
               "pinyin": "xīng"
             },
             {
-              "char": "多",
+              "char": "亡",
               "pinyin": "wáng"
             },
             {
-              "char": "少",
+              "char": "多",
               "pinyin": "duō"
             },
             {
-              "char": "事",
+              "char": "少",
               "pinyin": "shǎo"
+            },
+            {
+              "char": "事",
+              "pinyin": "shì"
             },
             {
               "char": "？",
@@ -124,7 +124,7 @@
           "sentence": [
             {
               "char": "悠",
-              "pinyin": "shì"
+              "pinyin": "yōu"
             },
             {
               "char": "悠",
@@ -144,22 +144,18 @@
           "sentence": [
             {
               "char": "不",
-              "pinyin": "yōu"
-            },
-            {
-              "char": "尽",
               "pinyin": "bù"
             },
             {
-              "char": "长",
+              "char": "尽",
               "pinyin": "jìn"
             },
             {
-              "char": "江",
+              "char": "长",
               "pinyin": "cháng"
             },
             {
-              "char": "滚",
+              "char": "江",
               "pinyin": "jiāng"
             },
             {
@@ -167,8 +163,12 @@
               "pinyin": "gǔn"
             },
             {
-              "char": "流",
+              "char": "滚",
               "pinyin": "gǔn"
+            },
+            {
+              "char": "流",
+              "pinyin": "liú"
             },
             {
               "char": "。",
@@ -188,23 +188,23 @@
           "sentence": [
             {
               "char": "年",
-              "pinyin": "liú"
-            },
-            {
-              "char": "少",
               "pinyin": "nián"
             },
             {
-              "char": "万",
+              "char": "少",
               "pinyin": "shào"
             },
             {
-              "char": "兜",
+              "char": "万",
               "pinyin": "wàn"
             },
             {
-              "char": "鍪",
+              "char": "兜",
               "pinyin": "dōu"
+            },
+            {
+              "char": "鍪",
+              "pinyin": "móu"
             },
             {
               "char": "，",
@@ -212,31 +212,31 @@
             },
             {
               "char": "坐",
-              "pinyin": "móu"
-            },
-            {
-              "char": "断",
               "pinyin": "zuò"
             },
             {
-              "char": "东",
+              "char": "断",
               "pinyin": "duàn"
             },
             {
-              "char": "南",
+              "char": "东",
               "pinyin": "dōng"
             },
             {
-              "char": "战",
+              "char": "南",
               "pinyin": "nán"
             },
             {
-              "char": "未",
+              "char": "战",
               "pinyin": "zhàn"
             },
             {
-              "char": "休",
+              "char": "未",
               "pinyin": "wèi"
+            },
+            {
+              "char": "休",
+              "pinyin": "xiū"
             },
             {
               "char": "。",
@@ -263,31 +263,31 @@
           "sentence": [
             {
               "char": "天",
-              "pinyin": "xiū"
-            },
-            {
-              "char": "下",
               "pinyin": "tiān"
             },
             {
-              "char": "英",
+              "char": "下",
               "pinyin": "xià"
             },
             {
-              "char": "雄",
+              "char": "英",
               "pinyin": "yīng"
             },
             {
-              "char": "谁",
+              "char": "雄",
               "pinyin": "xióng"
             },
             {
-              "char": "敌",
+              "char": "谁",
               "pinyin": "shuí"
             },
             {
-              "char": "手",
+              "char": "敌",
               "pinyin": "dí"
+            },
+            {
+              "char": "手",
+              "pinyin": "shǒu"
             },
             {
               "char": "？",
@@ -303,11 +303,11 @@
           "sentence": [
             {
               "char": "曹",
-              "pinyin": "shǒu"
+              "pinyin": "cáo"
             },
             {
               "char": "刘",
-              "pinyin": "cáo"
+              "pinyin": "liú"
             },
             {
               "char": "。",
@@ -329,31 +329,31 @@
           "sentence": [
             {
               "char": "生",
-              "pinyin": "liú"
-            },
-            {
-              "char": "子",
               "pinyin": "shēng"
             },
             {
-              "char": "当",
+              "char": "子",
               "pinyin": "zǐ"
             },
             {
-              "char": "如",
+              "char": "当",
               "pinyin": "dāng"
             },
             {
-              "char": "孙",
+              "char": "如",
               "pinyin": "rú"
             },
             {
-              "char": "仲",
+              "char": "孙",
               "pinyin": "sūn"
             },
             {
-              "char": "谋",
+              "char": "仲",
               "pinyin": "zhòng"
+            },
+            {
+              "char": "谋",
+              "pinyin": "móu"
             },
             {
               "char": "。",

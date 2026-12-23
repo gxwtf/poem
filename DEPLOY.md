@@ -138,6 +138,16 @@ journalctl -u gxpoem-vocab-worker.service -n 80 --no-pager
 
 业务上再确认 `/vocabulary` 可达、`/api/vocabulary/config` 返回 `aiEnabled: true`、匿名写接口返回 401、公开页面能看到公开词条。线上验证不要留下公开测试内容。自动选句是否完成看 `vocabulary_jobs` 的状态和 `lastError`；自动选句依赖 worker，公开浏览和手动例句不依赖。
 
+### 朗读模式 TTS 数据（手动同步）
+
+朗读模式的预生成音频位于 `data/tts/<学段>/<篇名>.{wav,json}`，该目录已加入 `.gitignore`，不随代码提交，也不会被 `git pull` 或 `gxdeploy` 自动带上。代码更新后需单独同步；服务器运行时只读取这些本地文件，不需要阿里云 Key。
+
+```bash
+rsync -av -e 'ssh -p 6000' data/tts/ gxwtf@39.105.54.184:/home/gxwtf/gxwtf_poem/data/tts/
+```
+
+同步后再执行 `gxdeploy deploy gxpoem`（或在已切换代码的快照上重启服务）。新增篇目、篇名变更或拼音改动后，先用 `npm run tts:pregenerate` 重新生成对应音频；线上可在「背诵 → 朗读模式」中确认能直接播放且无合成请求。
+
 ### 代码回滚
 
 ```bash

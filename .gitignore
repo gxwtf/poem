@@ -48,6 +48,9 @@ next-env.d.ts
 /src/app/generated
 package-lock.json
 
+# generated TTS assets (large; sync to server separately)
+/data/tts/
+
 # trae
 .trae
 

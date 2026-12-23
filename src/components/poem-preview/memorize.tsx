@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useContext, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import {
   Popover,
   PopoverContent,
@@ -11,7 +11,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { CircleQuestionMark, Brain, Lightbulb, EyeOff, Rows3, RotateCcw, Square } from "lucide-react";
+import { CircleQuestionMark, Brain, Lightbulb, EyeOff, Rows3, RotateCcw, Square, Volume2 } from "lucide-react";
+import { toast } from "sonner";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -28,14 +29,17 @@ import {
     isCharHideMode,
     isFirstCharMode,
     isNoHintMode,
+    isReadMode,
     isSentenceHideMode,
     MEMORIZE_FIRST_CHAR,
     MEMORIZE_NO_HINT,
+    MEMORIZE_READ,
     MemorizeContext,
     MemorizeStartContext,
     sentenceHideDifficulty,
     sentenceHideValue,
 } from "./memorize-context";
+import { ReadingContext } from "./reading-context";
 
 /**
  * 进入背诵模式前同步清除正文的高亮属性。
@@ -57,16 +61,19 @@ function ModeButton({
     title,
     hint,
     onClick,
+    disabled = false,
 }: {
     icon: React.ReactNode
     title: string
     hint: string
     onClick: () => void
+    disabled?: boolean
 }) {
     return (
         <Button
             variant="outline"
             onClick={onClick}
+            disabled={disabled}
             className="h-auto w-full justify-start gap-3 px-3 py-2 text-left whitespace-normal"
         >
             {icon}
@@ -109,22 +116,87 @@ function RestartButton({ onRestart }: { onRestart: () => void }) {
     );
 }
 
-export function Memorize({ onRestart }: { onRestart: () => void }) {
+export function Memorize({
+    onRestart,
+    version,
+    title,
+}: {
+    onRestart: () => void;
+    version: string;
+    title: string;
+}) {
     const { memorize, setMemorize } = useContext(MemorizeContext);
     const { beginStartDialog } = useContext(MemorizeStartContext);
+    const reading = useContext(ReadingContext);
+    const [checkingReadAudio, setCheckingReadAudio] = useState(false);
+    // 音频可用性检查的请求序号：切换其他背诵方式/卸载时 +1，过期的响应不能再进入朗读模式
+    const readCheckSeqRef = useRef(0);
+    const checkingReadAudioRef = useRef(false);
     // 隐藏难度（0~1）：两种随机隐藏模式共用，非法输入回退到 0.5
     const [difficultyText, setDifficultyText] = useState("0.5");
     const parsedDifficulty = parseFloat(difficultyText);
     const difficulty = isNaN(parsedDifficulty) ? 0.5 : clamp01(parsedDifficulty);
 
+    useEffect(() => () => {
+        readCheckSeqRef.current += 1;
+        checkingReadAudioRef.current = false;
+    }, []);
+
+    function cancelReadCheck() {
+        readCheckSeqRef.current += 1;
+        checkingReadAudioRef.current = false;
+        setCheckingReadAudio(false);
+    }
+
     function enterMode(mode: number) {
+        cancelReadCheck();
         suspendHighlight();
         setMemorize(mode);
         // 空白模式先让用户选「从头开始 / 指定段落 / 在正文里点一个字」
         if (isNoHintMode(mode)) beginStartDialog();
     }
 
+    async function enterReadMode() {
+        if (checkingReadAudioRef.current) return;
+        checkingReadAudioRef.current = true;
+        setCheckingReadAudio(true);
+        const seq = readCheckSeqRef.current + 1;
+        readCheckSeqRef.current = seq;
+        try {
+            const params = new URLSearchParams({ version, title });
+            const response = await fetch(`/api/tts/status?${params.toString()}`, { cache: "no-store" });
+            const payload: unknown = await response.json().catch(() => null);
+            // 等待期间用户点了其他背诵方式或组件已卸载：放弃这次检查结果
+            if (seq !== readCheckSeqRef.current) return;
+            const available = Boolean(
+                payload
+                && typeof payload === "object"
+                && (payload as { available?: unknown }).available === true,
+            );
+            if (!response.ok || !available) {
+                toast.error("本篇暂无音频");
+                return;
+            }
+            if (seq !== readCheckSeqRef.current) return;
+            checkingReadAudioRef.current = false;
+            setCheckingReadAudio(false);
+            suspendHighlight();
+            setMemorize(MEMORIZE_READ);
+            reading.beginDialog();
+        } catch (error) {
+            if (seq !== readCheckSeqRef.current) return;
+            console.error("[reading] 检查朗读音频失败", error);
+            toast.error("朗读音频加载失败，请稍后重试");
+        } finally {
+            if (seq === readCheckSeqRef.current) {
+                checkingReadAudioRef.current = false;
+                setCheckingReadAudio(false);
+            }
+        }
+    }
+
     function quitMemorizeMode() {
+        reading.clear();
         delete (window as unknown as Record<string, unknown>).__poemMemorizeMode;
         setMemorize(NaN);
     }
@@ -201,9 +273,16 @@ export function Memorize({ onRestart }: { onRestart: () => void }) {
                                 hint="背一个字看一个字，可从头或指定位置开始"
                                 onClick={() => enterMode(MEMORIZE_NO_HINT)}
                             />
+                            <ModeButton
+                                icon={<Volume2 className="w-4 h-4" />}
+                                title="朗读模式"
+                                hint="听音频，文字逐字揭开，可调进度与倍速"
+                                onClick={() => { void enterReadMode(); }}
+                                disabled={checkingReadAudio}
+                            />
                         </div>
                         <p className="text-muted-foreground mt-2 text-xs">
-                            进入空白模式后，先选择从头开始或指定起始位置。
+                            朗读模式先选一段区间，播放本地预生成的音频；换段落无需等待。
                         </p>
                     </PopoverContent>
                 </Popover>
@@ -212,7 +291,10 @@ export function Memorize({ onRestart }: { onRestart: () => void }) {
     }
 
     // 各背诵模式都显示结束按钮，并在按钮上标注当前方式与难度
-    const modeName = isNoHintMode(memorize)
+    const readMode = isReadMode(memorize);
+    const modeName = readMode
+        ? "朗读模式"
+        : isNoHintMode(memorize)
         ? "空白模式"
         : isFirstCharMode(memorize)
         ? "首字提示"
@@ -224,10 +306,10 @@ export function Memorize({ onRestart }: { onRestart: () => void }) {
 
     return (
         <div className="flex flex-wrap items-center justify-center gap-2">
-            <RestartButton onRestart={onRestart} />
+            {!readMode && <RestartButton onRestart={onRestart} />}
             <Button variant="destructive" onClick={quitMemorizeMode} className="flex items-center gap-2">
                 <Brain className="w-4 h-4" />
-                <span className="hidden sm:inline">结束背诵</span>
+                <span className="hidden sm:inline">{readMode ? "结束朗读" : "结束背诵"}</span>
                 {modeName && <span className="text-xs opacity-80 hidden sm:inline">{modeName}</span>}
             </Button>
         </div>

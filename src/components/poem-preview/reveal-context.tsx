@@ -19,11 +19,14 @@ export type RevealContextValue = {
     revealed: ReadonlySet<string>
     /** 打开一个被键盘输入命中的字格 */
     reveal: (slot: string) => void
+    /** 整体替换已揭示集合（朗读模式回拖/跳转时用） */
+    replaceRevealed: (slots: Iterable<string>) => void
 };
 
 export const RevealContext = createContext<RevealContextValue>({
     revealed: new Set<string>(),
     reveal: () => { },
+    replaceRevealed: () => { },
 });
 
 export function RevealContextProvider({
@@ -55,7 +58,14 @@ export function RevealContextProvider({
         });
     }, []);
 
-    const value = useMemo(() => ({ revealed, reveal }), [revealed, reveal]);
+    const replaceRevealed = useCallback((slots: Iterable<string>) => {
+        setRevealed(new Set(slots));
+    }, []);
+
+    const value = useMemo(
+        () => ({ revealed, reveal, replaceRevealed }),
+        [revealed, reveal, replaceRevealed],
+    );
 
     return <RevealContext.Provider value={value}>{children}</RevealContext.Provider>;
 }

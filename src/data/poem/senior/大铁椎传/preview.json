@@ -30,7 +30,7 @@
             },
             {
               "char": "予",
-              "pinyin": "yǔ"
+              "pinyin": "yú"
             },
             {
               "char": "自",
@@ -90,7 +90,7 @@
           "sentence": [
             {
               "char": "子",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "灿",
@@ -134,7 +134,7 @@
             },
             {
               "char": "予",
-              "pinyin": "yǔ"
+              "pinyin": "yú"
             },
             {
               "char": "授",
@@ -190,7 +190,7 @@
             },
             {
               "char": "数",
-              "pinyin": "shù"
+              "pinyin": "shuò"
             },
             {
               "char": "游",
@@ -242,7 +242,7 @@
           "sentence": [
             {
               "char": "子",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "灿",
@@ -386,7 +386,7 @@
             },
             {
               "char": "省",
-              "pinyin": "shěng"
+              "pinyin": "xǐng"
             },
             {
               "char": "兄",
@@ -486,7 +486,7 @@
             },
             {
               "char": "击",
-              "pinyin": "jí"
+              "pinyin": "jī"
             },
             {
               "char": "，",
@@ -658,7 +658,7 @@
             },
             {
               "char": "子",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "灿",
@@ -678,7 +678,7 @@
             },
             {
               "char": "少",
-              "pinyin": "shǎo"
+              "pinyin": "shào"
             },
             {
               "char": "同",
@@ -1166,7 +1166,7 @@
           "sentence": [
             {
               "char": "子",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "灿",
@@ -1266,7 +1266,7 @@
             },
             {
               "char": "冠",
-              "pinyin": "guān"
+              "pinyin": "guàn"
             },
             {
               "char": "不",
@@ -1458,7 +1458,7 @@
           "sentence": [
             {
               "char": "子",
-              "pinyin": "zi"
+              "pinyin": "zǐ"
             },
             {
               "char": "灿",
@@ -1674,7 +1674,7 @@
             },
             {
               "char": "强",
-              "pinyin": "qiáng"
+              "pinyin": "qiǎng"
             },
             {
               "char": "留",
@@ -1710,19 +1710,19 @@
             },
             {
               "char": "数",
-              "pinyin": "shù"
+              "pinyin": "shuò"
             },
             {
               "char": "击",
-              "pinyin": "shā"
-            },
-            {
-              "char": "杀",
               "pinyin": "jī"
             },
             {
+              "char": "杀",
+              "pinyin": "shā"
+            },
+            {
               "char": "响",
-              "pinyin": "yǎng"
+              "pinyin": "xiǎng"
             },
             {
               "char": "马",
@@ -1910,7 +1910,7 @@
             },
             {
               "char": "吾",
-              "pinyin": "wǒ"
+              "pinyin": "wú"
             },
             {
               "char": "骑",
@@ -1922,7 +1922,7 @@
             },
             {
               "char": "挟",
-              "pinyin": "jiā"
+              "pinyin": "xié"
             },
             {
               "char": "矢",
@@ -2170,7 +2170,7 @@
             },
             {
               "char": "偕",
-              "pinyin": "jié"
+              "pinyin": "xié"
             },
             {
               "char": "行",
@@ -2710,7 +2710,7 @@
             },
             {
               "char": "仆",
-              "pinyin": "pú"
+              "pinyin": "pū"
             },
             {
               "char": "地",
@@ -2918,7 +2918,7 @@
             },
             {
               "char": "遂",
-              "pinyin": "suí"
+              "pinyin": "suì"
             },
             {
               "char": "不",
@@ -3098,19 +3098,19 @@
             },
             {
               "char": "有",
-              "pinyin": "shì"
-            },
-            {
-              "char": "所",
               "pinyin": "yǒu"
             },
             {
-              "char": "用",
+              "char": "所",
               "pinyin": "suǒ"
             },
             {
-              "char": "之",
+              "char": "用",
               "pinyin": "yòng"
+            },
+            {
+              "char": "之",
+              "pinyin": "zhī"
             },
             {
               "char": "。",
@@ -3126,23 +3126,23 @@
           "sentence": [
             {
               "char": "予",
-              "pinyin": "zhī"
+              "pinyin": "yú"
             },
             {
               "char": "读",
-              "pinyin": "yǔ"
-            },
-            {
-              "char": "陈",
               "pinyin": "dú"
             },
             {
-              "char": "同",
+              "char": "陈",
               "pinyin": "chén"
             },
             {
-              "char": "甫",
+              "char": "同",
               "pinyin": "tóng"
+            },
+            {
+              "char": "甫",
+              "pinyin": "fǔ"
             },
             {
               "char": "《",
@@ -3150,19 +3150,19 @@
             },
             {
               "char": "中",
-              "pinyin": "pǔ"
-            },
-            {
-              "char": "兴",
               "pinyin": "zhōng"
             },
             {
+              "char": "兴",
+              "pinyin": "xīng"
+            },
+            {
               "char": "遗",
-              "pinyin": "xìng"
+              "pinyin": "yí"
             },
             {
               "char": "传",
-              "pinyin": "chuán"
+              "pinyin": "zhuàn"
             },
             {
               "char": "》",
@@ -3174,22 +3174,10 @@
             },
             {
               "char": "豪",
-              "pinyin": "yì"
-            },
-            {
-              "char": "俊",
-              "pinyin": "zhāng"
-            },
-            {
-              "char": "、",
-              "pinyin": ""
-            },
-            {
-              "char": "侠",
               "pinyin": "háo"
             },
             {
-              "char": "烈",
+              "char": "俊",
               "pinyin": "jùn"
             },
             {
@@ -3197,20 +3185,32 @@
               "pinyin": ""
             },
             {
-              "char": "魁",
+              "char": "侠",
               "pinyin": "xiá"
             },
             {
-              "char": "奇",
+              "char": "烈",
               "pinyin": "liè"
             },
             {
-              "char": "之",
+              "char": "、",
+              "pinyin": ""
+            },
+            {
+              "char": "魁",
               "pinyin": "kuí"
             },
             {
-              "char": "士",
+              "char": "奇",
               "pinyin": "qí"
+            },
+            {
+              "char": "之",
+              "pinyin": "zhī"
+            },
+            {
+              "char": "士",
+              "pinyin": "shì"
             },
             {
               "char": "，",
@@ -3218,43 +3218,43 @@
             },
             {
               "char": "泯",
-              "pinyin": "zhī"
+              "pinyin": "mǐn"
             },
             {
               "char": "泯",
-              "pinyin": "shì"
+              "pinyin": "mǐn"
             },
             {
               "char": "然",
-              "pinyin": "mǐn"
-            },
-            {
-              "char": "不",
-              "pinyin": "mǐn"
-            },
-            {
-              "char": "见",
               "pinyin": "rán"
             },
             {
-              "char": "功",
+              "char": "不",
               "pinyin": "bù"
             },
             {
-              "char": "名",
+              "char": "见",
               "pinyin": "jiàn"
             },
             {
-              "char": "于",
+              "char": "功",
               "pinyin": "gōng"
             },
             {
-              "char": "世",
+              "char": "名",
               "pinyin": "míng"
             },
             {
-              "char": "者",
+              "char": "于",
               "pinyin": "yú"
+            },
+            {
+              "char": "世",
+              "pinyin": "shì"
+            },
+            {
+              "char": "者",
+              "pinyin": "zhě"
             },
             {
               "char": "，",
@@ -3262,19 +3262,19 @@
             },
             {
               "char": "又",
-              "pinyin": "shì"
-            },
-            {
-              "char": "何",
-              "pinyin": "zhě"
-            },
-            {
-              "char": "多",
               "pinyin": "yòu"
             },
             {
-              "char": "也",
+              "char": "何",
               "pinyin": "hé"
+            },
+            {
+              "char": "多",
+              "pinyin": "duō"
+            },
+            {
+              "char": "也",
+              "pinyin": "yě"
             },
             {
               "char": "！",
@@ -3290,47 +3290,47 @@
           "sentence": [
             {
               "char": "岂",
-              "pinyin": "duō"
-            },
-            {
-              "char": "天",
-              "pinyin": "yě"
-            },
-            {
-              "char": "之",
               "pinyin": "qǐ"
             },
             {
-              "char": "生",
+              "char": "天",
               "pinyin": "tiān"
             },
             {
-              "char": "才",
+              "char": "之",
               "pinyin": "zhī"
             },
             {
-              "char": "不",
+              "char": "生",
               "pinyin": "shēng"
             },
             {
-              "char": "必",
+              "char": "才",
               "pinyin": "cái"
             },
             {
-              "char": "为",
-              "pinyin": "bì"
-            },
-            {
-              "char": "人",
+              "char": "不",
               "pinyin": "bù"
             },
             {
-              "char": "用",
+              "char": "必",
+              "pinyin": "bì"
+            },
+            {
+              "char": "为",
               "pinyin": "wéi"
             },
             {
-              "char": "欤",
+              "char": "人",
               "pinyin": "rén"
+            },
+            {
+              "char": "用",
+              "pinyin": "yòng"
+            },
+            {
+              "char": "欤",
+              "pinyin": "yú"
             },
             {
               "char": "？",
@@ -3346,31 +3346,31 @@
           "sentence": [
             {
               "char": "抑",
-              "pinyin": "yòng"
-            },
-            {
-              "char": "用",
-              "pinyin": "yú"
-            },
-            {
-              "char": "之",
               "pinyin": "yì"
             },
             {
-              "char": "自",
+              "char": "用",
               "pinyin": "yòng"
             },
             {
-              "char": "有",
+              "char": "之",
               "pinyin": "zhī"
             },
             {
-              "char": "时",
+              "char": "自",
               "pinyin": "zì"
             },
             {
-              "char": "欤",
+              "char": "有",
               "pinyin": "yǒu"
+            },
+            {
+              "char": "时",
+              "pinyin": "shí"
+            },
+            {
+              "char": "欤",
+              "pinyin": "yú"
             },
             {
               "char": "？",
@@ -3386,43 +3386,43 @@
           "sentence": [
             {
               "char": "子",
-              "pinyin": "shí"
+              "pinyin": "zǐ"
             },
             {
               "char": "灿",
-              "pinyin": "yú"
-            },
-            {
-              "char": "遇",
-              "pinyin": "zi"
-            },
-            {
-              "char": "大",
               "pinyin": "càn"
             },
             {
-              "char": "铁",
+              "char": "遇",
               "pinyin": "yù"
             },
             {
-              "char": "椎",
+              "char": "大",
               "pinyin": "dà"
             },
             {
-              "char": "为",
+              "char": "铁",
               "pinyin": "tiě"
             },
             {
-              "char": "壬",
+              "char": "椎",
               "pinyin": "chuí"
             },
             {
+              "char": "为",
+              "pinyin": "wéi"
+            },
+            {
+              "char": "壬",
+              "pinyin": "rén"
+            },
+            {
               "char": "寅",
-              "pinyin": "wèi"
+              "pinyin": "yín"
             },
             {
               "char": "岁",
-              "pinyin": "rén"
+              "pinyin": "suì"
             },
             {
               "char": "，",
@@ -3430,31 +3430,31 @@
             },
             {
               "char": "视",
-              "pinyin": "yín"
-            },
-            {
-              "char": "其",
-              "pinyin": "suì"
-            },
-            {
-              "char": "貌",
               "pinyin": "shì"
             },
             {
-              "char": "当",
+              "char": "其",
               "pinyin": "qí"
             },
             {
-              "char": "年",
+              "char": "貌",
               "pinyin": "mào"
             },
             {
-              "char": "三",
+              "char": "当",
               "pinyin": "dāng"
             },
             {
-              "char": "十",
+              "char": "年",
               "pinyin": "nián"
+            },
+            {
+              "char": "三",
+              "pinyin": "sān"
+            },
+            {
+              "char": "十",
+              "pinyin": "shí"
             },
             {
               "char": "，",
@@ -3462,39 +3462,39 @@
             },
             {
               "char": "然",
-              "pinyin": "sān"
-            },
-            {
-              "char": "大",
-              "pinyin": "shí"
-            },
-            {
-              "char": "铁",
               "pinyin": "rán"
             },
             {
-              "char": "椎",
+              "char": "大",
               "pinyin": "dà"
             },
             {
-              "char": "今",
+              "char": "铁",
               "pinyin": "tiě"
             },
             {
-              "char": "年",
+              "char": "椎",
               "pinyin": "chuí"
             },
             {
-              "char": "四",
+              "char": "今",
               "pinyin": "jīn"
             },
             {
-              "char": "十",
+              "char": "年",
               "pinyin": "nián"
             },
             {
-              "char": "耳",
+              "char": "四",
               "pinyin": "sì"
+            },
+            {
+              "char": "十",
+              "pinyin": "shí"
+            },
+            {
+              "char": "耳",
+              "pinyin": "ěr"
             },
             {
               "char": "。",
@@ -3510,47 +3510,47 @@
           "sentence": [
             {
               "char": "子",
-              "pinyin": "shí"
+              "pinyin": "zǐ"
             },
             {
               "char": "灿",
-              "pinyin": "ěr"
-            },
-            {
-              "char": "又",
-              "pinyin": "zi"
-            },
-            {
-              "char": "尝",
               "pinyin": "càn"
             },
             {
-              "char": "见",
+              "char": "又",
               "pinyin": "yòu"
             },
             {
-              "char": "其",
+              "char": "尝",
               "pinyin": "cháng"
             },
             {
-              "char": "写",
+              "char": "见",
               "pinyin": "jiàn"
             },
             {
-              "char": "市",
+              "char": "其",
               "pinyin": "qí"
             },
             {
-              "char": "物",
+              "char": "写",
               "pinyin": "xiě"
             },
             {
-              "char": "帖",
+              "char": "市",
               "pinyin": "shì"
             },
             {
-              "char": "子",
+              "char": "物",
               "pinyin": "wù"
+            },
+            {
+              "char": "帖",
+              "pinyin": "tiě"
+            },
+            {
+              "char": "子",
+              "pinyin": "zi"
             },
             {
               "char": "，",
@@ -3558,23 +3558,23 @@
             },
             {
               "char": "甚",
-              "pinyin": "tiē"
-            },
-            {
-              "char": "工",
-              "pinyin": "zǐ"
-            },
-            {
-              "char": "楷",
               "pinyin": "shèn"
             },
             {
-              "char": "书",
+              "char": "工",
               "pinyin": "gōng"
             },
             {
-              "char": "也",
+              "char": "楷",
               "pinyin": "kǎi"
+            },
+            {
+              "char": "书",
+              "pinyin": "shū"
+            },
+            {
+              "char": "也",
+              "pinyin": "yě"
             },
             {
               "char": "。",

@@ -22,6 +22,15 @@
 - 互动式学习体验
 - 个性化学习推荐
 
+## 朗读模式（TTS）
+
+背诵弹层里的「朗读模式」播放上线前预生成的本地音频（`data/tts/<version>/<title>.wav` 与 `.json`）和字级时间戳，按区间切片播放并逐字揭开文字。支持全文/按段/正文点选、进度拖动、倍速。
+
+- 运行时只读取本地数据，不调用 TTS、不需要 API Key；未预生成音频的篇目会提示「本篇暂无音频」。
+- 上线前由维护者手动运行批量脚本生成：`npm run tts:pregenerate -- --title 过秦论`（全量用 `--yes`），产物写入 `data/tts/`。该目录已加入 `.gitignore`，不随代码提交；发布时需单独同步到服务器（见 `DEPLOY.md`）。
+- 阿里云 `ALIYUN_ACCESS_KEY_ID`、`ALIYUN_ACCESS_KEY_SECRET`、`NLS_APP_KEY` 仅批量脚本使用，放在本地 `.env.local`；可用 `npm run tts:import` 从凭据文件导入。
+- 批量生成、数据目录、成本与限制：[docs/朗读模式.md](docs/朗读模式.md)
+
 ## 开源信息
 
 - **开源协议**：MIT

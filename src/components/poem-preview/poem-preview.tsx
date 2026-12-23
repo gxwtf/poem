@@ -10,10 +10,14 @@ import { StartChoiceDialog, StartPickBar } from "./memorize-start";
 import {
     isMemorizeMode,
     isNoHintMode,
+    isReadMode,
     MemorizeContext,
     MemorizePointerEnabledContext,
     MemorizeStartContext,
 } from "./memorize-context";
+import { ReadingContext, ReadingContextProvider } from "./reading-context";
+import { ReadingRangeDialog, ReadingPickBar } from "./range-selector";
+import { ReadingPlayer } from "./text-to-speech";
 import { RevealContextProvider } from "./reveal-context";
 import { MemorizeControls } from "./memorize-input";
 import { DictationHot } from "./dictation-hot";
@@ -23,6 +27,24 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { MouseDownStatContextProvider } from "../mouse-stat-context";
 import { buildPoemPlainText } from "@/lib/copy-text";
+
+function parsePoemPath(pathname: string): { version: string; title: string } | null {
+    try {
+        const url = decodeURIComponent(pathname);
+        const marker = "/poem/";
+        const markerIndex = url.indexOf(marker);
+        if (markerIndex < 0) return null;
+        const rest = url.slice(markerIndex + marker.length);
+        const slash = rest.indexOf("/");
+        if (slash <= 0 || slash >= rest.length - 1) return null;
+        return {
+            version: rest.slice(0, slash),
+            title: rest.slice(slash + 1),
+        };
+    } catch {
+        return null;
+    }
+}
 
 function ControlButtons({
     showTranslation,
@@ -42,6 +64,7 @@ function ControlButtons({
     onRestart: () => void
 }) {
     const { memorize } = useContext(MemorizeContext);
+    const readMode = isReadMode(memorize);
     const url = decodeURI(usePathname());
 
     const poemParams = url.substring(url.indexOf('poem') + 5);
@@ -50,14 +73,18 @@ function ControlButtons({
 
     return (
         <div className="flex justify-center gap-4 my-4 flex-wrap">
-            <Button variant="outline" className="text-primary flex items-center gap-2" onClick={() => setShowTranslation(v => !v)}>
-                {showTranslation ? <BookOpen className="w-4 h-4" /> : <Book className="w-4 h-4" />}
-                <span className="hidden sm:inline">{showTranslation ? "隐藏翻译" : "显示翻译"}</span>
-            </Button>
-            <Button variant="outline" className="text-primary flex items-center gap-2" onClick={() => setShowPinyin(v => !v)}>
-                {showPinyin ? <Music3 className="w-4 h-4" /> : <Music className="w-4 h-4" />}
-                <span className="hidden sm:inline">{showPinyin ? "隐藏拼音" : "显示拼音"}</span>
-            </Button>
+            {!readMode && (
+                <Button variant="outline" className="text-primary flex items-center gap-2" onClick={() => setShowTranslation(v => !v)}>
+                    {showTranslation ? <BookOpen className="w-4 h-4" /> : <Book className="w-4 h-4" />}
+                    <span className="hidden sm:inline">{showTranslation ? "隐藏翻译" : "显示翻译"}</span>
+                </Button>
+            )}
+            {!readMode && (
+                <Button variant="outline" className="text-primary flex items-center gap-2" onClick={() => setShowPinyin(v => !v)}>
+                    {showPinyin ? <Music3 className="w-4 h-4" /> : <Music className="w-4 h-4" />}
+                    <span className="hidden sm:inline">{showPinyin ? "隐藏拼音" : "显示拼音"}</span>
+                </Button>
+            )}
             {!isMemorizeMode(memorize) ? (
                 <Button variant="outline" className="text-primary flex items-center gap-2" onClick={() => {
                     // 在 React 重新渲染前同步清除高亮属性，否则干扰 reconciliation 导致崩溃
@@ -90,7 +117,7 @@ function ControlButtons({
                     </Link>
                 </Button>
             ) : null}
-            <Memorize onRestart={onRestart}></Memorize>
+            <Memorize onRestart={onRestart} version={version} title={title}></Memorize>
             {!isMemorizeMode(memorize) ? (
                 <StarButton version={version} title={title}></StarButton>
             ) : null}
@@ -107,7 +134,18 @@ export interface PoemPreviewProps {
     data: PreviewData;
 }
 
+/**
+ * 外层只负责提供朗读 Context；内层保持原来的预览/背诵逻辑。
+ */
 export function PoemPreview({ data }: PoemPreviewProps) {
+    return (
+        <ReadingContextProvider>
+            <PoemPreviewContent data={data} />
+        </ReadingContextProvider>
+    );
+}
+
+function PoemPreviewContent({ data }: PoemPreviewProps) {
     const {
         mode,
         preview,
@@ -116,6 +154,8 @@ export function PoemPreview({ data }: PoemPreviewProps) {
     const [showTranslation, setShowTranslation] = useState(false)
     const [showNotes, setShowNotes] = useState(true)  // 默认显示注释
     const { memorize, setMemorize } = useContext(MemorizeContext);
+    const reading = useContext(ReadingContext);
+    const readMode = isReadMode(memorize);
     const contentRef = useRef<HTMLDivElement>(null);
     // 站内字母键盘（手机用）：打开时正文停用「点/划字格看答案」，只认按键与「提示」
     const [keyboardOpen, setKeyboardOpen] = useState(false);
@@ -131,6 +171,11 @@ export function PoemPreview({ data }: PoemPreviewProps) {
     const [picking, setPicking] = useState(false);
     // 每次「重新开始」+1：重挂载正文与揭字状态，随机模式会重新掷骰
     const [restartEpoch, setRestartEpoch] = useState(0);
+
+    const pathname = usePathname();
+    const parsedPath = parsePoemPath(pathname);
+    const version = parsedPath?.version ?? "";
+    const title = parsedPath?.title ?? "";
 
     const pickStart = useCallback((slot: string, char: string) => {
         setStartSlot(slot);
@@ -296,9 +341,23 @@ export function PoemPreview({ data }: PoemPreviewProps) {
         }
     }, [memorize]);
 
+    // 朗读模式不展示翻译/拼音/注释，避免提前看到答案
+    useEffect(() => {
+        if (readMode) {
+            setShowTranslation(false);
+            setShowPinyin(false);
+            setKeyboardOpen(false);
+            setPicking(false);
+            setStartDialogOpen(false);
+        }
+    }, [readMode]);
+
     return (
         <MemorizeStartContext.Provider value={startValue}>
-            <div className="max-w-full mx-auto poem-container" ref={contentRef}>
+            <div
+                className={`max-w-full mx-auto poem-container ${readMode && reading.range ? "pb-28" : ""}`}
+                ref={contentRef}
+            >
                 <ControlButtons
                     showTranslation={showTranslation}
                     setShowTranslation={setShowTranslation}
@@ -316,7 +375,7 @@ export function PoemPreview({ data }: PoemPreviewProps) {
                         startSlot={startSlot}
                         startEpoch={startEpoch}
                     >
-                        <MemorizePointerEnabledContext.Provider value={!keyboardOpen}>
+                        <MemorizePointerEnabledContext.Provider value={!keyboardOpen && !readMode}>
                         <MemorizeControls
                             rootRef={contentRef}
                             keyboardOpen={keyboardOpen}
@@ -338,6 +397,12 @@ export function PoemPreview({ data }: PoemPreviewProps) {
                                 </div>
                             ))}
                         </div>
+
+                        <ReadingPlayer
+                            version={version}
+                            title={title}
+                            contentRef={contentRef}
+                        />
                         </MemorizePointerEnabledContext.Provider>
                     </RevealContextProvider>
                 </MouseDownStatContextProvider>
@@ -348,6 +413,8 @@ export function PoemPreview({ data }: PoemPreviewProps) {
                 unit={mode === "poem" ? "行" : "段"}
             />
             <StartPickBar />
+            <ReadingRangeDialog paragraphs={preview} mode={mode} />
+            <ReadingPickBar />
         </MemorizeStartContext.Provider>
     )
 }
