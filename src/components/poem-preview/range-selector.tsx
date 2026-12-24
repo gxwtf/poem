@@ -226,7 +226,7 @@ export function ReadingRangeDialog({
                                         <SelectTrigger id="reading-start-para" className="h-9 w-full min-w-0">
                                             <SelectValue />
                                         </SelectTrigger>
-                                        <SelectContent>
+                                        <SelectContent className="z-[70]">
                                             {paragraphs.map((paragraph, index) => {
                                                 const info = summarize(paragraph);
                                                 return (
@@ -250,7 +250,7 @@ export function ReadingRangeDialog({
                                         <SelectTrigger id="reading-end-para" className="h-9 w-full min-w-0">
                                             <SelectValue />
                                         </SelectTrigger>
-                                        <SelectContent>
+                                        <SelectContent className="z-[70]">
                                             {paragraphs.map((paragraph, index) => {
                                                 const info = summarize(paragraph);
                                                 return (
