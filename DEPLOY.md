@@ -1,6 +1,6 @@
 # 广学古诗文部署指南
 
-广学古诗文的生产部署遵循 [广学统一部署器](https://github.com/gxwtf/deploy/blob/main/docs/MAINTAINERS.md)。**生产构建、切换、重启、冒烟和代码回滚一律通过 `gxdeploy`，不要在项目目录直接 `pnpm build`，也不要手工 `systemctl restart` 生产服务，不要用 `sudo gxdeploy`。** 日常构建可以用 `gxdeploy build gxpoem`，它不会改线上。
+广学古诗文的生产部署遵循 [广学统一部署器](https://github.com/gxwtf/deploy/blob/main/docs/MAINTAINERS.md)。**生产构建、切换、重启、冒烟和代码回滚一律通过 `gx`，不要在项目目录直接 `pnpm build`，也不要手工 `systemctl restart` 生产服务，不要用 `sudo gx`。** 日常构建可以用 `gx build gxpoem`，它不会改线上。
 
 | 项 | 值 |
 | --- | --- |
@@ -45,7 +45,7 @@ git status --short
 
 - 依赖清单或锁文件变化时，先在项目目录运行 `pnpm install --frozen-lockfile`。部署器不安装依赖。
 - Prisma schema 变化后，在项目目录运行 `pnpm exec prisma generate`，后续数据库命令和源码脚本才会使用新客户端。部署器构建时也会在隔离副本中生成。
-- 运行 `gxdeploy log | tail -3`，确认最近 30 分钟没人部署。部署器没有锁，不要并行部署。
+- 运行 `gx log | tail -3`，确认最近 30 分钟没人部署。部署器没有锁，不要并行部署。
 - 确认本次 `gxdeploy` 仓库版本已支持附加服务，并且 `projects.conf` 中 `gxpoem` 那一行登记了两个服务。
 
 只有文档改动且不涉及站内页面、API、构建配置或数据库时，核对提交即可，不必部署。
@@ -119,8 +119,8 @@ psql gxwtf_poem -Atc "SELECT migration_name, finished_at IS NOT NULL FROM _prism
 ## 3. 用统一部署器发布
 
 ```bash
-gxdeploy build gxpoem     # 可选：先在隔离副本验证构建，不改线上
-gxdeploy deploy gxpoem
+gx build gxpoem     # 可选：先在隔离副本验证构建，不改线上
+gx deploy gxpoem
 ```
 
 部署器会：在 `~/.build-gxpoem` 生成 Prisma Client 并执行 `pnpm build`（项目构建脚本还会把 worker 打成 `.next/vocabulary-worker.cjs`）→ 建 `.next` 和 `db.dump` 快照 → 切 `.next` → 停止旧 worker → 重启 `gxpoem.service` 和 `gxpoem-vocab-worker.service` → 冒烟 → 写部署日志。命令末尾应该看到 `部署成功：...`。
@@ -130,8 +130,8 @@ gxdeploy deploy gxpoem
 部署后检查：
 
 ```bash
-gxdeploy log | tail -3
-gxdeploy smoke gxpoem
+gx log | tail -3
+gx smoke gxpoem
 systemctl is-active gxpoem.service gxpoem-vocab-worker.service
 journalctl -u gxpoem-vocab-worker.service -n 80 --no-pager
 ```
@@ -146,12 +146,12 @@ journalctl -u gxpoem-vocab-worker.service -n 80 --no-pager
 rsync -av -e 'ssh -p 6000' data/tts/ gxwtf@39.105.54.184:/home/gxwtf/gxwtf_poem/data/tts/
 ```
 
-同步后再执行 `gxdeploy deploy gxpoem`（或在已切换代码的快照上重启服务）。新增篇目、篇名变更或拼音改动后，先用 `npm run tts:pregenerate` 重新生成对应音频；线上可在「背诵 → 朗读模式」中确认能直接播放且无合成请求。
+同步后再执行 `gx deploy gxpoem`（或在已切换代码的快照上重启服务）。新增篇目、篇名变更或拼音改动后，先用 `npm run tts:pregenerate` 重新生成对应音频；线上可在「背诵 → 朗读模式」中确认能直接播放且无合成请求。
 
 ### 代码回滚
 
 ```bash
-gxdeploy rollback gxpoem
+gx rollback gxpoem
 ```
 
 它恢复上一份 `.next` 快照（包含那一版的 worker bundle）并重启主服务和 worker，数据库**不会**回滚。旧快照没有 `.next/vocabulary-worker.cjs` 时，worker 的 `ConditionPathExists` 使其跳过启动，主站仍可回滚。若部署器提示依赖与产物不一致，按提示核对上一版 `package.json` 和锁文件，回退依赖并重新安装后通过 `gxdeploy` 重新部署，不要直接运行 `pnpm build` 或手工重启生产服务。
