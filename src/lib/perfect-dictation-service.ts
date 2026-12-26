@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto"
 import { Prisma } from "@prisma/client"
 import prisma from "@/lib/prisma"
+import { accountAvatarUrl } from "@/lib/avatar-hosts"
 import { normalizeSentence } from "@/lib/mistake-sentence"
 import {
     DEFAULT_DAILY_COUNT,
@@ -936,6 +937,7 @@ export async function getLeaderboard(params: {
     const rows: LeaderboardRow[] = ranked.slice(0, limit).map((item) => ({
         userId: item.userId,
         name: nameById.get(item.userId) || LEADERBOARD_ANONYMOUS_NAME,
+        avatarUrl: accountAvatarUrl(item.userId),
         days: daysOf(item),
     }))
 
@@ -952,6 +954,7 @@ export async function getLeaderboard(params: {
                 ? {
                       rank: myIndex + 1,
                       name: nameById.get(ranked[myIndex].userId) || null,
+                      avatarUrl: accountAvatarUrl(ranked[myIndex].userId),
                       days: daysOf(ranked[myIndex]),
                   }
                 : null,

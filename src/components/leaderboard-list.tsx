@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { RankAvatar } from "@/components/rank-avatar"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
     Table,
@@ -27,11 +27,6 @@ import {
  * - 移动端：divide-y 竖排列表
  * - 「我的排名」单独钉在最上面一行并高亮（列表里同一个人不再重复标记）
  */
-
-function initials(name: string) {
-    const t = (name || "匿名").trim()
-    return t.slice(0, 2).toUpperCase()
-}
 
 function rankTone(rank: number) {
     // 前三名：浅色用浅底深字，深色用「半透明亮色底 + 亮字 + 描边」
@@ -128,11 +123,11 @@ export function LeaderboardList({
                                     >
                                         {me.rank}
                                     </span>
-                                    <Avatar className="size-8 shrink-0">
-                                        <AvatarFallback className="bg-[var(--theme-color)]/10 text-[var(--theme-color)]">
-                                            {initials(me.name || "我")}
-                                        </AvatarFallback>
-                                    </Avatar>
+                                    <RankAvatar
+                                        src={me.avatarUrl}
+                                        name={me.name || "我"}
+                                        fallbackClassName="bg-[var(--theme-color)]/10 text-[var(--theme-color)]"
+                                    />
                                     <div className="min-w-0 flex-1">
                                         <p className="truncate text-sm font-medium text-foreground">
                                             {me.name || "我"}
@@ -159,17 +154,15 @@ export function LeaderboardList({
                                     >
                                         {idx + 1}
                                     </span>
-                                    <Avatar className="size-8 shrink-0">
-                                        <AvatarFallback
-                                            className={
-                                                idx < 3
-                                                    ? "bg-[var(--theme-color)]/10 text-[var(--theme-color)]"
-                                                    : undefined
-                                            }
-                                        >
-                                            {initials(row.name)}
-                                        </AvatarFallback>
-                                    </Avatar>
+                                    <RankAvatar
+                                        src={row.avatarUrl}
+                                        name={row.name}
+                                        fallbackClassName={
+                                            idx < 3
+                                                ? "bg-[var(--theme-color)]/10 text-[var(--theme-color)]"
+                                                : undefined
+                                        }
+                                    />
                                     <p className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
                                         {row.name}
                                     </p>
@@ -212,11 +205,11 @@ export function LeaderboardList({
                                             </TableCell>
                                             <TableCell>
                                                 <div className="flex items-center gap-2.5">
-                                                    <Avatar className="size-8">
-                                                        <AvatarFallback className="bg-[var(--theme-color)]/10 text-[var(--theme-color)]">
-                                                            {initials(me.name || "我")}
-                                                        </AvatarFallback>
-                                                    </Avatar>
+                                                    <RankAvatar
+                                                        src={me.avatarUrl}
+                                                        name={me.name || "我"}
+                                                        fallbackClassName="bg-[var(--theme-color)]/10 text-[var(--theme-color)]"
+                                                    />
                                                     <span className="truncate text-sm font-medium text-foreground">
                                                         {me.name || "我"}
                                                         <span className="ml-1 text-xs text-muted-foreground">
@@ -247,17 +240,15 @@ export function LeaderboardList({
                                             </TableCell>
                                             <TableCell>
                                                 <div className="flex items-center gap-2.5">
-                                                    <Avatar className="size-8">
-                                                        <AvatarFallback
-                                                            className={
-                                                                idx < 3
-                                                                    ? "bg-[var(--theme-color)]/10 text-[var(--theme-color)]"
-                                                                    : undefined
-                                                            }
-                                                        >
-                                                            {initials(row.name)}
-                                                        </AvatarFallback>
-                                                    </Avatar>
+                                                    <RankAvatar
+                                                        src={row.avatarUrl}
+                                                        name={row.name}
+                                                        fallbackClassName={
+                                                            idx < 3
+                                                                ? "bg-[var(--theme-color)]/10 text-[var(--theme-color)]"
+                                                                : undefined
+                                                        }
+                                                    />
                                                     <span className="truncate text-sm font-medium text-foreground">
                                                         {row.name}
                                                     </span>

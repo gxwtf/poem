@@ -757,6 +757,8 @@ export function isLeaderboardType(value: unknown): value is LeaderboardType {
 export interface LeaderboardRow {
     userId: number
     name: string
+    /** 广学账号头像地址（主站 /avatar?userId=…，由 RankAvatar 走 next/image 缓存） */
+    avatarUrl: string | null
     /** 榜单数值：勤学榜=连续天数，积跬榜=累计天数 */
     days: number
 }
@@ -769,7 +771,7 @@ export interface LeaderboardResponse {
     /** 前 N 名 */
     rows: LeaderboardRow[]
     /** 我的名次与数值；未登录或没打过卡时为 null */
-    me: { rank: number; name: string | null; days: number } | null
+    me: { rank: number; name: string | null; avatarUrl: string | null; days: number } | null
     /** 上榜人数（打过至少一次卡的人） */
     totalUsers: number
     generatedAt: string
